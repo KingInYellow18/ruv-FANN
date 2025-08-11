@@ -169,7 +169,6 @@ describe('DAA Service', () => {
 
       // Check that average latency is under 1ms
       const avgLatency = latencies.reduce((a, b) => a + b, 0) / latencies.length;
-      console.log(`Average cross-boundary latency: ${avgLatency.toFixed(3)}ms`);
 
       // Allow some tolerance for test environment
       expect(avgLatency).toBeLessThan(5.0); // Relaxed for test environment
@@ -190,7 +189,6 @@ describe('DAA Service', () => {
 
       // Batch should be more efficient than sequential
       const perDecision = duration / 20;
-      console.log(`Batch decision average: ${perDecision.toFixed(3)}ms per decision`);
       expect(perDecision).toBeLessThan(10.0); // Should benefit from batching
     });
   });
@@ -558,9 +556,6 @@ describe('DAA Service Performance Benchmarks', () => {
     const avgLatency = latencies.reduce((a, b) => a + b, 0) / latencies.length;
     const maxLatency = Math.max(...latencies);
 
-    console.log(`1000 decisions in ${totalDuration.toFixed(0)}ms`);
-    console.log(`Average latency: ${avgLatency.toFixed(3)}ms`);
-    console.log(`Max latency: ${maxLatency.toFixed(3)}ms`);
     console.log(`95th percentile: ${latencies.sort((a, b) => a - b)[Math.floor(latencies.length * 0.95)].toFixed(3)}ms`);
 
     // Cleanup

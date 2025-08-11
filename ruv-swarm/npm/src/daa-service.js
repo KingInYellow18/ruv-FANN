@@ -355,7 +355,6 @@ export class DAAService extends EventEmitter {
           this.resourceManagerModule = new this.wasmModule.WasmResourceManager(1024); // 1GB limit
         }
 
-        console.log('✅ DAA Service initialized with WASM support');
       } catch (wasmError) {
         console.warn(`⚠️ WASM initialization failed, using fallback: ${wasmError.message}`);
         // Continue with basic functionality
@@ -368,7 +367,6 @@ export class DAAService extends EventEmitter {
       this.emit('initialized');
 
       const timing = this.performance.endTimer(timerId);
-      console.log(`✅ DAA Service initialized in ${timing.duration.toFixed(2)}ms`);
 
     } catch (error) {
       console.error('Failed to initialize DAA Service:', error);
@@ -514,7 +512,6 @@ export class DAAService extends EventEmitter {
       const persistedState = await this.agentStates.loadFromStorage(id);
       if (persistedState) {
         agent.state = persistedState;
-        console.log(`📂 Restored persisted state for agent ${id}`);
       }
 
       // Save initial state
@@ -527,7 +524,6 @@ export class DAAService extends EventEmitter {
       this.emit('agentCreated', { agentId: id, capabilities });
 
       const timing = this.performance.endTimer(timerId);
-      console.log(`🤖 Created agent ${id} in ${timing.duration.toFixed(2)}ms`);
 
       return agent;
 
@@ -834,7 +830,6 @@ export class DAAService extends EventEmitter {
       this.agents.delete(id);
 
       this.emit('agentDestroyed', { agentId: id });
-      console.log(`🗑️ Destroyed agent ${id}`);
 
       return true;
 
@@ -1077,7 +1072,6 @@ export class DAAService extends EventEmitter {
       // Optimize memory
       const optimization = this.wasmLoader.optimizeMemory();
 
-      console.log('🧹 DAA Service cleanup completed', optimization);
 
       this.emit('cleanup', optimization);
 

@@ -125,7 +125,6 @@ class WasmModuleLoader {
       this.modules.set(moduleName, module);
       this.loadingPromises.delete(moduleName);
 
-      console.log(`✅ Loaded WASM module: ${moduleName} (${this.formatBytes(moduleInfo.size)})`);
       return module;
     } catch (error) {
       this.loadingPromises.delete(moduleName);
@@ -257,7 +256,6 @@ class WasmModuleLoader {
         ...baseImports,
         neural: {
           log_training_progress: (epoch, loss) => {
-            console.log(`Training progress - Epoch: ${epoch}, Loss: ${loss}`);
           },
         },
       };
@@ -266,7 +264,6 @@ class WasmModuleLoader {
         ...baseImports,
         forecasting: {
           log_forecast: (model, horizon) => {
-            console.log(`Forecasting with model: ${model}, horizon: ${horizon}`);
           },
         },
       };
@@ -324,7 +321,6 @@ class WasmModuleLoader {
     // Load only the core module - other functionality is included in it
     await this.loadModule('core');
 
-    console.log('🚀 Core WASM module loaded successfully');
     return true;
   }
 

@@ -30,7 +30,6 @@ class MCPTestClient {
       this.ws = new WebSocket(this.url);
 
       this.ws.on('open', () => {
-        console.log('Connected to MCP server');
         resolve();
       });
 
@@ -58,7 +57,6 @@ class MCPTestClient {
       });
 
       this.ws.on('close', () => {
-        console.log('Disconnected from MCP server');
         this.connected = false;
       });
 
@@ -116,7 +114,6 @@ class MCPTestClient {
 
 // Test suites
 async function runMCPIntegrationTests() {
-  console.log('🚀 Starting Comprehensive MCP Integration Tests\n');
 
   const results = {
     passed: 0,
@@ -129,7 +126,6 @@ async function runMCPIntegrationTests() {
   async function test(name, fn) {
     try {
       await fn();
-      console.log(`✅ ${name}`);
       results.passed++;
     } catch (error) {
       console.error(`❌ ${name}`);
@@ -141,21 +137,14 @@ async function runMCPIntegrationTests() {
 
   try {
     // Try to connect to MCP server with timeout
-    console.log('🔌 Attempting to connect to MCP server...');
     try {
       await client.connect();
-      console.log('✅ Connected to MCP server successfully');
     } catch (connectError) {
       console.log('⚠️  MCP server not available:', connectError.message);
-      console.log('ℹ️  Skipping MCP integration tests (server may not be running)');
       results.errors.push({ test: 'MCP Connection', error: 'Server not available' });
       results.failed++;
 
       // Return early with partial results
-      console.log('\n📊 MCP Test Results Summary (Skipped)');
-      console.log('─'.repeat(50));
-      console.log('MCP server not running - tests skipped');
-      console.log('To run MCP tests: npm run mcp:server (in separate terminal)');
       return results;
     }
 
@@ -178,7 +167,6 @@ async function runMCPIntegrationTests() {
       assert(result.protocolVersion || result.capabilities, 'Should have protocol version or capabilities');
 
       if (result.serverInfo) {
-        console.log(`   Server: ${result.serverInfo.name} v${result.serverInfo.version || 'unknown'}`);
       }
     });
 
@@ -190,10 +178,8 @@ async function runMCPIntegrationTests() {
       assert(result.tools || result.available_tools, 'Should have tools or available_tools');
 
       const tools = result.tools || result.available_tools || [];
-      console.log(`   Found ${tools.length} tools`);
 
       if (tools.length > 0) {
-        console.log(`   Example tool: ${tools[0].name || tools[0]}`);
       }
 
       const toolNames = result.tools.map(t => t.name);
@@ -350,7 +336,6 @@ async function runMCPIntegrationTests() {
       await new Promise(resolve => setTimeout(resolve, 2000));
 
       const notifications = client.getNotifications('ruv-swarm/event');
-      console.log(`   Received ${notifications.length} notifications`);
     });
 
     // 10. Test Orchestrate
@@ -535,7 +520,6 @@ async function runMCPIntegrationTests() {
       await Promise.all(promises);
       const duration = Date.now() - startTime;
 
-      console.log(`   Spawned 10 agents in ${duration}ms (${(duration / 10).toFixed(1)}ms per agent)`);
       assert(duration < 5000, 'Agent spawning too slow');
     });
 
@@ -543,13 +527,11 @@ async function runMCPIntegrationTests() {
     await test('Custom Method: ruv-swarm/status', async() => {
       const result = await client.sendRequest('ruv-swarm/status');
       assert(result);
-      console.log(`   Status: ${JSON.stringify(result, null, 2).substring(0, 100)}...`);
     });
 
     await test('Custom Method: ruv-swarm/metrics', async() => {
       const result = await client.sendRequest('ruv-swarm/metrics');
       assert(result);
-      console.log(`   Metrics: ${JSON.stringify(result, null, 2).substring(0, 100)}...`);
     });
 
   } catch (error) {
@@ -560,10 +542,7 @@ async function runMCPIntegrationTests() {
   }
 
   // Summary
-  console.log('\n📊 Test Results Summary');
-  console.log('─'.repeat(50));
   console.log(`Total Tests: ${results.passed + results.failed}`);
-  console.log(`✅ Passed: ${results.passed}`);
   console.log(`❌ Failed: ${results.failed}`);
 
   if (results.errors.length > 0) {
@@ -578,7 +557,6 @@ async function runMCPIntegrationTests() {
 
 // Integration test scenarios
 async function runIntegrationScenarios() {
-  console.log('\n🔄 Running Integration Scenarios\n');
 
   const client = new MCPTestClient(MCP_SERVER_URL);
 
@@ -589,7 +567,6 @@ async function runIntegrationScenarios() {
     });
 
     // Scenario 1: Complete Research Workflow
-    console.log('📚 Scenario 1: Complete Research Workflow');
 
     // 1. Spawn research team
     const researchers = [];
@@ -606,7 +583,6 @@ async function runIntegrationScenarios() {
       });
       researchers.push(result.agent_id);
     }
-    console.log(`  ✅ Spawned ${researchers.length} researchers`);
 
     // 2. Create research tasks
     const tasks = [];
@@ -628,7 +604,6 @@ async function runIntegrationScenarios() {
       });
       tasks.push(result.task_id);
     }
-    console.log(`  ✅ Created ${tasks.length} research tasks`);
 
     // 3. Store research findings
     await client.sendRequest('tools/call', {
@@ -645,17 +620,14 @@ async function runIntegrationScenarios() {
         },
       },
     });
-    console.log('  ✅ Stored research findings in memory');
 
     // 4. Query final state
     const state = await client.sendRequest('tools/call', {
       name: 'ruv-swarm.query',
       arguments: { include_metrics: true },
     });
-    console.log(`  ✅ Final state: ${state.total_agents} agents, ${state.active_tasks} active tasks`);
 
     // Scenario 2: Development Pipeline
-    console.log('\n🛠️  Scenario 2: Development Pipeline');
 
     // 1. Orchestrate development task
     const devResult = await client.sendRequest('tools/call', {
@@ -668,7 +640,6 @@ async function runIntegrationScenarios() {
         parallel: true,
       },
     });
-    console.log(`  ✅ Started development orchestration: ${devResult.task_id}`);
 
     // 2. Monitor progress
     client.clearNotifications();
@@ -682,7 +653,6 @@ async function runIntegrationScenarios() {
 
     await new Promise(resolve => setTimeout(resolve, 3500));
     const events = client.getNotifications('ruv-swarm/event');
-    console.log(`  ✅ Captured ${events.length} events during monitoring`);
 
     // 3. Optimize performance
     const optResult = await client.sendRequest('tools/call', {
@@ -696,10 +666,8 @@ async function runIntegrationScenarios() {
         auto_apply: true,
       },
     });
-    console.log(`  ✅ Applied ${optResult.recommendations.length} optimizations`);
 
     // Scenario 3: Neural Network Learning
-    console.log('\n🧠 Scenario 3: Neural Network Learning Simulation');
 
     // 1. Create analyzer agents
     const analyzers = [];
@@ -717,7 +685,6 @@ async function runIntegrationScenarios() {
       });
       analyzers.push(result.agent_id);
     }
-    console.log(`  ✅ Spawned ${analyzers.length} neural-enabled analyzers`);
 
     // 2. Store training data
     const trainingData = {
@@ -737,7 +704,6 @@ async function runIntegrationScenarios() {
         value: trainingData,
       },
     });
-    console.log('  ✅ Stored neural network training data');
 
     // 3. Create learning task
     const learningResult = await client.sendRequest('tools/call', {
@@ -749,7 +715,6 @@ async function runIntegrationScenarios() {
         assigned_agent: analyzers[0],
       },
     });
-    console.log(`  ✅ Created neural learning task: ${learningResult.task_id}`);
 
   } finally {
     await client.disconnect();
@@ -758,9 +723,6 @@ async function runIntegrationScenarios() {
 
 // Main test runner
 async function main() {
-  console.log('🧪 RUV-SWARM MCP Integration Test Suite');
-  console.log('=' .repeat(50));
-  console.log(`Started: ${new Date().toISOString()}\n`);
 
   // Check if MCP server is running
   try {
@@ -780,8 +742,6 @@ async function main() {
   // Run integration scenarios
   await runIntegrationScenarios();
 
-  console.log(`\n${ '='.repeat(50)}`);
-  console.log(`Completed: ${new Date().toISOString()}`);
 
   process.exit(testsPassed ? 0 : 1);
 }

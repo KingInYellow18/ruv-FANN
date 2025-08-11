@@ -44,7 +44,6 @@ class NeuralCLI {
     const rs = await this.initialize();
 
     try {
-      console.log('🧠 Neural Network Status\n');
 
       // Get neural network status from WASM
       const status = rs.wasmLoader.modules.get('core')?.neural_status ?
@@ -57,12 +56,7 @@ class NeuralCLI {
       // Display training sessions and saved models
       console.log(`Training Sessions: ${persistenceInfo.totalSessions} sessions | 📁 ${persistenceInfo.savedModels} saved models\n`);
 
-      console.log('📊 System Status:');
-      console.log(`   WASM Core: ${rs.wasmLoader.modules.has('core') ? '✅ Loaded' : '❌ Not loaded'}`);
-      console.log(`   Neural Module: ${rs.features.neural_networks ? '✅ Enabled' : '❌ Disabled'}`);
-      console.log(`   SIMD Support: ${rs.features.simd_support ? '✅ Available' : '❌ Not available'}`);
 
-      console.log('\n🤖 Models:');
       const models = ['attention', 'lstm', 'transformer', 'feedforward', 'cnn', 'gru', 'autoencoder'];
 
       for (let i = 0; i < models.length; i++) {
@@ -96,27 +90,18 @@ class NeuralCLI {
           statusLine += ' | 📁 Weights saved';
         }
 
-        console.log(statusLine);
       }
 
       // Replace the last ├── with └──
-      console.log(''); // Empty line for better formatting
 
       console.log('📈 Performance Metrics:');
-      console.log(`   Total Training Time: ${persistenceInfo.totalTrainingTime}`);
-      console.log(`   Average Accuracy: ${persistenceInfo.averageAccuracy}%`);
       console.log(`   Best Model: ${persistenceInfo.bestModel.name} (${persistenceInfo.bestModel.accuracy}% accuracy)`);
 
       if (persistenceInfo.sessionContinuity) {
-        console.log('\n🔄 Session Continuity:');
         console.log(`   Models loaded from previous session: ${persistenceInfo.sessionContinuity.loadedModels}`);
-        console.log(`   Session started: ${persistenceInfo.sessionContinuity.sessionStart}`);
-        console.log(`   Persistent memory: ${persistenceInfo.sessionContinuity.memorySize}`);
       }
 
       if (typeof status === 'object') {
-        console.log('\n🔍 WASM Neural Status:');
-        console.log(JSON.stringify(status, null, 2));
       }
 
     } catch (error) {
@@ -133,12 +118,6 @@ class NeuralCLI {
     const iterations = parseInt(this.getArg(args, '--iterations'), 10) || 10;
     const learningRate = parseFloat(this.getArg(args, '--learning-rate')) || 0.001;
 
-    console.log('🧠 Starting Neural Network Training\n');
-    console.log('📋 Configuration:');
-    console.log(`   Model: ${modelType}`);
-    console.log(`   Iterations: ${iterations}`);
-    console.log(`   Learning Rate: ${learningRate}`);
-    console.log('');
 
     try {
       for (let i = 1; i <= iterations; i++) {
@@ -158,7 +137,6 @@ class NeuralCLI {
         }
       }
 
-      console.log('\n\n✅ Training Complete!');
 
       // Save training results
       const results = {
@@ -176,9 +154,6 @@ class NeuralCLI {
       const outputFile = path.join(outputDir, `training-${modelType}-${Date.now()}.json`);
       await fs.writeFile(outputFile, JSON.stringify(results, null, 2));
 
-      console.log(`📊 Results saved to: ${path.relative(process.cwd(), outputFile)}`);
-      console.log(`🎯 Final Accuracy: ${results.finalAccuracy}%`);
-      console.log(`📉 Final Loss: ${results.finalLoss}`);
 
     } catch (error) {
       console.error('\n❌ Training failed:', error.message);
@@ -202,10 +177,8 @@ class NeuralCLI {
 
     // Display header based on pattern type
     if (patternType === 'all') {
-      console.log('🧠 Neural Patterns Analysis: All Patterns\n');
     } else {
       const displayName = patternType.charAt(0).toUpperCase() + patternType.slice(1);
-      console.log(`🧠 Neural Patterns Analysis: ${displayName} Pattern\n`);
     }
 
     try {
@@ -266,66 +239,44 @@ class NeuralCLI {
         const cognitivePatterns = ['convergent', 'divergent', 'lateral', 'systems', 'critical', 'abstract'];
         const neuralModels = ['attention', 'lstm', 'transformer'];
 
-        console.log('📊 Cognitive Patterns:\n');
         for (const pattern of cognitivePatterns) {
-          console.log(`🔷 ${pattern.charAt(0).toUpperCase() + pattern.slice(1)} Pattern:`);
           for (const [category, items] of Object.entries(patterns[pattern])) {
-            console.log(`  📌 ${category}:`);
             items.forEach(item => {
-              console.log(`     • ${item}`);
             });
           }
-          console.log('');
         }
 
-        console.log('📊 Neural Model Patterns:\n');
         for (const model of neuralModels) {
-          console.log(`🔶 ${model.charAt(0).toUpperCase() + model.slice(1)} Model:`);
           for (const [category, items] of Object.entries(patterns[model])) {
-            console.log(`  📌 ${category}:`);
             items.forEach(item => {
-              console.log(`     • ${item}`);
             });
           }
-          console.log('');
         }
       } else {
         // Display specific pattern
         const patternData = patterns[patternType.toLowerCase()];
 
         if (!patternData) {
-          console.log(`❌ Unknown pattern type: ${patternType}`);
-          console.log('\n📋 Available patterns:');
           console.log('   Cognitive: convergent, divergent, lateral, systems, critical, abstract');
-          console.log('   Models: attention, lstm, transformer');
-          console.log('   Special: all (shows all patterns)');
           return;
         }
 
         for (const [category, items] of Object.entries(patternData)) {
-          console.log(`📊 ${category}:`);
           items.forEach(item => {
-            console.log(`   • ${item}`);
           });
-          console.log('');
         }
       }
 
       // Show activation patterns (simulated)
-      console.log('🔥 Activation Patterns:');
       const activationTypes = ['ReLU', 'Sigmoid', 'Tanh', 'GELU', 'Swish'];
       activationTypes.forEach(activation => {
         const usage = (Math.random() * 100).toFixed(1);
-        console.log(`   ${activation.padEnd(8)} ${usage}% usage`);
       });
 
       console.log('\n📈 Performance Characteristics:');
-      console.log(`   Inference Speed: ${(Math.random() * 100 + 50).toFixed(0)} ops/sec`);
 
       // Use pattern-specific memory configuration
       const memoryUsage = await this.getPatternMemoryUsage(patternType === 'all' ? 'convergent' : patternType);
-      console.log(`   Memory Usage: ${memoryUsage.toFixed(0)} MB`);
-      console.log(`   Energy Efficiency: ${(85 + Math.random() * 10).toFixed(1)}%`);
 
     } catch (error) {
       console.error('❌ Error analyzing patterns:', error.message);
@@ -340,11 +291,6 @@ class NeuralCLI {
     const outputPath = this.getArg(args, '--output') || './neural-weights.json';
     const format = this.getArg(args, '--format') || 'json';
 
-    console.log('📤 Exporting Neural Weights\n');
-    console.log(`Model: ${modelType}`);
-    console.log(`Format: ${format}`);
-    console.log(`Output: ${outputPath}`);
-    console.log('');
 
     try {
       // Generate mock weights (in real implementation, extract from WASM)
@@ -376,14 +322,9 @@ class NeuralCLI {
       // Save weights
       await fs.writeFile(outputPath, JSON.stringify(weights, null, 2));
 
-      console.log('✅ Export Complete!');
-      console.log(`📁 File: ${outputPath}`);
-      console.log(`📏 Size: ${JSON.stringify(weights).length} bytes`);
-      console.log(`🧠 Models: ${Object.keys(weights.models).join(', ')}`);
 
       // Show summary
       const totalParams = Object.values(weights.models).reduce((sum, model) => sum + model.parameters, 0);
-      console.log(`🔢 Total Parameters: ${totalParams.toLocaleString()}`);
 
     } catch (error) {
       console.error('❌ Export failed:', error.message);

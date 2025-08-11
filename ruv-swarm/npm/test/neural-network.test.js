@@ -343,7 +343,6 @@ describe('Neural Network WASM Integration', () => {
       const endTime = performance.now();
       const avgTime = (endTime - startTime) / iterations;
 
-      console.log(`Average inference time: ${avgTime.toFixed(3)}ms`);
       expect(avgTime).toBeLessThan(10); // Should be fast
     });
   });

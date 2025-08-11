@@ -455,7 +455,6 @@ describe('Async Operations Edge Cases', () => {
 
 // Run tests when executed directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  console.log('Running async operations edge case tests...');
 
   // Run all tests
   const { run } = await import('../test-runner.js');

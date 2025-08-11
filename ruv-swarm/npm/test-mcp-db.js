@@ -7,7 +7,6 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 async function testMCPDatabaseUpdates() {
-    console.log('🧪 Testing MCP Database Updates\n');
     
     // Get initial DB state
     const dbPath = path.join(__dirname, 'data', 'ruv-swarm.db');
@@ -28,11 +27,8 @@ async function testMCPDatabaseUpdates() {
         agent_memory: await getCount('agent_memory')
     };
     
-    console.log('📊 Initial Database State:');
-    console.log(JSON.stringify(initialCounts, null, 2));
     
     // Start MCP server
-    console.log('\n🚀 Starting MCP server...');
     const serverProcess = spawn('node', ['bin/ruv-swarm-clean.js', 'mcp', 'start'], {
         stdio: ['pipe', 'pipe', 'pipe']
     });
@@ -52,28 +48,23 @@ async function testMCPDatabaseUpdates() {
     
     try {
         await client.connect(transport);
-        console.log('✅ Connected to MCP server');
         
         // Initialize a swarm
-        console.log('\n📝 Creating new swarm...');
         await client.callTool('swarm_init', {
             topology: 'mesh',
             maxAgents: 3
         });
         
         // Spawn some agents
-        console.log('🤖 Spawning agents...');
         await client.callTool('agent_spawn', { type: 'researcher' });
         await client.callTool('agent_spawn', { type: 'coder' });
         
         // Create a task
-        console.log('📋 Creating task...');
         await client.callTool('task_orchestrate', {
             task: 'Test database persistence'
         });
         
         // Store memory
-        console.log('💾 Storing agent memory...');
         await client.callTool('memory_usage', {
             action: 'store',
             key: 'test/verification',
@@ -91,27 +82,17 @@ async function testMCPDatabaseUpdates() {
             agent_memory: await getCount('agent_memory')
         };
         
-        console.log('\n📊 Final Database State:');
-        console.log(JSON.stringify(finalCounts, null, 2));
         
-        console.log('\n📈 Changes:');
-        console.log(`Swarms: ${initialCounts.swarms} → ${finalCounts.swarms} (+${finalCounts.swarms - initialCounts.swarms})`);
-        console.log(`Agents: ${initialCounts.agents} → ${finalCounts.agents} (+${finalCounts.agents - initialCounts.agents})`);
-        console.log(`Tasks: ${initialCounts.tasks} → ${finalCounts.tasks} (+${finalCounts.tasks - initialCounts.tasks})`);
-        console.log(`Memory: ${initialCounts.agent_memory} → ${finalCounts.agent_memory} (+${finalCounts.agent_memory - initialCounts.agent_memory})`);
         
         // Check specific entries
-        console.log('\n🔍 Verifying specific entries:');
         
         db.all('SELECT * FROM swarms ORDER BY created_at DESC LIMIT 1', (err, rows) => {
             if (!err && rows.length > 0) {
-                console.log('✅ Latest swarm:', rows[0]);
             }
         });
         
         db.all('SELECT * FROM agent_memory WHERE key LIKE "test/%" LIMIT 1', (err, rows) => {
             if (!err && rows.length > 0) {
-                console.log('✅ Test memory found:', rows[0]);
             }
         });
         
@@ -126,7 +107,6 @@ async function testMCPDatabaseUpdates() {
 
 // Simpler direct test
 async function directDatabaseTest() {
-    console.log('\n\n🔧 Direct Database Operation Test\n');
     
     const dbPath = path.join(__dirname, 'data', 'ruv-swarm.db');
     const { DatabaseManager } = require('./src/database');
@@ -138,7 +118,6 @@ async function directDatabaseTest() {
         max_agents: 5,
         strategy: 'test-strategy'
     });
-    console.log('✅ Created swarm:', swarmId);
     
     // Create an agent
     const agentId = await dbManager.createAgent(swarmId, {
@@ -146,18 +125,15 @@ async function directDatabaseTest() {
         name: 'Test Agent',
         capabilities: ['testing', 'validation']
     });
-    console.log('✅ Created agent:', agentId);
     
     // Store memory
     await dbManager.storeMemory(agentId, 'test/direct', {
         timestamp: Date.now(),
         message: 'Direct database test'
     });
-    console.log('✅ Stored memory');
     
     // Verify
     const memory = await dbManager.getMemory(agentId, 'test/direct');
-    console.log('✅ Retrieved memory:', memory);
 }
 
 // Run tests
@@ -165,7 +141,6 @@ async function directDatabaseTest() {
     try {
         await testMCPDatabaseUpdates();
         await directDatabaseTest();
-        console.log('\n✅ All database tests completed successfully!');
     } catch (error) {
         console.error('❌ Test failed:', error);
         process.exit(1);

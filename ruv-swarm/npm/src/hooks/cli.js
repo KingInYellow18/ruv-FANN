@@ -22,7 +22,6 @@ async function main() {
     const result = await handleHook(hookType, options);
 
     // Output JSON response for Claude Code to parse
-    console.log(JSON.stringify(result, null, 2));
 
     // Exit with appropriate code
     if (result.continue === false) {

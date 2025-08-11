@@ -37,7 +37,6 @@ class RuvSwarmHooks {
   async initializePersistence() {
     try {
       this.persistence = new SwarmPersistence();
-      console.log('🗄️ Hook persistence layer initialized');
     } catch (error) {
       console.warn('⚠️ Failed to initialize persistence layer:', error.message);
       console.warn('⚠️ Operating in memory-only mode');
@@ -751,16 +750,12 @@ EOF
 
             // Log commit info
             const commitHash = execSync('git rev-parse HEAD', { encoding: 'utf-8' }).trim();
-            console.log(`✅ Committed agent work: ${commitHash.substring(0, 7)}`);
 
             // Push if requested and configured
             if (pushToGithub && process.env.RUV_SWARM_AUTO_PUSH === 'true') {
-              console.log('📤 Pushing to GitHub...');
               execSync('git push', { stdio: 'inherit' });
-              console.log('✅ Pushed to GitHub');
             }
           } else {
-            console.log('ℹ️ No changes to commit');
           }
 
         } catch (gitError) {
@@ -962,11 +957,6 @@ EOF
       results.metrics = metricsPath;
     }
 
-    console.log('\n🎯 Session Summary:');
-    console.log(`Duration: ${this.formatDuration(Date.now() - this.sessionData.startTime)}`);
-    console.log(`Operations: ${this.sessionData.operations.length}`);
-    console.log(`Tokens Saved: ${this.sessionData.metrics.tokensSaved}`);
-    console.log(`Patterns Improved: ${this.sessionData.metrics.patternsImproved}`);
 
     return {
       continue: true,
@@ -1763,7 +1753,6 @@ ${this.sessionData.learnings.slice(-5).map(l =>
         sessionId: this.getSessionId(),
       });
 
-      console.log(`📝 Notification stored in database: ${memoryKey}`);
     } catch (error) {
       console.error('❌ Failed to store notification in database:', error.message);
     }
@@ -1812,7 +1801,6 @@ ${this.sessionData.learnings.slice(-5).map(l =>
         // Update agent status in database
         await this.persistence.updateAgentStatus(agentId, 'completed');
 
-        console.log(`✅ Agent ${agentId} completion stored in database`);
       } catch (error) {
         console.error('❌ Failed to store agent completion:', error.message);
       }
@@ -1861,7 +1849,6 @@ ${this.sessionData.learnings.slice(-5).map(l =>
         const memory = await this.persistence.getAgentMemory(targetAgentId, key);
 
         if (memory) {
-          console.log(`📖 Retrieved shared memory from database: ${key}`);
           return memory.value;
         }
       } catch (error) {
@@ -1884,7 +1871,6 @@ ${this.sessionData.learnings.slice(-5).map(l =>
       try {
         const targetAgentId = agentId || 'shared-memory';
         await this.persistence.storeAgentMemory(targetAgentId, key, value);
-        console.log(`📝 Stored shared memory in database: ${key}`);
       } catch (error) {
         console.error('❌ Failed to store shared memory:', error.message);
       }

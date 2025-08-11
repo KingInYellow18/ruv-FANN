@@ -61,11 +61,9 @@ class ClaudeIntegrationCore {
      * Initialize Claude integration
      */
   async initialize() {
-    console.log('🔧 Initializing Claude Code integration...');
 
     // Check if files exist (unless force setup)
     if (!this.forceSetup && await this.checkExistingFiles()) {
-      console.log('   ℹ️  Claude integration files already exist (use --force to regenerate)');
       return { success: true, message: 'Integration files already exist' };
     }
 
@@ -75,7 +73,6 @@ class ClaudeIntegrationCore {
         success: true,
       };
 
-      console.log('✅ Claude integration initialized successfully');
       return results;
     } catch (error) {
       console.error('❌ Failed to initialize Claude integration:', error.message);

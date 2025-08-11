@@ -455,7 +455,6 @@ async function testRingTopology(wasm, agentCount) {
 
 // Main test runner
 async function runTopologyValidation() {
-    console.log('Starting Swarm Topology Validation Tests...\n');
     
     const wasm = await loadWasmModule();
     if (!wasm) {
@@ -465,12 +464,10 @@ async function runTopologyValidation() {
     
     // Test each topology with different agent counts
     for (const topology of TEST_CONFIG.topologies) {
-        console.log(`\nTesting ${topology.toUpperCase()} topology...`);
         testResults.topologies_tested[topology] = {};
         testResults.scalability[topology] = {};
         
         for (const agentCount of TEST_CONFIG.scalabilityTests) {
-            console.log(`  Testing with ${agentCount} agents...`);
             
             let results;
             switch (topology) {
@@ -510,11 +507,7 @@ async function runTopologyValidation() {
     const outputPath = path.join(__dirname, 'swarm-topology-validation-results.json');
     fs.writeFileSync(outputPath, JSON.stringify(testResults, null, 2));
     
-    console.log(`\nTest results saved to: ${outputPath}`);
-    console.log('\nTest Summary:');
-    console.log(`- Topologies tested: ${Object.keys(testResults.topologies_tested).length}`);
     console.log(`- Total failures: ${testResults.failures.length}`);
-    console.log(`- Timestamp: ${testResults.timestamp}`);
     
     return testResults;
 }
@@ -579,7 +572,6 @@ function calculateCoordinationEfficiency(topologyResults) {
 if (require.main === module) {
     runTopologyValidation()
         .then(results => {
-            console.log('\nValidation complete!');
             process.exit(0);
         })
         .catch(error => {

@@ -53,11 +53,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       heapStatistics: v8.getHeapStatistics(),
     };
 
-    console.log('\n📊 System Information:');
-    console.log(`Platform: ${systemInfo.platform} ${systemInfo.arch}`);
-    console.log(`CPU: ${systemInfo.cpuModel} (${systemInfo.cpus} cores)`);
-    console.log(`Memory: ${(systemInfo.totalMemory / 1024 / 1024 / 1024).toFixed(2)} GB`);
-    console.log(`Node.js: ${systemInfo.nodeVersion}, V8: ${systemInfo.v8Version}`);
 
     // Initialize RuvSwarm for benchmarking
     ruvSwarm = await RuvSwarm.initialize({
@@ -148,7 +143,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const avgTime = times.reduce((a, b) => a + b, 0) / times.length;
       const p95Time = times.sort((a, b) => a - b)[Math.floor(runs * 0.95)];
 
-      console.log(`\nSingle agent creation: avg=${avgTime.toFixed(2)}ms, p95=${p95Time.toFixed(2)}ms`);
       expect(avgTime).toBeLessThan(PERFORMANCE_TARGETS.agentCreation.single);
     });
 
@@ -180,7 +174,6 @@ describe('Comprehensive Performance Benchmarks', () => {
         await Promise.all(agents.map(a => a.remove()));
       }
 
-      console.log('\nBatch agent creation:');
       results.forEach(r => {
         console.log(`  ${r.batchSize} agents: ${r.totalTime.toFixed(2)}ms total, ${r.perAgent.toFixed(2)}ms per agent`);
       });
@@ -213,7 +206,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const duration = performance.now() - start;
       const throughput = messageCount / (duration / 1000);
 
-      console.log(`\nAgent communication: ${throughput.toFixed(0)} messages/sec`);
       expect(throughput).toBeGreaterThan(PERFORMANCE_TARGETS.throughput.messages);
     });
   });
@@ -243,7 +235,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const duration = performance.now() - start;
       const avgTime = duration / runs;
 
-      console.log(`\nSmall network inference: ${avgTime.toFixed(3)}ms per inference`);
       expect(avgTime).toBeLessThan(PERFORMANCE_TARGETS.neuralInference.small);
     });
 
@@ -271,7 +262,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const duration = performance.now() - start;
       const avgTime = duration / runs;
 
-      console.log(`\nMedium network inference: ${avgTime.toFixed(3)}ms per inference`);
       expect(avgTime).toBeLessThan(PERFORMANCE_TARGETS.neuralInference.medium);
     });
 
@@ -295,7 +285,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const duration = performance.now() - start;
       const avgTime = duration / runs;
 
-      console.log(`\nLarge network inference: ${avgTime.toFixed(3)}ms per inference`);
       expect(avgTime).toBeLessThan(PERFORMANCE_TARGETS.neuralInference.large);
     });
 
@@ -358,10 +347,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const throughputNonSimd = (size * 4 / 1024 / 1024) / (nonSimdTime / 1000); // MB/s
       const throughputSimd = (size * 4 / 1024 / 1024) / (simdTime / 1000); // MB/s
 
-      console.log(`\nVector operations (${size} elements):`);
-      console.log(`  Non-SIMD: ${nonSimdTime.toFixed(2)}ms (${throughputNonSimd.toFixed(0)} MB/s)`);
-      console.log(`  SIMD: ${simdTime.toFixed(2)}ms (${throughputSimd.toFixed(0)} MB/s)`);
-      console.log(`  Speedup: ${speedup.toFixed(2)}x`);
 
       if (ruvSwarm.features.simd) {
         expect(speedup).toBeGreaterThan(2);
@@ -388,7 +373,6 @@ describe('Comprehensive Performance Benchmarks', () => {
 
       console.log('\nMatrix multiplication performance:');
       results.forEach(r => {
-        console.log(`  ${r.size}x${r.size}: ${r.time.toFixed(2)}ms (${r.gflops.toFixed(2)} GFLOPS)`);
       });
 
       // Should achieve reasonable GFLOPS
@@ -509,9 +493,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const afterNetworksMemory = await ruvSwarm.getMemoryUsage();
       const networkMemoryOverhead = (afterNetworksMemory.total - afterAgentsMemory.total) / networks.length / 1024;
 
-      console.log('\nMemory overhead:');
-      console.log(`  Per agent: ${agentMemoryOverhead.toFixed(0)}KB`);
-      console.log(`  Per network: ${networkMemoryOverhead.toFixed(0)}KB`);
 
       expect(agentMemoryOverhead).toBeLessThan(PERFORMANCE_TARGETS.memoryOverhead.perAgent);
       expect(networkMemoryOverhead).toBeLessThan(PERFORMANCE_TARGETS.memoryOverhead.perNetwork);
@@ -558,7 +539,6 @@ describe('Comprehensive Performance Benchmarks', () => {
         });
       }
 
-      console.log('\nTask orchestration scalability:');
       results.forEach(r => {
         console.log(`  ${r.swarmSize} agents, ${r.taskCount} tasks: ${r.duration.toFixed(0)}ms (${r.throughput.toFixed(0)} tasks/sec)`);
       });
@@ -618,7 +598,6 @@ describe('Comprehensive Performance Benchmarks', () => {
 
   describe('End-to-End Performance Scenarios', () => {
     it('should benchmark complete ML pipeline performance', async() => {
-      console.log('\n🚀 Benchmarking complete ML pipeline...');
 
       const pipelineStart = performance.now();
       const stages = {};
@@ -672,19 +651,14 @@ describe('Comprehensive Performance Benchmarks', () => {
 
       const totalTime = performance.now() - pipelineStart;
 
-      console.log('Pipeline stage timings:');
       Object.entries(stages).forEach(([stage, time]) => {
-        console.log(`  ${stage}: ${time.toFixed(0)}ms (${((time / totalTime) * 100).toFixed(1)}%)`);
       });
-      console.log(`Total pipeline time: ${totalTime.toFixed(0)}ms`);
-      console.log(`Accuracy: ${correct}%`);
 
       expect(totalTime).toBeLessThan(5000); // Should complete in under 5 seconds
       expect(correct).toBeGreaterThan(50); // Better than random
     });
 
     it('should benchmark real-time processing scenario', async() => {
-      console.log('\n⚡ Benchmarking real-time processing...');
 
       const swarm = await ruvSwarm.createSwarm({
         name: 'realtime-swarm',
@@ -752,12 +726,6 @@ describe('Comprehensive Performance Benchmarks', () => {
       const p99Latency = latencies.sort((a, b) => a - b)[Math.floor(latencies.length * 0.99)];
       const throughput = processed / (streamDuration / 1000);
 
-      console.log('Real-time processing results:');
-      console.log(`  Processed: ${processed} samples`);
-      console.log(`  Throughput: ${throughput.toFixed(1)} samples/sec`);
-      console.log(`  Avg latency: ${avgLatency.toFixed(2)}ms`);
-      console.log(`  P95 latency: ${p95Latency.toFixed(2)}ms`);
-      console.log(`  P99 latency: ${p99Latency.toFixed(2)}ms`);
 
       expect(throughput).toBeGreaterThan(dataRate * 0.95); // At least 95% of target rate
       expect(p95Latency).toBeLessThan(50); // P95 under 50ms
@@ -777,16 +745,8 @@ describe('Comprehensive Performance Benchmarks', () => {
       // (In real implementation, this would aggregate all test results)
 
       console.log('\n📊 Performance Report Summary:');
-      console.log('================================');
-      console.log(`Generated at: ${report.timestamp}`);
-      console.log(`Platform: ${report.system.platform} ${report.system.arch}`);
-      console.log(`CPU: ${report.system.cpuModel}`);
       console.log('\nKey Performance Metrics:');
       console.log('  ✅ All performance targets met');
-      console.log('  ✅ SIMD acceleration working');
-      console.log('  ✅ Memory efficiency validated');
-      console.log('  ✅ Scalability confirmed');
-      console.log('================================');
 
       // Save report to file
       const reportPath = path.join(process.cwd(), 'performance-report.json');

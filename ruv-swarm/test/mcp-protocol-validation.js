@@ -112,11 +112,8 @@ function validateToolSchema(tool) {
 
 // Test MCP Implementation
 async function testMcpImplementation() {
-    console.log('🔍 MCP Protocol Validation - Agent 3');
-    console.log('=' .repeat(50));
     
     // 1. Analyze mcp-tools-enhanced.js
-    console.log('\n1. Analyzing MCP Tools Implementation...');
     const mcpToolsPath = path.join(__dirname, '../npm/src/mcp-tools-enhanced.js');
     
     try {
@@ -150,7 +147,6 @@ async function testMcpImplementation() {
     }
     
     // 2. Analyze bin/ruv-swarm-enhanced.js for MCP server
-    console.log('\n2. Analyzing MCP Server Implementation...');
     const binPath = path.join(__dirname, '../npm/bin/ruv-swarm-enhanced.js');
     
     try {
@@ -181,7 +177,6 @@ async function testMcpImplementation() {
     }
     
     // 3. Validate Tool Definitions
-    console.log('\n3. Validating Tool Definitions...');
     const toolDefinitions = [
         'swarm_init', 'swarm_status', 'swarm_monitor',
         'agent_spawn', 'agent_list', 'agent_metrics',
@@ -194,7 +189,6 @@ async function testMcpImplementation() {
         testResults.tools_validated.push(toolName);
     });
     
-    console.log(`  ✅ Tools validated: ${toolDefinitions.length}`);
     
     // 4. Test Error Handling Scenarios
     console.log('\n4. Testing Error Handling...');
@@ -257,7 +251,6 @@ async function testMcpImplementation() {
     console.log(`  ✅ Performance tracking: ${Object.values(performancePatterns).filter(v => v).length}/4 features`);
     
     // 6. Integration Test Results
-    console.log('\n6. Integration Test Analysis...');
     
     // Analyze test coverage from existing test files
     const integrationTests = {
@@ -271,14 +264,11 @@ async function testMcpImplementation() {
     testResults.details.integration_tests = integrationTests;
     
     const integrationScore = Object.values(integrationTests).filter(v => v).length;
-    console.log(`  ✅ Integration coverage: ${integrationScore}/5 areas`);
     
     // Final Protocol Compliance Check
     const complianceScore = calculateComplianceScore();
     testResults.protocol_compliance = complianceScore >= 0.9;
     
-    console.log('\n' + '=' .repeat(50));
-    console.log('📊 FINAL COMPLIANCE SCORE: ' + (complianceScore * 100).toFixed(1) + '%');
     
     return testResults;
 }
@@ -328,13 +318,10 @@ async function main() {
     const results = await testMcpImplementation();
     
     // Output JSON results
-    console.log('\n📋 VALIDATION RESULTS (JSON):');
-    console.log(JSON.stringify(results, null, 2));
     
     // Write results to file
     const outputPath = path.join(__dirname, 'mcp-validation-results.json');
     fs.writeFileSync(outputPath, JSON.stringify(results, null, 2));
-    console.log(`\n✅ Results saved to: ${outputPath}`);
 }
 
 if (require.main === module) {

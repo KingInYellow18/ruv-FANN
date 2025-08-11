@@ -324,7 +324,6 @@ describe('Edge Cases for 100% Coverage', () => {
 
 // Run tests when executed directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  console.log('Running edge case tests for 100% coverage...');
 
   // Run all tests
   const { run } = await import('./test-runner.js');

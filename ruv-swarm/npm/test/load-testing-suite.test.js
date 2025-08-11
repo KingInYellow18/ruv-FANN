@@ -44,8 +44,6 @@ class LoadTestingSuite extends EventEmitter {
   }
 
   async runLoadTests() {
-    console.log('🔥 Starting Load Testing Suite');
-    console.log('==============================\n');
 
     this.logSystemInfo();
     this.startSystemMonitoring();
@@ -80,10 +78,7 @@ class LoadTestingSuite extends EventEmitter {
   }
 
   logSystemInfo() {
-    console.log('📊 System Information:');
     console.log(`   Platform: ${this.testResults.systemInfo.platform} ${this.testResults.systemInfo.arch}`);
-    console.log(`   Node.js: ${this.testResults.systemInfo.nodeVersion}`);
-    console.log(`   CPUs: ${this.testResults.systemInfo.cpus}`);
     console.log(`   Memory: ${(this.testResults.systemInfo.totalMemory / 1024 / 1024 / 1024).toFixed(1)}GB total`);
     console.log(`   Free: ${(this.testResults.systemInfo.freeMemory / 1024 / 1024 / 1024).toFixed(1)}GB\n`);
   }
@@ -115,7 +110,6 @@ class LoadTestingSuite extends EventEmitter {
   }
 
   async runGradualLoadTest() {
-    console.log('📈 Scenario 1: Gradual Load Increase (10 → 60 agents)');
 
     const scenario = {
       name: 'Gradual Load Increase',
@@ -144,7 +138,6 @@ class LoadTestingSuite extends EventEmitter {
 
       // Gradually increase load from 10 to 60 agents
       for (let batch = 10; batch <= 60; batch += 10) {
-        console.log(`   Spawning batch: ${batch} agents...`);
 
         const batchStartTime = Date.now();
         const batchPromises = [];
@@ -176,7 +169,6 @@ class LoadTestingSuite extends EventEmitter {
           agentsSpawned: scenario.agents.length,
         });
 
-        console.log(`     Spawned ${scenario.agents.length} agents in ${batchSpawnTime}ms`);
 
         // Execute tasks for current batch
         const taskPromises = scenario.agents.map((agent, i) => {
@@ -220,11 +212,9 @@ class LoadTestingSuite extends EventEmitter {
 
     scenario.duration = Date.now() - scenario.startTime;
     this.testResults.scenarios.push(scenario);
-    console.log('');
   }
 
   async runBurstLoadTest() {
-    console.log('💥 Scenario 2: Burst Load Test (0 → 50 agents instantly)');
 
     const scenario = {
       name: 'Burst Load Test',
@@ -253,7 +243,6 @@ class LoadTestingSuite extends EventEmitter {
       });
 
       // Spawn all 50 agents simultaneously
-      console.log('   Spawning 50 agents simultaneously...');
       const spawnStartTime = Date.now();
 
       const spawnPromises = Array.from({ length: 50 }, (_, i) =>
@@ -274,10 +263,8 @@ class LoadTestingSuite extends EventEmitter {
       scenario.agents = spawnedAgents.filter(agent => agent !== null);
       scenario.metrics.spawnTime = Date.now() - spawnStartTime;
 
-      console.log(`     Spawned ${scenario.agents.length}/50 agents in ${scenario.metrics.spawnTime}ms`);
 
       // Execute tasks simultaneously
-      console.log('   Executing tasks simultaneously...');
       const execStartTime = Date.now();
       let firstResponseReceived = false;
 
@@ -311,8 +298,6 @@ class LoadTestingSuite extends EventEmitter {
 
       scenario.passed = scenario.agents.length >= 45 && scenario.metrics.errors.length < 10;
 
-      console.log(`   First response: ${scenario.metrics.firstResponseTime}ms`);
-      console.log(`   All responses: ${scenario.metrics.allResponsesTime}ms`);
       console.log(`   Average response: ${validResponses.length > 0 ? Math.round(validResponses.reduce((a, b) => a + b, 0) / validResponses.length) : 'N/A'}ms`);
       console.log(`   Errors: ${scenario.metrics.errors.length}`);
 
@@ -323,11 +308,9 @@ class LoadTestingSuite extends EventEmitter {
 
     scenario.duration = Date.now() - scenario.startTime;
     this.testResults.scenarios.push(scenario);
-    console.log('');
   }
 
   async runSustainedLoadTest() {
-    console.log('⏰ Scenario 3: Sustained Load Test (50 agents for 5 minutes)');
 
     const scenario = {
       name: 'Sustained Load Test',
@@ -364,7 +347,6 @@ class LoadTestingSuite extends EventEmitter {
       );
 
       scenario.agents = await Promise.all(spawnPromises);
-      console.log(`   Spawned ${scenario.agents.length} agents`);
 
       const initialMemory = process.memoryUsage().heapUsed;
       const testDuration = 5 * 60 * 1000; // 5 minutes
@@ -373,7 +355,6 @@ class LoadTestingSuite extends EventEmitter {
 
       let taskCounter = 0;
 
-      console.log('   Running sustained load for 5 minutes...');
 
       while (Date.now() < endTime) {
         const batchPromises = scenario.agents.map(async(agent, i) => {
@@ -423,9 +404,6 @@ class LoadTestingSuite extends EventEmitter {
                              scenario.metrics.errors.length < 50 &&
                              scenario.metrics.memoryGrowth < 200 * 1024 * 1024; // Less than 200MB growth
 
-      console.log(`   Tasks completed: ${scenario.metrics.tasksCompleted}`);
-      console.log(`   Average task time: ${scenario.metrics.avgTaskTime}ms`);
-      console.log(`   Memory growth: ${Math.round(scenario.metrics.memoryGrowth / 1024 / 1024)}MB`);
       console.log(`   Error rate: ${((scenario.metrics.errors.length / scenario.metrics.tasksCompleted) * 100).toFixed(2)}%`);
 
     } catch (error) {
@@ -435,11 +413,9 @@ class LoadTestingSuite extends EventEmitter {
 
     scenario.duration = Date.now() - scenario.startTime;
     this.testResults.scenarios.push(scenario);
-    console.log('');
   }
 
   async runMixedWorkloadTest() {
-    console.log('🎭 Scenario 4: Mixed Workload Test (different agent types)');
 
     const scenario = {
       name: 'Mixed Workload Test',
@@ -481,7 +457,6 @@ class LoadTestingSuite extends EventEmitter {
         { type: 'coordinator', count: 5 },
       ];
 
-      console.log('   Spawning mixed agent types...');
       for (const { type, count } of agentTypes) {
         const typePromises = Array.from({ length: count }, (_, i) =>
           swarm.spawn({ type, name: `${type}-${i}` }),
@@ -492,11 +467,9 @@ class LoadTestingSuite extends EventEmitter {
         scenario.metrics.tasksByType[type] = 0;
         scenario.metrics.avgTimesByType[type] = [];
 
-        console.log(`     ${type}: ${typeAgents.length} agents`);
       }
 
       // Execute type-specific tasks
-      console.log('   Executing type-specific workloads...');
 
       const workloadPromises = Object.entries(scenario.agents).map(async([agentType, agents]) => {
         const type = agentType.slice(0, -1); // Remove 's' suffix
@@ -545,10 +518,6 @@ class LoadTestingSuite extends EventEmitter {
                              totalTasks >= 150 &&
                              scenario.metrics.errors.length < 15;
 
-      console.log(`   Total agents: ${totalAgents}`);
-      console.log(`   Total tasks: ${totalTasks}`);
-      console.log('   Tasks by type:', scenario.metrics.tasksByType);
-      console.log('   Avg times by type:', scenario.metrics.avgTimesByType);
       console.log(`   Errors: ${scenario.metrics.errors.length}`);
 
     } catch (error) {
@@ -558,7 +527,6 @@ class LoadTestingSuite extends EventEmitter {
 
     scenario.duration = Date.now() - scenario.startTime;
     this.testResults.scenarios.push(scenario);
-    console.log('');
   }
 
   async runStressTest() {
@@ -598,7 +566,6 @@ class LoadTestingSuite extends EventEmitter {
       const maxBatchSize = 50;
 
       for (let targetCount = 10; targetCount <= 150; targetCount += batchSize) {
-        console.log(`   Attempting to reach ${targetCount} agents...`);
 
         try {
           // Spawn additional agents
@@ -629,7 +596,6 @@ class LoadTestingSuite extends EventEmitter {
           currentAgents.push(...spawnedBatch.filter(agent => agent !== null));
           scenario.maxAgentsReached = currentAgents.length;
 
-          console.log(`     Successfully spawned ${currentAgents.length} agents`);
 
           // Test execution with current agent count
           const taskPromises = currentAgents.map((agent, i) => {
@@ -656,7 +622,6 @@ class LoadTestingSuite extends EventEmitter {
           const memUsage = process.memoryUsage();
           const memoryMB = memUsage.heapUsed / 1024 / 1024;
 
-          console.log(`     Memory usage: ${memoryMB.toFixed(1)}MB`);
           console.log(`     Spawn failures: ${scenario.metrics.agentSpawnFailures}`);
           console.log(`     Execution failures: ${scenario.metrics.taskExecutionFailures}`);
 
@@ -692,7 +657,6 @@ class LoadTestingSuite extends EventEmitter {
       scenario.metrics.memoryAtFailure = process.memoryUsage().heapUsed / 1024 / 1024;
       scenario.passed = scenario.maxAgentsReached >= 80; // Minimum threshold for stress test
 
-      console.log(`   Maximum agents reached: ${scenario.maxAgentsReached}`);
       console.log('   Failure point:', scenario.failurePoint || 'No failure reached');
       console.log(`   Memory at end: ${scenario.metrics.memoryAtFailure.toFixed(1)}MB`);
 
@@ -703,7 +667,6 @@ class LoadTestingSuite extends EventEmitter {
 
     scenario.duration = Date.now() - scenario.startTime;
     this.testResults.scenarios.push(scenario);
-    console.log('');
   }
 
   getTasksForType(type, agentIndex) {
@@ -735,7 +698,6 @@ class LoadTestingSuite extends EventEmitter {
   }
 
   async generateLoadTestReport() {
-    console.log('📄 Generating Load Test Report...');
 
     // Calculate overall metrics
     const passedScenarios = this.testResults.scenarios.filter(s => s.passed).length;
@@ -769,8 +731,6 @@ class LoadTestingSuite extends EventEmitter {
     await fs.writeFile(reportPath, JSON.stringify(report, null, 2));
 
     // Console summary
-    console.log('\n🎯 LOAD TEST SUMMARY');
-    console.log('====================');
     console.log(`Scenarios Passed: ${passedScenarios}/${totalScenarios} (${report.summary.successRate})`);
     console.log(`Max Concurrent Agents: ${this.testResults.performance.maxConcurrentAgents}`);
     console.log(`Average Response Time: ${this.testResults.performance.avgResponseTime}ms`);
@@ -778,12 +738,9 @@ class LoadTestingSuite extends EventEmitter {
     console.log(`Peak Memory Usage: ${this.testResults.performance.memoryPeak.toFixed(1)}MB`);
     console.log(`Overall Status: ${this.testResults.passed ? '✅ PASSED' : '❌ FAILED'}`);
 
-    console.log('\n📋 Scenario Results:');
     this.testResults.scenarios.forEach(scenario => {
-      console.log(`   ${scenario.passed ? '✅' : '❌'} ${scenario.name} (${scenario.duration}ms)`);
     });
 
-    console.log(`\n📄 Detailed report saved to: ${reportPath}`);
 
     return report;
   }

@@ -4,16 +4,10 @@
  * Detailed SIMD detection test
  */
 
-console.log('🔍 Detailed SIMD Detection Analysis...\n');
 
 // Test 1: Check Node.js flags for SIMD support
-console.log('1. Node.js Version and Flags:');
-console.log('   Node.js version:', process.version);
-console.log('   V8 version:', process.versions.v8);
-console.log('   Process arguments:', process.execArgv);
 
 // Test 2: Different SIMD test modules
-console.log('\n2. Testing various SIMD bytecode patterns:');
 
 // Original test from ruv-swarm
 const originalSIMD = new Uint8Array([
@@ -53,16 +47,10 @@ const simpleV128 = new Uint8Array([
     0x60, 0x00, 0x01, 0x7b  // func type: () -> v128
 ]);
 
-console.log('   Original SIMD bytes valid:', WebAssembly.validate(originalSIMD));
-console.log('   Alternative SIMD bytes valid:', WebAssembly.validate(altSIMD));
-console.log('   Simple v128 type valid:', WebAssembly.validate(simpleV128));
 
 // Test 3: Check feature detection
-console.log('\n3. WebAssembly Feature Detection:');
-console.log('   WebAssembly object keys:', Object.keys(WebAssembly));
 
 // Test 4: Use a different approach - check Node.js documentation
-console.log('\n4. Alternative SIMD Detection Methods:');
 
 // Method 1: Try to instantiate a simple SIMD module
 try {
@@ -71,7 +59,6 @@ try {
         0x01, 0x00, 0x00, 0x00, // version
     ]);
     WebAssembly.validate(simdModule);
-    console.log('   Basic WASM validation works');
 } catch (e) {
     console.log('   Basic WASM validation failed:', e.message);
 }
@@ -99,7 +86,6 @@ const simdFeatureTest = () => {
     }
 };
 
-console.log('   v128.const instruction test:', simdFeatureTest());
 
 // Method 3: Check via compile
 const checkSIMDCompile = () => {
@@ -116,8 +102,5 @@ const checkSIMDCompile = () => {
     }
 };
 
-console.log('   SIMD compile test:', checkSIMDCompile());
 
-console.log('\n5. Environment Analysis:');
-console.log('   Process features:', process.features);
 console.log('   Available modules:', Object.keys(process.binding ? process.binding('natives') || {} : {}));

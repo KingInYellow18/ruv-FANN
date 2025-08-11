@@ -54,5 +54,3 @@ __global__ void matrixMul(float* A, float* B, float* C, int N) {
 afterEach(() => {
   // Clean up any test artifacts
 });
-
-console.log('🧪 @cuda-wasm/core test environment initialized');

@@ -99,7 +99,6 @@ export class RuvSwarm implements SwarmEventEmitter {
         this.wasmModule = wasmModule as any;
       } else {
         // Node.js environment
-        console.log('WASM support in Node.js - using pure JS implementation');
       }
 
       // Initialize swarm in WASM if available
@@ -303,7 +302,6 @@ export class RuvSwarm implements SwarmEventEmitter {
     
     if (!agent) {
       // No available agents, queue the task
-      console.log(`No available agents for task ${task.id}, queuing...`);
       return;
     }
 

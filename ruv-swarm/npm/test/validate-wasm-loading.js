@@ -12,13 +12,6 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-console.log('================================================');
-console.log('ruv-swarm v1.0.6 WASM Loading Validation');
-console.log('================================================');
-console.log(`Date: ${new Date().toISOString()}`);
-console.log(`Node Version: ${process.version}`);
-console.log(`Platform: ${process.platform}`);
-console.log('');
 
 const results = {
   testSuite: 'wasm-validation',
@@ -34,8 +27,6 @@ const results = {
 };
 
 async function testWasmLoading() {
-  console.log('1. Testing WASM Module Loading');
-  console.log('==============================');
 
   try {
     // Import the main module
@@ -46,7 +37,6 @@ async function testWasmLoading() {
       status: 'passed',
       message: 'Successfully imported RuvSwarm module',
     });
-    console.log('✅ Module imported successfully');
 
     // Check if WASM is loaded
     if (global._wasmModule || global.__ruv_swarm_wasm) {
@@ -55,14 +45,12 @@ async function testWasmLoading() {
         status: 'passed',
         message: 'WASM module detected in global scope',
       });
-      console.log('✅ WASM module loaded');
     } else {
       results.tests.push({
         name: 'WASM Module Detection',
         status: 'warning',
         message: 'WASM module not found in expected global scope',
       });
-      console.log('⚠️  WASM module not in global scope (may be encapsulated)');
     }
 
     // Create swarm instance to trigger WASM usage
@@ -72,7 +60,6 @@ async function testWasmLoading() {
       status: 'passed',
       message: 'Successfully created RuvSwarm instance',
     });
-    console.log('✅ Created RuvSwarm instance');
 
   } catch (error) {
     results.tests.push({
@@ -87,8 +74,6 @@ async function testWasmLoading() {
 }
 
 async function testWasmMemory() {
-  console.log('\n2. Testing WASM Memory Allocation');
-  console.log('=================================');
 
   try {
     // Check WASM files exist
@@ -100,7 +85,6 @@ async function testWasmMemory() {
       status: 'passed',
       message: `WASM file found: ${wasmStats.size} bytes`,
     });
-    console.log(`✅ WASM file exists: ${wasmStats.size} bytes`);
 
     // Read WASM file to check memory settings
     const wasmBuffer = await fs.readFile(wasmPath);
@@ -128,8 +112,6 @@ async function testWasmMemory() {
 }
 
 async function testWasmFunctionality() {
-  console.log('\n3. Testing WASM Functionality');
-  console.log('=============================');
 
   try {
     const { RuvSwarm, NeuralAgent } = await import('../src/index.js');
@@ -144,7 +126,6 @@ async function testWasmFunctionality() {
       status: 'passed',
       message: 'Successfully created agent via WASM',
     });
-    console.log('✅ Agent created successfully');
 
     // Test neural functionality
     const neuralAgent = new NeuralAgent('neural-test', 'researcher');
@@ -155,7 +136,6 @@ async function testWasmFunctionality() {
       status: 'passed',
       message: 'Neural agent initialized with WASM backend',
     });
-    console.log('✅ Neural agent initialized');
 
     // Test memory operations
     const memoryTest = {
@@ -174,7 +154,6 @@ async function testWasmFunctionality() {
           status: 'passed',
           message: 'WASM memory operations working correctly',
         });
-        console.log('✅ Memory operations verified');
       }
     }
 
@@ -190,8 +169,6 @@ async function testWasmFunctionality() {
 }
 
 async function testNoFallback() {
-  console.log('\n4. Verifying No Fallback Mode');
-  console.log('=============================');
 
   try {
     // Check console for fallback warnings
@@ -217,14 +194,12 @@ async function testNoFallback() {
         status: 'passed',
         message: 'WASM loaded without fallback',
       });
-      console.log('✅ No fallback mode detected');
     } else {
       results.tests.push({
         name: 'No Fallback Mode',
         status: 'failed',
         message: 'Fallback mode was triggered',
       });
-      console.log('❌ Fallback mode detected!');
       results.summary.failed++;
     }
 
@@ -251,15 +226,7 @@ async function generateReport() {
   await fs.mkdir(path.dirname(resultsPath), { recursive: true });
   await fs.writeFile(resultsPath, JSON.stringify(results, null, 2));
 
-  console.log('\n================================================');
-  console.log('Test Summary');
-  console.log('================================================');
-  console.log(`Total Tests: ${results.summary.total}`);
-  console.log(`Passed: ${results.summary.passed}`);
   console.log(`Failed: ${results.summary.failed}`);
-  console.log(`Pass Rate: ${results.summary.passRate}%`);
-  console.log('');
-  console.log(`Results saved to: ${resultsPath}`);
 
   // Exit with appropriate code
   process.exit(results.summary.failed > 0 ? 1 : 0);

@@ -19,7 +19,6 @@ class WasmValidator {
   }
 
   check(name, fn) {
-    console.log(`\n🔍 Checking: ${name}`);
     try {
       const result = fn();
       this.results.checks.push({
@@ -27,7 +26,6 @@ class WasmValidator {
         status: 'PASSED',
         result
       });
-      console.log(`✅ ${name}: PASSED`);
       return true;
     } catch (error) {
       this.results.checks.push({
@@ -42,8 +40,6 @@ class WasmValidator {
   }
 
   async runValidation() {
-    console.log('🧪 WASM Functionality Validation');
-    console.log('================================\n');
 
     // Check 1: WASM files exist and are valid
     this.check('WASM Files Present', () => {
@@ -114,7 +110,6 @@ class WasmValidator {
           throw new Error('WASM module has no exports');
         }
 
-        console.log(`  Found ${moduleExports.length} exports`);
         return true;
       } catch (error) {
         throw new Error(`WASM instantiation failed: ${error.message}`);
@@ -141,7 +136,6 @@ class WasmValidator {
             throw new Error('No memory allocated');
           }
           
-          console.log(JSON.stringify({ success: true, memory }));
         })().catch(e => {
           console.error(JSON.stringify({ error: e.message }));
           process.exit(1);
@@ -230,26 +224,18 @@ class WasmValidator {
     fs.writeFileSync('wasm-validation-report.json', JSON.stringify(report, null, 2));
 
     // Print summary
-    console.log('\n📊 Validation Summary');
-    console.log('====================');
-    console.log(`Total Checks: ${report.totalChecks}`);
-    console.log(`✅ Passed: ${report.passedChecks}`);
     console.log(`❌ Failed: ${report.failedChecks}`);
     
     if (report.wasmDetails.binarySize) {
-      console.log(`\nWASM Binary Size: ${(report.wasmDetails.binarySize / 1024).toFixed(2)} KB`);
     }
     
     if (report.wasmDetails.exportCount) {
-      console.log(`WASM Exports: ${report.wasmDetails.exportCount}`);
     }
     
     if (report.wasmDetails.memoryUsage) {
-      console.log(`Memory Usage: ${(report.wasmDetails.memoryUsage / 1024).toFixed(2)} KB`);
     }
 
     console.log(`\n${this.results.passed ? '✅ VALIDATION PASSED' : '❌ VALIDATION FAILED'}`);
-    console.log('Full report saved to: wasm-validation-report.json');
 
     return this.results.passed;
   }

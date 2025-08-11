@@ -155,7 +155,6 @@ class CognitivePatternEvolution {
       emergentPatterns: 0,
     });
 
-    console.log(`Initialized cognitive patterns for agent ${agentId}: ${initialPatterns.join(', ')}`);
   }
 
   /**
@@ -253,7 +252,6 @@ class CognitivePatternEvolution {
         effectiveness: patternEffectiveness,
       });
 
-      console.log(`Evolved cognitive patterns for agent ${agentId}: ${evolutionStrategy.type}`);
     }
   }
 
@@ -1066,7 +1064,6 @@ class CognitivePatternEvolution {
 
     this.crossAgentPatterns.set(session.id, exchangeMatrix);
 
-    console.log(`Cross-agent pattern evolution enabled for ${agentIds.length} agents`);
   }
 
   /**
@@ -1101,7 +1098,6 @@ class CognitivePatternEvolution {
         metrics.crossAgentTransfers += compatiblePatterns.length;
       }
 
-      console.log(`Transferred ${compatiblePatterns.length} patterns to agent ${targetAgentId}`);
     }
   }
 

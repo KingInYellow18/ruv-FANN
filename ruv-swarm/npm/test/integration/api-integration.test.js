@@ -484,6 +484,5 @@ describe('API Integration Tests', () => {
 
 // Run tests
 if (require.main === module) {
-  console.log('Running API Integration Tests...');
   require('../../node_modules/.bin/jest');
 }

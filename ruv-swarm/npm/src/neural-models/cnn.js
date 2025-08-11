@@ -392,7 +392,6 @@ class CNNModel extends NeuralModel {
         valAccuracy: valMetrics.accuracy,
       });
 
-      console.log(
         `Epoch ${epoch + 1}/${epochs} - ` +
         `Train Loss: ${avgTrainLoss.toFixed(4)}, ` +
         `Train Acc: ${(avgTrainAccuracy * 100).toFixed(2)}%, ` +

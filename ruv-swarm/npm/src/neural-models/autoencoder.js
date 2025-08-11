@@ -384,7 +384,6 @@ class AutoencoderModel extends NeuralModel {
 
       trainingHistory.push(historyEntry);
 
-      console.log(
         `Epoch ${epoch + 1}/${epochs} - ` +
         `Loss: ${avgTrainLoss.toFixed(4)} ` +
         `(Recon: ${avgReconLoss.toFixed(4)}, ` +

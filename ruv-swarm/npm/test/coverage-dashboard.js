@@ -156,29 +156,23 @@ async function getPresetCoverage(preset) {
 
 // Live monitoring function
 export async function startLiveMonitoring(intervalMs = 30000) {
-  console.log('📊 Starting live coverage monitoring...');
 
   // Initial tracking
   const initial = await trackCoverage();
-  console.log('\n📈 Initial Coverage:', initial?.coverage);
 
   // Set up interval
   const monitoringInterval = setInterval(async() => {
     const current = await trackCoverage();
     const progress = await generateProgressReport();
 
-    console.log('\n📊 Coverage Update:');
     console.log(`  Lines:      ${current.coverage.lines.toFixed(2)}% ${getProgressBar(current.coverage.lines)}`);
     console.log(`  Branches:   ${current.coverage.branches.toFixed(2)}% ${getProgressBar(current.coverage.branches)}`);
     console.log(`  Functions:  ${current.coverage.functions.toFixed(2)}% ${getProgressBar(current.coverage.functions)}`);
     console.log(`  Statements: ${current.coverage.statements.toFixed(2)}% ${getProgressBar(current.coverage.statements)}`);
-    console.log(`\n  ⏱️  Elapsed: ${Math.floor(current.elapsed / 1000)}s`);
-    console.log(`  📈 Improvement Rate: ${progress.rate.perMinute.toFixed(2)}% per minute`);
 
     // Check if we've reached 100%
     if (current.coverage.lines >= 100 && current.coverage.branches >= 100 &&
         current.coverage.functions >= 100 && current.coverage.statements >= 100) {
-      console.log('\n🎉 100% COVERAGE ACHIEVED! 🎉');
       clearInterval(monitoringInterval);
       await generateFinalReport();
     }
@@ -234,7 +228,6 @@ ${Object.entries(presetResults).map(([preset, result]) =>
 `;
 
   await fs.writeFile('FINAL_COVERAGE_REPORT.md', report);
-  console.log('\n📄 Final report generated: FINAL_COVERAGE_REPORT.md');
 
   return report;
 }

@@ -391,7 +391,6 @@ class SwarmIntelligence {
 
   // Collective learning - agents share experiences
   async collectiveLearning() {
-    console.log('\n🧠 Initiating Collective Learning...');
 
     // Gather all experiences
     const allExperiences = [];
@@ -558,7 +557,6 @@ class SwarmIntelligence {
 
 // Test suites
 async function runNeuralIntegrationTests() {
-  console.log('🧠 Starting Neural Network Integration Tests\n');
 
   const results = {
     passed: 0,
@@ -569,7 +567,6 @@ async function runNeuralIntegrationTests() {
   async function test(name, fn) {
     try {
       await fn();
-      console.log(`✅ ${name}`);
       results.passed++;
     } catch (error) {
       console.error(`❌ ${name}`);
@@ -774,10 +771,8 @@ async function runNeuralIntegrationTests() {
       adaptiveThreshold: 0.8,
     });
 
-    console.log('\n   Simulating agent lifecycle:');
 
     // Phase 1: Initial tasks
-    console.log('   Phase 1: Processing initial tasks...');
     for (let i = 0; i < 5; i++) {
       await agent.processTask({
         id: uuidv4(),
@@ -788,12 +783,10 @@ async function runNeuralIntegrationTests() {
     }
 
     // Phase 2: Learning
-    console.log('   Phase 2: Learning from experience...');
     const learningResult1 = await agent.learn();
     console.log(`   Initial learning: Error reduced by ${(learningResult1.improvement || 0).toFixed(4)}`);
 
     // Phase 3: More tasks with improved performance
-    console.log('   Phase 3: Processing with learned knowledge...');
     for (let i = 0; i < 5; i++) {
       await agent.processTask({
         id: uuidv4(),
@@ -803,7 +796,6 @@ async function runNeuralIntegrationTests() {
     }
 
     // Phase 4: Final learning
-    console.log('   Phase 4: Final learning cycle...');
     const learningResult2 = await agent.learn();
 
     const finalInsights = agent.getInsights();
@@ -814,7 +806,6 @@ async function runNeuralIntegrationTests() {
   });
 
   await test('Swarm Coordination with Neural Agents', async() => {
-    console.log('\n   Simulating swarm coordination:');
 
     const swarm = new SwarmIntelligence();
 
@@ -834,12 +825,10 @@ async function runNeuralIntegrationTests() {
       }
     }
 
-    console.log('   Created 3 teams with 2 agents each');
 
     // Process diverse tasks
     const taskTypes = ['research', 'development', 'analysis'];
     for (let round = 0; round < 3; round++) {
-      console.log(`   Round ${round + 1}: Processing tasks...`);
 
       for (const taskType of taskTypes) {
         const task = {
@@ -863,10 +852,8 @@ async function runNeuralIntegrationTests() {
     }
 
     // Collective learning
-    console.log('   Initiating collective learning...');
     const learningResult = await swarm.collectiveLearning();
 
-    console.log(`   Collective learning complete: ${learningResult.patternsIdentified} patterns found`);
 
     assert(learningResult.totalExperiences >= 18); // At least 6 agents * 3 tasks
     assert.strictEqual(learningResult.participatingAgents, 6);
@@ -881,7 +868,6 @@ async function runNeuralIntegrationTests() {
     const { output } = largeNN.forward(input);
     const forwardTime = Date.now() - startTime;
 
-    console.log(`   Large network forward pass: ${forwardTime}ms`);
 
     assert.strictEqual(output.length, 10);
     assert(forwardTime < 100); // Should be fast even with large network
@@ -910,7 +896,6 @@ async function runNeuralIntegrationTests() {
     const results = await Promise.all(promises);
     const totalTime = Date.now() - startTime;
 
-    console.log(`   Processed ${results.length} tasks concurrently in ${totalTime}ms`);
 
     assert.strictEqual(results.length, 10);
     results.forEach(r => assert(r.success !== undefined));
@@ -918,10 +903,7 @@ async function runNeuralIntegrationTests() {
   });
 
   // Summary
-  console.log('\n📊 Neural Integration Test Results');
-  console.log('─'.repeat(50));
   console.log(`Total Tests: ${results.passed + results.failed}`);
-  console.log(`✅ Passed: ${results.passed}`);
   console.log(`❌ Failed: ${results.failed}`);
 
   if (results.errors.length > 0) {

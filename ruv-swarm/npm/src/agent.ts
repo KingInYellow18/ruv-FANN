@@ -76,7 +76,6 @@ export class BaseAgent implements Agent {
 
   protected async executeTaskByType(task: Task): Promise<any> {
     // Base implementation - override in specialized agents
-    console.log(`Agent ${this.id} executing task ${task.id}: ${task.description}`);
     
     // Simulate work
     await new Promise(resolve => setTimeout(resolve, 100 + Math.random() * 400));
@@ -121,17 +120,14 @@ export class BaseAgent implements Agent {
 
   private async handleTaskAssignment(message: Message): Promise<void> {
     const task = message.payload as Task;
-    console.log(`Agent ${this.id} received task assignment: ${task.id}`);
     // Task execution is handled by the swarm coordinator
   }
 
   private async handleCoordination(message: Message): Promise<void> {
-    console.log(`Agent ${this.id} received coordination message from ${message.from}`);
     // Handle coordination logic
   }
 
   private async handleKnowledgeShare(message: Message): Promise<void> {
-    console.log(`Agent ${this.id} received knowledge share from ${message.from}`);
     // Store shared knowledge in memory
     if (this.config.memory) {
       this.config.memory.shortTerm.set(`knowledge_${message.id}`, message.payload);
@@ -139,7 +135,6 @@ export class BaseAgent implements Agent {
   }
 
   private async handleStatusUpdate(message: Message): Promise<void> {
-    console.log(`Agent ${this.id} received status update from ${message.from}`);
     // Process status update
   }
 
@@ -161,7 +156,6 @@ export class ResearcherAgent extends BaseAgent {
   }
 
   protected async executeTaskByType(task: Task): Promise<any> {
-    console.log(`Researcher ${this.id} analyzing: ${task.description}`);
     
     // Simulate research activities
     const phases = ['collecting_data', 'analyzing', 'synthesizing', 'reporting'];
@@ -196,7 +190,6 @@ export class CoderAgent extends BaseAgent {
   }
 
   protected async executeTaskByType(task: Task): Promise<any> {
-    console.log(`Coder ${this.id} implementing: ${task.description}`);
     
     // Simulate coding activities
     const steps = ['design', 'implement', 'test', 'refactor'];
@@ -234,7 +227,6 @@ export class AnalystAgent extends BaseAgent {
   }
 
   protected async executeTaskByType(task: Task): Promise<any> {
-    console.log(`Analyst ${this.id} analyzing: ${task.description}`);
     
     // Simulate analysis activities
     await new Promise(resolve => setTimeout(resolve, 400));

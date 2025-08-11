@@ -56,7 +56,6 @@ class MemoryIntegrationTest {
     // Create a test swarm and agents to satisfy foreign key constraints
     await this.setupTestEnvironment();
 
-    console.log('🧪 Memory Integration Test initialized with test database');
   }
 
   async setupTestEnvironment() {
@@ -96,16 +95,13 @@ class MemoryIntegrationTest {
       });
     }
 
-    console.log(`📦 Created test swarm with ${testAgents.length} agents`);
   }
 
   async runTest(name, testFunction) {
-    console.log(`\n🔬 Running: ${name}`);
     this.testResults.summary.total++;
 
     try {
       const result = await testFunction();
-      console.log(`✅ PASSED: ${name}`);
 
       this.testResults.tests.push({
         name,
@@ -234,12 +230,10 @@ class MemoryIntegrationTest {
     // Verify cross-agent notifications can be retrieved
     const crossAgentNotifications = await this.mcpTools.getCrossAgentNotifications();
 
-    console.log(`🔍 Debug: Found ${crossAgentNotifications.length} cross-agent notifications`);
 
     if (crossAgentNotifications.length === 0) {
       // Let's debug what's in the database
       const allMemories = await this.persistence.getAllMemory('coder-1');
-      console.log(`🔍 Debug: Agent coder-1 has ${allMemories.length} memories`);
       allMemories.forEach(m => console.log(`  - ${m.key}: ${JSON.stringify(m.value).substring(0, 100)}`));
 
       throw new Error('No cross-agent notifications found after integration');
@@ -281,8 +275,6 @@ class MemoryIntegrationTest {
 
     // Verify completion is in runtime memory
     const agent = this.hooks.sessionData.agents.get(completionData.agentId);
-    console.log('🔍 Debug: Agent in runtime memory:', agent);
-    console.log('🔍 Debug: All runtime agents:', Array.from(this.hooks.sessionData.agents.keys()));
 
     if (!agent || !agent.lastCompletion || agent.lastCompletion.taskId !== completionData.taskId) {
       // Let's manually ensure the agent exists in runtime
@@ -391,13 +383,10 @@ class MemoryIntegrationTest {
     const reportPath = path.join(process.cwd(), 'test', 'memory-integration-report.json');
     await fs.writeFile(reportPath, JSON.stringify(report, null, 2));
 
-    console.log(`\n📊 Test Report written to: ${reportPath}`);
     return report;
   }
 
   async run() {
-    console.log('🚀 Starting Memory System Integration Test');
-    console.log('📝 This test validates Issue #69 fixes\n');
 
     await this.initialize();
 
@@ -410,14 +399,7 @@ class MemoryIntegrationTest {
 
     const report = await this.generateReport();
 
-    console.log(`\n${ '='.repeat(60)}`);
-    console.log('📊 FINAL RESULTS');
-    console.log('='.repeat(60));
-    console.log(`Total Tests: ${report.summary.total}`);
-    console.log(`Passed: ${report.summary.passed}`);
     console.log(`Failed: ${report.summary.failed}`);
-    console.log(`Pass Rate: ${report.passingRate}`);
-    console.log(`\n${ report.conclusion}`);
 
     await this.cleanup();
 

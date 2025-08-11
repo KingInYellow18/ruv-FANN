@@ -297,7 +297,6 @@ class NeuralCoordinationProtocol {
       lastUpdate: Date.now(),
     });
 
-    console.log(`Registered agent ${agentId} with coordination protocol`);
     return agentInfo;
   }
 
@@ -385,7 +384,6 @@ class NeuralCoordinationProtocol {
     // Initialize communication channels for session
     await this.initializeCommunicationChannels(coordinationSession);
 
-    console.log(`Initialized coordination session ${sessionId} with strategy: ${strategy.name}`);
 
     return coordinationSession;
   }
@@ -680,7 +678,6 @@ class NeuralCoordinationProtocol {
       }
     }
 
-    console.log(`Initialized communication channels for session ${session.id}`);
   }
 
   /**

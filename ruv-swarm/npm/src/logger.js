@@ -45,14 +45,12 @@ export class Logger {
             if (this.enableStderr) {
                 console.error(output);
             } else {
-                console.log(output);
             }
         } else {
             const output = `${prefix}[${level}] ${message}`;
             if (this.enableStderr) {
                 console.error(output, Object.keys(data).length > 0 ? data : '');
             } else {
-                console.log(output, Object.keys(data).length > 0 ? data : '');
             }
         }
     }

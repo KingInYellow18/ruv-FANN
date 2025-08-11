@@ -38,7 +38,6 @@ class WasmIntegrationTests {
   }
 
   async setup() {
-    console.log('🔧 Setting up test environment...');
 
     // Initialize RuvSwarm with test configuration
     this.ruvSwarm = await RuvSwarm.initialize({
@@ -54,7 +53,6 @@ class WasmIntegrationTests {
     this.mcpTools = new EnhancedMCPTools();
     await this.mcpTools.initialize();
 
-    console.log('✅ Test environment ready\n');
   }
 
   async runAll() {
@@ -78,9 +76,7 @@ class WasmIntegrationTests {
 
     for (const test of tests) {
       try {
-        console.log(`\n🧪 Running: ${test.name}`);
         const { time } = await measureTime(() => test.call(this));
-        console.log(`✅ ${test.name} passed (${time.toFixed(1)}ms)`);
         passed++;
         this.testResults.push({ test: test.name, status: 'passed', time });
       } catch (error) {
@@ -229,7 +225,6 @@ class WasmIntegrationTests {
 
   async testNeuralNetworks() {
     if (!this.ruvSwarm.features.neural_networks) {
-      console.log('⚠️  Neural networks not available, skipping detailed tests');
       return;
     }
 
@@ -406,14 +401,9 @@ class WasmIntegrationTests {
   }
 
   printSummary(passed, failed) {
-    console.log(`\n${ '='.repeat(60)}`);
-    console.log('📊 Test Summary');
-    console.log('='.repeat(60));
-    console.log(`✅ Passed: ${passed}`);
     console.log(`❌ Failed: ${failed}`);
     console.log(`📈 Success Rate: ${((passed / (passed + failed)) * 100).toFixed(1)}%`);
 
-    console.log('\n📋 Detailed Results:');
     this.testResults.forEach(result => {
       const icon = result.status === 'passed' ? '✅' : '❌';
       const time = result.time ? ` (${result.time.toFixed(1)}ms)` : '';
@@ -421,8 +411,6 @@ class WasmIntegrationTests {
       console.log(`${icon} ${result.test}${time}${error}`);
     });
 
-    console.log('\n💾 Memory Usage:');
-    console.log(`Peak Memory: ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)}MB`);
 
     if (failed > 0) {
       process.exit(1);

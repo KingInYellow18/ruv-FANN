@@ -8,7 +8,6 @@ import assert from 'assert';
 
 // Test the protection logic in a way that's compatible with the existing test runner
 async function runProtectionTests() {
-  console.log('Running CLAUDE.md Protection Tests...\n');
 
   let passed = 0;
   let failed = 0;
@@ -16,7 +15,6 @@ async function runProtectionTests() {
   async function test(name, fn) {
     try {
       await fn();
-      console.log(`✓ ${name}`);
       passed++;
     } catch (error) {
       console.error(`✗ ${name}`);

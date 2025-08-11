@@ -9,7 +9,6 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-console.log('🔧 Testing WASM Loading Fix for Issue #41\n');
 
 const tests = {
   passed: [],
@@ -18,7 +17,6 @@ const tests = {
 };
 
 // Test 1: Check current WASM loading behavior
-console.log('1️⃣ Testing current WASM loading...');
 try {
   const testCode = `
     const { WasmModuleLoader } = require('ruv-swarm/src/wasm-loader.js');
@@ -27,7 +25,6 @@ try {
     (async () => {
       await loader.initialize('progressive');
       const status = loader.getModuleStatus();
-      console.log(JSON.stringify({ 
         isPlaceholder: status.core.placeholder,
         loaded: status.core.loaded 
       }));
@@ -48,7 +45,6 @@ try {
 }
 
 // Test 2: Check WASM file accessibility
-console.log('2️⃣ Checking WASM file paths...');
 try {
   const possiblePaths = [
     path.join(process.cwd(), 'node_modules/ruv-swarm/wasm/ruv_swarm_wasm_bg.wasm'),
@@ -59,12 +55,10 @@ try {
   let found = false;
   for (const wasmPath of possiblePaths) {
     if (fs.existsSync(wasmPath)) {
-      console.log(`  ✅ Found WASM at: ${wasmPath}`);
       found = true;
       
       // Check if we can read it
       const stats = fs.statSync(wasmPath);
-      console.log(`  📏 Size: ${stats.size} bytes`);
       
       // Verify it's a valid WASM file
       const buffer = fs.readFileSync(wasmPath);
@@ -87,7 +81,6 @@ try {
 }
 
 // Test 3: Test proposed fix approach
-console.log('3️⃣ Testing fix approach...');
 try {
   // This simulates what the fix should do
   const fixCode = `
@@ -101,19 +94,16 @@ try {
       const wasmPath = path.join(packageDir, 'wasm', 'ruv_swarm_wasm_bg.wasm');
       
       if (fs.existsSync(wasmPath)) {
-        console.log(JSON.stringify({ 
           success: true, 
           path: wasmPath,
           exists: true 
         }));
       } else {
-        console.log(JSON.stringify({ 
           success: false, 
           error: 'WASM not found' 
         }));
       }
     } catch (e) {
-      console.log(JSON.stringify({ 
         success: false, 
         error: e.message 
       }));
@@ -134,18 +124,15 @@ try {
 }
 
 // Test 4: Check if wasm-bindgen JS can be loaded
-console.log('4️⃣ Testing wasm-bindgen module loading...');
 try {
   const bindgenTest = `
     try {
       // Try to require the wasm-bindgen generated JS
       const wasmModule = require('ruv-swarm/wasm/ruv_swarm_wasm.js');
-      console.log(JSON.stringify({ 
         success: true, 
         hasExports: Object.keys(wasmModule).length > 0 
       }));
     } catch (e) {
-      console.log(JSON.stringify({ 
         success: false, 
         error: e.message 
       }));
@@ -166,7 +153,6 @@ try {
 }
 
 // Generate fix recommendations
-console.log('\n📋 Fix Recommendations for wasm-loader.js:\n');
 
 const fixCode = `
 // Recommended fix for #getWasmPathCandidates() method:
@@ -242,11 +228,8 @@ async #loadDirectWasm(wasmPath) {
 }
 `;
 
-console.log(fixCode);
 
 // Print test summary
-console.log('\n📊 Test Summary:');
-console.log(`✅ Passed: ${tests.passed.length}`);
 console.log(`❌ Failed: ${tests.failed.length}`);
 
 if (tests.failed.length > 0) {
@@ -255,7 +238,6 @@ if (tests.failed.length > 0) {
 }
 
 if (tests.suggestions.length > 0) {
-  console.log('\nSuggestions:');
   tests.suggestions.forEach(s => console.log(`  - ${s}`));
 }
 
@@ -271,6 +253,5 @@ const report = {
 };
 
 fs.writeFileSync('wasm-fix-test-report.json', JSON.stringify(report, null, 2));
-console.log('\n📄 Detailed report saved to: wasm-fix-test-report.json');
 
 process.exit(tests.failed.length > 0 ? 1 : 0);

@@ -31,9 +31,6 @@ class BenchmarkCLI {
     const outputFile = this.getArg(args, '--output');
 
     console.log('🚀 ruv-swarm Performance Benchmark\n');
-    console.log(`Test Type: ${testType}`);
-    console.log(`Iterations: ${iterations}`);
-    console.log('');
 
     const results = {
       metadata: {
@@ -52,7 +49,6 @@ class BenchmarkCLI {
 
     try {
       // 1. WASM Loading Benchmark
-      console.log('📦 WASM Module Loading...');
       const wasmStart = Date.now();
       // Simulate WASM loading
       await new Promise(resolve => setTimeout(resolve, 50));
@@ -62,10 +58,8 @@ class BenchmarkCLI {
         target: 100,
         status: wasmTime < 100 ? 'PASS' : 'SLOW',
       };
-      console.log(`   ✅ ${wasmTime}ms (target: <100ms)`);
 
       // 2. Swarm Initialization Benchmark
-      console.log('🐝 Swarm Initialization...');
       const swarmTimes = [];
       for (let i = 0; i < iterations; i++) {
         const start = Date.now();
@@ -83,10 +77,8 @@ class BenchmarkCLI {
         target: 10,
         status: avgSwarmTime < 10 ? 'PASS' : 'SLOW',
       };
-      console.log(`\n   ✅ Average: ${avgSwarmTime.toFixed(1)}ms (target: <10ms)`);
 
       // 3. Agent Spawning Benchmark
-      console.log('👥 Agent Spawning...');
       const agentTimes = [];
       for (let i = 0; i < iterations; i++) {
         const start = Date.now();
@@ -101,7 +93,6 @@ class BenchmarkCLI {
         target: 5,
         status: avgAgentTime < 5 ? 'PASS' : 'SLOW',
       };
-      console.log(`   ✅ Average: ${avgAgentTime.toFixed(1)}ms (target: <5ms)`);
 
       // 4. Neural Network Benchmark
       if (testType === 'comprehensive' || testType === 'neural') {
@@ -125,7 +116,6 @@ class BenchmarkCLI {
       }
 
       // 5. Memory Usage Benchmark
-      console.log('💾 Memory Usage...');
       const memUsage = process.memoryUsage();
       results.benchmarks.memory = {
         heapUsed: memUsage.heapUsed,
@@ -154,27 +144,18 @@ class BenchmarkCLI {
       const overallScore = (scores.length / Object.keys(results.benchmarks).length) * 100;
       results.overallScore = overallScore;
 
-      console.log('\n📊 Benchmark Summary:');
-      console.log(`   Overall Score: ${overallScore.toFixed(0)}%`);
-      console.log(`   WASM Loading: ${results.benchmarks.wasmLoading.status}`);
-      console.log(`   Swarm Init: ${results.benchmarks.swarmInit.status}`);
-      console.log(`   Agent Spawn: ${results.benchmarks.agentSpawn.status}`);
       if (results.benchmarks.neuralProcessing) {
-        console.log(`   Neural Processing: ${results.benchmarks.neuralProcessing.status}`);
       }
 
       // Save results
       if (outputFile) {
         await fs.writeFile(outputFile, JSON.stringify(results, null, 2));
-        console.log(`\n💾 Results saved to: ${outputFile}`);
       } else {
         const defaultPath = path.join(process.cwd(), '.ruv-swarm', 'benchmarks', `benchmark-${Date.now()}.json`);
         await fs.mkdir(path.dirname(defaultPath), { recursive: true });
         await fs.writeFile(defaultPath, JSON.stringify(results, null, 2));
-        console.log(`\n💾 Results saved to: ${path.relative(process.cwd(), defaultPath)}`);
       }
 
-      console.log('\n✅ Benchmark Complete!');
 
     } catch (error) {
       console.error('❌ Benchmark failed:', error.message);
@@ -187,20 +168,14 @@ class BenchmarkCLI {
 
     if (!file1 || !file2) {
       console.error('❌ Please provide two benchmark result files to compare');
-      console.log('Usage: ruv-swarm benchmark compare file1.json file2.json');
       process.exit(1);
     }
 
     try {
-      console.log('📊 Benchmark Comparison\n');
 
       const results1 = JSON.parse(await fs.readFile(file1, 'utf-8'));
       const results2 = JSON.parse(await fs.readFile(file2, 'utf-8'));
 
-      console.log('Comparing:');
-      console.log(`  File 1: ${file1} (${results1.metadata.timestamp})`);
-      console.log(`  File 2: ${file2} (${results2.metadata.timestamp})`);
-      console.log('');
 
       // Compare overall scores
       const score1 = results1.overallScore || 0;
@@ -208,10 +183,7 @@ class BenchmarkCLI {
       const scoreDiff = score2 - score1;
 
       console.log('📈 Overall Performance:');
-      console.log(`  File 1: ${score1.toFixed(1)}%`);
-      console.log(`  File 2: ${score2.toFixed(1)}%`);
       console.log(`  Change: ${scoreDiff > 0 ? '+' : ''}${scoreDiff.toFixed(1)}% ${scoreDiff > 0 ? '📈' : scoreDiff < 0 ? '📉' : '➡️'}`);
-      console.log('');
 
       // Compare individual benchmarks
       const benchmarks = new Set([
@@ -224,7 +196,6 @@ class BenchmarkCLI {
         const bench2 = results2.benchmarks?.[benchmark];
 
         if (bench1 && bench2) {
-          console.log(`🔍 ${benchmark}:`);
 
           if (bench1.average !== undefined && bench2.average !== undefined) {
             const diff = bench2.average - bench1.average;
@@ -234,14 +205,11 @@ class BenchmarkCLI {
 
           if (bench1.status && bench2.status) {
             const statusChange = bench1.status === bench2.status ? '=' : bench1.status === 'PASS' ? '📉' : '📈';
-            console.log(`  Status: ${bench1.status} → ${bench2.status} ${statusChange}`);
           }
-          console.log('');
         }
       }
 
       // Recommendations
-      console.log('💡 Recommendations:');
       if (scoreDiff > 5) {
         console.log('  ✅ Performance improved significantly');
       } else if (scoreDiff < -5) {

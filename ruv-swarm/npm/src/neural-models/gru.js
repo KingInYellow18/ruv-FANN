@@ -420,7 +420,6 @@ class GRUModel extends NeuralModel {
 
       trainingHistory.push(historyEntry);
 
-      console.log(
         `Epoch ${epoch + 1}/${epochs} - ` +
         `Train Loss: ${avgTrainLoss.toFixed(4)}, ${
           this.config.outputSize > 1 ?

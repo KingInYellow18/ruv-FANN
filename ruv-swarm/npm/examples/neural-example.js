@@ -13,7 +13,6 @@ import {
 
 // Example 1: Basic XOR neural network
 async function xorExample() {
-  console.log('=== XOR Neural Network Example ===');
   
   // Create a neural network for XOR problem
   const network = await createNeuralNetwork({
@@ -40,24 +39,18 @@ async function xorExample() {
   });
   
   // Train the network
-  console.log('Training XOR network...');
   const result = await trainer.trainUntilTarget(network, trainingData, 0.001, 1000);
-  console.log('Training result:', result);
   
   // Test the network
-  console.log('\nTesting XOR network:');
   for (const input of trainingData.inputs) {
     const output = await network.run(input);
-    console.log(`Input: [${input}] => Output: ${output[0].toFixed(4)}`);
   }
   
   // Get network info
-  console.log('\nNetwork info:', network.getInfo());
 }
 
 // Example 2: Multi-agent neural networks with cognitive patterns
 async function multiAgentExample() {
-  console.log('\n=== Multi-Agent Neural Network Example ===');
   
   const manager = await createAgentNeuralManager();
   
@@ -92,11 +85,9 @@ async function multiAgentExample() {
   // Create neural networks for each agent
   for (const agentConfig of agents) {
     const agentId = await manager.createAgentNetwork(agentConfig);
-    console.log(`Created neural network for agent: ${agentId}`);
     
     // Get cognitive state
     const state = await manager.getAgentCognitiveState(agentId);
-    console.log(`Cognitive state for ${agentId}:`, {
       pattern: state.cognitivePattern.pattern_type,
       architecture: state.neuralArchitecture,
       performance: state.performance
@@ -104,7 +95,6 @@ async function multiAgentExample() {
   }
   
   // Simulate training for one agent
-  console.log('\nTraining researcher agent...');
   const trainingData = {
     inputs: Array(50).fill(null).map(() => 
       Array(10).fill(null).map(() => Math.random())
@@ -115,15 +105,12 @@ async function multiAgentExample() {
   };
   
   const trainingResult = await manager.trainAgentNetwork('researcher-001', trainingData);
-  console.log('Training result:', trainingResult);
   
   // Test inference
   const testInput = Array(10).fill(null).map(() => Math.random());
   const output = await manager.getAgentInference('researcher-001', testInput);
-  console.log('Inference output:', output);
   
   // Simulate online learning during execution
-  console.log('\nSimulating online adaptation...');
   const experienceData = {
     inputs: [testInput],
     expected_outputs: [output.map(v => v > 0.5 ? 1 : 0)],
@@ -133,45 +120,35 @@ async function multiAgentExample() {
   };
   
   const adaptationResult = await manager.fineTuneDuringExecution('researcher-001', experienceData);
-  console.log('Adaptation result:', adaptationResult);
 }
 
 // Example 3: Testing all activation functions
 async function activationFunctionExample() {
-  console.log('\n=== Activation Function Example ===');
   
   const wasm = await initializeNeuralWasm();
   
   // Get all activation functions
   const allFunctions = await ActivationFunctions.getAll(wasm);
-  console.log('Available activation functions:');
   allFunctions.forEach(([name, description]) => {
-    console.log(`  ${name}: ${description}`);
   });
   
   // Compare activation functions for different inputs
-  console.log('\nComparing activation functions:');
   const testInputs = [-2, -1, -0.5, 0, 0.5, 1, 2];
   
   for (const input of testInputs) {
     const results = await ActivationFunctions.compare(wasm, input);
-    console.log(`\nInput: ${input}`);
     Object.entries(results).forEach(([func, output]) => {
-      console.log(`  ${func}: ${output.toFixed(4)}`);
     });
   }
   
   // Test specific activation function properties
-  console.log('\nActivation function properties:');
   for (const funcName of ['sigmoid', 'relu', 'tanh', 'gaussian']) {
     const props = await ActivationFunctions.getProperties(wasm, funcName);
-    console.log(`${funcName}:`, props);
   }
 }
 
 // Example 4: Cascade correlation for dynamic network growth
 async function cascadeExample() {
-  console.log('\n=== Cascade Correlation Example ===');
   
   // Create initial small network
   const network = await createNeuralNetwork({
@@ -192,7 +169,6 @@ async function cascadeExample() {
   };
   
   // Note: Cascade training would grow the network dynamically
-  console.log('Initial network info:', network.getInfo());
   
   // Would use cascade trainer here if implemented
   // const cascadeTrainer = new CascadeTrainer(wasm, null, network, trainingData);

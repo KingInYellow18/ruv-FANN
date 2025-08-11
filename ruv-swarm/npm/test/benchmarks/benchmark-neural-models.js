@@ -42,9 +42,6 @@ class NeuralBenchmark {
   }
 
   async benchmarkModel(model, iterations = 20) {
-    console.log(`\n${'='.repeat(60)}`);
-    console.log(`🧠 Benchmarking ${model.toUpperCase()} Model`);
-    console.log(`${'='.repeat(60)}\n`);
 
     const modelResults = {
       model,
@@ -77,7 +74,6 @@ class NeuralBenchmark {
     }
 
     // Phase 2: Pattern analysis
-    console.log('\n📊 Phase 2: Pattern Analysis\n');
     const patternStart = Date.now();
 
     try {
@@ -95,7 +91,6 @@ class NeuralBenchmark {
     }
 
     // Phase 3: Export weights for analysis
-    console.log('\n📊 Phase 3: Weight Export & Analysis\n');
     const exportStart = Date.now();
     const exportPath = `./.ruv-swarm/neural/${model}-weights-${Date.now()}.json`;
 
@@ -123,11 +118,9 @@ class NeuralBenchmark {
     }
 
     // Phase 4: Memory profiling
-    console.log('\n📊 Phase 4: Memory Profiling\n');
     modelResults.memory = await this.profileMemory(model);
 
     // Phase 5: Inference speed test
-    console.log('\n📊 Phase 5: Inference Speed Test\n');
     modelResults.inference = await this.testInferenceSpeed(model);
 
     return modelResults;
@@ -207,8 +200,6 @@ class NeuralBenchmark {
   }
 
   async runFullBenchmark() {
-    console.log('🚀 Starting Comprehensive Neural Model Benchmarking');
-    console.log(`📅 ${new Date().toISOString()}\n`);
 
     // Create output directory
     const outputDir = path.join(process.cwd(), '.ruv-swarm', 'benchmarks');
@@ -234,7 +225,6 @@ class NeuralBenchmark {
     // Display summary
     this.displaySummary(analysis);
 
-    console.log(`\n✅ Benchmark complete! Results saved to: ${outputFile}`);
   }
 
   generateComparativeAnalysis() {
@@ -283,29 +273,19 @@ class NeuralBenchmark {
   }
 
   displaySummary(analysis) {
-    console.log('\n📊 COMPARATIVE ANALYSIS SUMMARY');
-    console.log('=' .repeat(60));
 
     console.log('\n🎯 Performance Metrics:');
     Object.entries(analysis.performance).forEach(([model, metrics]) => {
-      console.log(`\n${model.toUpperCase()}:`);
-      console.log(`  Training Time: ${(metrics.trainingTime / 1000).toFixed(2)}s`);
-      console.log(`  Inference Speed: ${metrics.inferenceSpeed.toFixed(1)} ops/sec`);
-      console.log(`  Accuracy: ${metrics.accuracy}%`);
-      console.log(`  Loss: ${metrics.loss}`);
     });
 
-    console.log('\n💾 Memory Usage:');
     Object.entries(analysis.memory).forEach(([model, metrics]) => {
       console.log(`${model.toUpperCase()}: ${metrics.totalMemory}MB (${metrics.efficiency.toFixed(1)}% efficient)`);
     });
 
-    console.log('\n🏗️ Architecture Complexity:');
     Object.entries(analysis.architecture).forEach(([model, arch]) => {
       console.log(`${model.toUpperCase()}: ${arch.layers} layers, ${arch.parameters.toLocaleString()} parameters`);
     });
 
-    console.log('\n🎯 Recommendations:');
     analysis.recommendations.forEach(rec => console.log(`  • ${rec}`));
   }
 }

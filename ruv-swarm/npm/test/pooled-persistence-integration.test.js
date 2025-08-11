@@ -17,7 +17,6 @@ const __dirname = path.dirname(__filename);
 // Test configuration
 const TEST_DB_PATH = path.join(__dirname, 'test-pooled-integration.db');
 
-console.log('🧪 Starting Pooled Persistence Integration Tests\n');
 
 // Cleanup function
 function cleanup() {
@@ -34,7 +33,6 @@ function cleanup() {
 
 // Test 1: MCP Tools Integration with Pooled Persistence
 async function testMCPToolsIntegration() {
-  console.log('🔍 Test 1: MCP Tools Integration with Pooled Persistence');
   
   try {
     cleanup();
@@ -52,8 +50,6 @@ async function testMCPToolsIntegration() {
       strategy: 'balanced'
     });
     
-    console.log('✅ Swarm initialized with pooled persistence');
-    console.log(`📊 Swarm ID: ${swarmResult.id}`);
     
     // Test agent spawning
     const agentResult = await mcpTools.agent_spawn({
@@ -62,27 +58,16 @@ async function testMCPToolsIntegration() {
       capabilities: ['research', 'analysis']
     });
     
-    console.log('✅ Agent spawned successfully');
-    console.log(`🤖 Agent ID: ${agentResult.agent.id}`);
     
     // Test pool health monitoring
     const healthResult = await mcpTools.pool_health();
-    console.log('✅ Pool health monitoring working');
-    console.log(`🏥 Pool healthy: ${healthResult.healthy}`);
-    console.log(`📊 Active connections: ${healthResult.pool_status?.active_connections || 'N/A'}`);
     
     // Test pool statistics
     const statsResult = await mcpTools.pool_stats();
-    console.log('✅ Pool statistics working');
-    console.log(`📈 Total operations: ${statsResult.persistence_metrics?.total_operations || 'N/A'}`);
     
     // Test persistence statistics
     const persistenceResult = await mcpTools.persistence_stats();
-    console.log('✅ Persistence statistics working');
-    console.log(`💾 Persistence layer: ${persistenceResult.persistence_layer}`);
-    console.log(`⚡ Connection pool: ${persistenceResult.connection_pool}`);
     
-    console.log('✅ MCP Tools integration test passed\n');
     
   } catch (error) {
     console.error('❌ Test 1 failed:', error.message);
@@ -92,7 +77,6 @@ async function testMCPToolsIntegration() {
 
 // Test 2: RuvSwarm Core Integration with Pooled Persistence
 async function testRuvSwarmCoreIntegration() {
-  console.log('🔍 Test 2: RuvSwarm Core Integration with Pooled Persistence');
   
   try {
     cleanup();
@@ -105,7 +89,6 @@ async function testRuvSwarmCoreIntegration() {
       debug: false
     });
     
-    console.log('✅ RuvSwarm initialized with pooled persistence');
     
     // Test swarm creation
     const swarm = await ruvSwarm.createSwarm({
@@ -114,27 +97,22 @@ async function testRuvSwarmCoreIntegration() {
       maxAgents: 8
     });
     
-    console.log('✅ Swarm created through core RuvSwarm');
-    console.log(`🐝 Swarm ID: ${swarm.id}`);
     
     // Test persistence availability
     if (!ruvSwarm.persistence) {
       throw new Error('Persistence layer not available');
     }
     
-    console.log('✅ Persistence layer available and initialized');
     
     // Test that it's the pooled version
     if (ruvSwarm.persistence.constructor.name !== 'SwarmPersistencePooled') {
       throw new Error('Expected SwarmPersistencePooled, got ' + ruvSwarm.persistence.constructor.name);
     }
     
-    console.log('✅ Confirmed using SwarmPersistencePooled');
     
     // Test pool health
     if (typeof ruvSwarm.persistence.isHealthy === 'function') {
       const isHealthy = ruvSwarm.persistence.isHealthy();
-      console.log(`🏥 Pool health: ${isHealthy ? 'Healthy' : 'Unhealthy'}`);
     }
     
     // Test pool statistics
@@ -143,7 +121,6 @@ async function testRuvSwarmCoreIntegration() {
       console.log(`📊 Pool connections: ${poolStats.activeConnections || 0} active, ${poolStats.availableReaders || 0} readers`);
     }
     
-    console.log('✅ RuvSwarm core integration test passed\n');
     
   } catch (error) {
     console.error('❌ Test 2 failed:', error.message);
@@ -153,7 +130,6 @@ async function testRuvSwarmCoreIntegration() {
 
 // Test 3: Concurrent Operations with Pooled Persistence
 async function testConcurrentOperations() {
-  console.log('🔍 Test 3: Concurrent Operations with Pooled Persistence');
   
   try {
     cleanup();
@@ -163,7 +139,6 @@ async function testConcurrentOperations() {
     // Wait for initialization
     await new Promise(resolve => setTimeout(resolve, 1000));
     
-    console.log('📊 Running concurrent operations test');
     
     // Create multiple swarms concurrently
     const swarmPromises = [];
@@ -178,7 +153,6 @@ async function testConcurrentOperations() {
     }
     
     const swarms = await Promise.all(swarmPromises);
-    console.log(`✅ Created ${swarms.length} swarms concurrently`);
     
     // Create multiple agents concurrently across different swarms
     const agentPromises = [];
@@ -193,7 +167,6 @@ async function testConcurrentOperations() {
     }
     
     const agents = await Promise.all(agentPromises);
-    console.log(`✅ Created ${agents.length} agents concurrently`);
     
     // Test concurrent health and statistics checks
     const monitoringPromises = [
@@ -205,7 +178,6 @@ async function testConcurrentOperations() {
     ];
     
     const monitoringResults = await Promise.all(monitoringPromises);
-    console.log('✅ Concurrent monitoring operations completed');
     
     // Verify all operations succeeded
     const healthResult = monitoringResults[0];
@@ -214,7 +186,6 @@ async function testConcurrentOperations() {
     }
     
     console.log(`🏥 Pool remained healthy during concurrent operations: ${healthResult.healthy || 'N/A'}`);
-    console.log('✅ Concurrent operations test passed\n');
     
   } catch (error) {
     console.error('❌ Test 3 failed:', error.message);
@@ -251,8 +222,6 @@ async function testPerformanceComparison() {
     const duration = Date.now() - startTime;
     const avgTime = duration / numOperations;
     
-    console.log(`✅ Created ${numOperations} swarms in ${duration}ms`);
-    console.log(`⚡ Average: ${avgTime.toFixed(2)}ms per swarm`);
     
     if (avgTime > 100) { // Should be much faster with pooling
       console.warn(`⚠️  Average time higher than expected: ${avgTime.toFixed(2)}ms`);
@@ -262,8 +231,6 @@ async function testPerformanceComparison() {
     
     // Test pool statistics after load
     const finalStats = await mcpTools.pool_stats();
-    console.log(`📈 Final pool stats:`);
-    console.log(`   - Total operations: ${finalStats.persistence_metrics?.total_operations || 'N/A'}`);
     console.log(`   - Error rate: ${finalStats.persistence_metrics?.error_rate || 'N/A'}`);
     console.log(`   - Avg response time: ${finalStats.persistence_metrics?.average_response_time || 'N/A'}ms`);
     
@@ -277,7 +244,6 @@ async function testPerformanceComparison() {
 
 // Test 5: Environment Variable Configuration
 async function testEnvironmentConfiguration() {
-  console.log('🔍 Test 5: Environment Variable Configuration');
   
   try {
     // Set environment variables
@@ -297,8 +263,6 @@ async function testEnvironmentConfiguration() {
     
     console.log('✅ Environment configuration applied');
     console.log(`📊 Pool configuration loaded from environment variables`);
-    console.log(`   - Readers: ${stats.pool_metrics?.available_readers || 'N/A'}`);
-    console.log(`   - Workers: ${stats.pool_metrics?.available_workers || 'N/A'}`);
     
     // Clean up environment variables
     delete process.env.POOL_MAX_READERS;
@@ -326,7 +290,6 @@ async function runAllTests() {
   let passed = 0;
   let failed = 0;
   
-  console.log('🚀 Starting Pooled Persistence Integration Test Suite\n');
   
   for (const test of tests) {
     try {
@@ -338,8 +301,6 @@ async function runAllTests() {
     }
   }
   
-  console.log('📊 Integration Test Results Summary:');
-  console.log(`✅ Passed: ${passed}`);
   console.log(`❌ Failed: ${failed}`);
   console.log(`📈 Success Rate: ${(passed / (passed + failed) * 100).toFixed(1)}%`);
   

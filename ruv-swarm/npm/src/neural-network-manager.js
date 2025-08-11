@@ -679,7 +679,6 @@ class NeuralNetworkManager {
       const preset = getPreset(category, presetName);
       validatePresetConfig(preset);
 
-      console.log(`Creating ${agentId} from preset: ${preset.name}`);
       console.log(`Expected performance: ${preset.performance.expectedAccuracy} accuracy in ${preset.performance.inferenceTime}`);
 
       // Merge preset config with custom overrides
@@ -717,9 +716,7 @@ class NeuralNetworkManager {
       throw new Error(`Complete preset not found: ${modelType}/${presetName}`);
     }
 
-    console.log(`Creating ${agentId} from complete preset: ${preset.name}`);
     console.log(`Expected performance: ${preset.performance.expectedAccuracy} accuracy in ${preset.performance.inferenceTime}`);
-    console.log(`Cognitive patterns: ${preset.cognitivePatterns.join(', ')}`);
 
     // Get optimized cognitive patterns
     const taskContext = {
@@ -808,7 +805,6 @@ class NeuralNetworkManager {
       }
 
       const bestMatch = searchResults[0];
-      console.log(`Found preset for "${useCase}": ${bestMatch.preset.name}`);
 
       return this.createAgentFromPreset(
         agentId,
@@ -892,7 +888,6 @@ class NeuralNetworkManager {
     const existingNetwork = this.neuralNetworks.get(agentId);
     if (existingNetwork) {
       // Save current state if needed
-      console.log(`Updating agent ${agentId} with new preset: ${category}/${presetName}`);
     }
 
     // Preserve cognitive evolution history
@@ -968,7 +963,6 @@ class NeuralNetworkManager {
     const sharingMatrix = await this.createKnowledgeSharingMatrix(agentIds);
     session.knowledgeSharingMatrix = sharingMatrix;
 
-    console.log(`Knowledge sharing enabled for ${agentIds.length} agents`);
   }
 
   /**
@@ -1213,7 +1207,6 @@ class NeuralNetworkManager {
           }
         }
 
-        console.log(`Knowledge distillation completed for session ${session.id}`);
 
       } catch (error) {
         console.error('Knowledge distillation failed:', error);
@@ -1341,7 +1334,6 @@ class NeuralNetworkManager {
         // Apply coordination results
         await this.applyCoordinationResults(session);
 
-        console.log(`Neural coordination completed for session ${session.id}`);
 
       } catch (error) {
         console.error('Neural coordination failed:', error);
@@ -1656,7 +1648,6 @@ class NeuralNetwork {
       this.metrics.epochs_trained++;
       this.trainingHistory.push({ epoch, loss: avgLoss });
 
-      console.log(`Epoch ${epoch + 1}/${epochs} - Loss: ${avgLoss.toFixed(4)}`);
     }
 
     return this.metrics;
@@ -1702,7 +1693,6 @@ class NeuralNetwork {
     try {
       const state = this.wasmModule.exports.serialize_network(this.networkId);
       // In real implementation, save to file
-      console.log(`Saving network state to ${filePath}`);
       return true;
     } catch (error) {
       console.error('Failed to save network:', error);
@@ -1713,7 +1703,6 @@ class NeuralNetwork {
   async load(filePath) {
     try {
       // In real implementation, load from file
-      console.log(`Loading network state from ${filePath}`);
       this.wasmModule.exports.deserialize_network(this.networkId, 'state_data');
       return true;
     } catch (error) {
@@ -1765,7 +1754,6 @@ class SimulatedNeuralNetwork {
       this.metrics.accuracy = Math.min(0.99, this.metrics.accuracy + 0.01);
       this.trainingHistory.push({ epoch, loss });
 
-      console.log(`[Simulated] Epoch ${epoch + 1}/${epochs} - Loss: ${loss.toFixed(4)}`);
     }
 
     return this.metrics;
@@ -1781,7 +1769,6 @@ class SimulatedNeuralNetwork {
 
   applyGradients(gradients) {
     // Simulate gradient application
-    console.log('[Simulated] Applying gradients');
   }
 
   getMetrics() {
@@ -1796,12 +1783,10 @@ class SimulatedNeuralNetwork {
   }
 
   async save(filePath) {
-    console.log(`[Simulated] Saving network state to ${filePath}`);
     return true;
   }
 
   async load(filePath) {
-    console.log(`[Simulated] Loading network state from ${filePath}`);
     return true;
   }
 }
@@ -1895,7 +1880,6 @@ class AdvancedNeuralNetwork {
 
   applyGradients(gradients) {
     // Advanced models handle gradient updates internally
-    console.log(`Gradient update handled internally by ${this.modelType}`);
   }
 
   getMetrics() {

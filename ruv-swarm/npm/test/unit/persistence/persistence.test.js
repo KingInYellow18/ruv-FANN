@@ -527,6 +527,5 @@ describe('SwarmPersistence Tests', () => {
 
 // Run tests when this file is executed directly
 if (require.main === module) {
-  console.log('Running SwarmPersistence Unit Tests...');
   require('../../../node_modules/.bin/jest');
 }

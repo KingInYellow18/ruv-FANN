@@ -62,8 +62,6 @@ class IntegrationTestRunner {
   }
 
   async run() {
-    console.log(chalk.blue.bold('\n🧪 ruv-swarm Integration Test Suite'));
-    console.log(chalk.gray('=====================================\n'));
 
     this.logConfig();
     await this.setupEnvironment();
@@ -88,7 +86,6 @@ class IntegrationTestRunner {
   }
 
   logConfig() {
-    console.log(chalk.cyan('Configuration:'));
     console.log(chalk.gray(`  Environment: ${this.config.environment}`));
     console.log(chalk.gray(`  Parallel: ${this.config.parallel}`));
     console.log(chalk.gray(`  Verbose: ${this.config.verbose}`));
@@ -97,7 +94,6 @@ class IntegrationTestRunner {
   }
 
   async setupEnvironment() {
-    console.log(chalk.yellow('🔧 Setting up test environment...'));
 
     // Ensure test database is clean
     try {
@@ -114,11 +110,9 @@ class IntegrationTestRunner {
     process.env.RUV_SWARM_TEST_MODE = 'true';
     process.env.RUV_SWARM_LOG_LEVEL = this.config.verbose ? 'debug' : 'error';
 
-    console.log(chalk.green('✅ Environment ready\n'));
   }
 
   async runSequential() {
-    console.log(chalk.blue('Running tests sequentially...\n'));
 
     for (const suite of this.testSuites) {
       if (this.config.bail && this.results.failed > 0) {
@@ -131,7 +125,6 @@ class IntegrationTestRunner {
   }
 
   async runParallel() {
-    console.log(chalk.blue('Running tests in parallel...\n'));
 
     const parallelSuites = this.testSuites.filter(s => s.parallel);
     const sequentialSuites = this.testSuites.filter(s => !s.parallel);
@@ -152,7 +145,6 @@ class IntegrationTestRunner {
   }
 
   async runSuite(suite) {
-    console.log(chalk.cyan(`📋 Running ${suite.name}...`));
 
     const startTime = Date.now();
     const suitePath = path.join(__dirname, suite.path);
@@ -164,11 +156,8 @@ class IntegrationTestRunner {
       const status = result.exitCode === 0 ? 'PASSED' : 'FAILED';
       const statusColor = result.exitCode === 0 ? 'green' : 'red';
 
-      console.log(chalk[statusColor](`  ${status} in ${duration}ms`));
 
       if (this.config.verbose && result.output) {
-        console.log(chalk.gray('  Output:'));
-        console.log(chalk.gray(result.output.split('\n').map(line => `    ${line}`).join('\n')));
       }
 
       this.results.suites.push({
@@ -206,7 +195,6 @@ class IntegrationTestRunner {
       this.results.total++;
     }
 
-    console.log(''); // Empty line for readability
   }
 
   executeMocha(testPath, suite) {
@@ -256,23 +244,14 @@ class IntegrationTestRunner {
   }
 
   generateReport() {
-    console.log(chalk.blue.bold('\n📊 Integration Test Results'));
-    console.log(chalk.gray('============================\n'));
 
     // Summary
     const successRate = this.results.total > 0 ? (this.results.passed / this.results.total * 100).toFixed(1) : 0;
     const durationSeconds = (this.results.duration / 1000).toFixed(2);
 
-    console.log(chalk.cyan('Summary:'));
-    console.log(chalk.gray(`  Total Suites: ${this.results.total}`));
-    console.log(chalk.green(`  Passed: ${this.results.passed}`));
     console.log(chalk.red(`  Failed: ${this.results.failed}`));
-    console.log(chalk.yellow(`  Skipped: ${this.results.skipped}`));
-    console.log(chalk.blue(`  Success Rate: ${successRate}%`));
-    console.log(chalk.gray(`  Duration: ${durationSeconds}s\n`));
 
     // Suite details
-    console.log(chalk.cyan('Suite Details:'));
     this.results.suites.forEach(suite => {
       const icon = suite.status === 'PASSED' ? '✅' : suite.status === 'ERROR' ? '💥' : '❌';
       const critical = suite.critical ? ' [CRITICAL]' : '';
@@ -290,13 +269,11 @@ class IntegrationTestRunner {
     if (criticalFailures.length > 0) {
       console.log(chalk.red.bold('\n⚠️  Critical Test Failures:'));
       criticalFailures.forEach(suite => {
-        console.log(chalk.red(`  • ${suite.name}`));
       });
     }
 
     // Coverage information
     if (this.config.coverage) {
-      console.log(chalk.cyan('\n📈 Coverage report will be generated in ./coverage/'));
     }
 
     // Recommendations
@@ -307,7 +284,6 @@ class IntegrationTestRunner {
   }
 
   generateRecommendations() {
-    console.log(chalk.cyan('\n💡 Recommendations:'));
 
     if (this.results.failed === 0) {
       console.log(chalk.green('  🎉 All tests passed! System is ready for production.'));
@@ -357,7 +333,6 @@ class IntegrationTestRunner {
       };
 
       fs.writeFileSync(resultsPath, JSON.stringify(fullResults, null, 2));
-      console.log(chalk.gray(`\n📄 Results saved to: ${resultsPath}`));
 
     } catch (error) {
       console.warn(chalk.yellow(`Warning: Could not save results - ${error.message}`));

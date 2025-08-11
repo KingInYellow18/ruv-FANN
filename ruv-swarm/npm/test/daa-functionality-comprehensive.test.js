@@ -64,7 +64,6 @@ class DAAFunctionalityTestSuite {
     try {
       await testFn();
       this.results.passed++;
-      console.log(`✅ ${name}`);
       return true;
     } catch (error) {
       this.results.failed++;
@@ -76,7 +75,6 @@ class DAAFunctionalityTestSuite {
 
   // Test DAA Service Initialization
   async testDAAInitialization() {
-    console.log('\n🔍 Testing DAA Service Initialization...');
 
     await this.runTest('DAA Service - Basic initialization', async() => {
       const result = await this.daa.initialize({
@@ -111,7 +109,6 @@ class DAAFunctionalityTestSuite {
 
   // Test DAA Agent Management
   async testDAAAgentManagement() {
-    console.log('\n🔍 Testing DAA Agent Management...');
 
     await this.runTest('Agent Creation - Basic agent', async() => {
       const result = await this.daa.createAgent({
@@ -163,7 +160,6 @@ class DAAFunctionalityTestSuite {
 
   // Test DAA Workflow Management
   async testDAAWorkflowManagement() {
-    console.log('\n🔍 Testing DAA Workflow Management...');
 
     await this.runTest('Workflow Creation - Basic workflow', async() => {
       const result = await this.daa.createWorkflow({
@@ -221,7 +217,6 @@ class DAAFunctionalityTestSuite {
 
   // Test DAA Learning and Knowledge Sharing
   async testDAALearningAndKnowledge() {
-    console.log('\n🔍 Testing DAA Learning and Knowledge Sharing...');
 
     await this.runTest('Knowledge Sharing - Basic sharing', async() => {
       const result = await this.daa.shareKnowledge({
@@ -270,7 +265,6 @@ class DAAFunctionalityTestSuite {
 
   // Test DAA Cognitive Pattern Analysis
   async testDAACognitivePatterns() {
-    console.log('\n🔍 Testing DAA Cognitive Pattern Analysis...');
 
     await this.runTest('Cognitive Pattern Analysis - Agent analysis', async() => {
       const result = await this.daa.analyzeCognitivePattern({
@@ -402,7 +396,6 @@ class DAAFunctionalityTestSuite {
 
   // Test DAA Integration Features
   async testDAAIntegration() {
-    console.log('\n🔍 Testing DAA Integration Features...');
 
     await this.runTest('Integration - Persistence consistency', async() => {
       // Test that agent data persists across operations
@@ -562,8 +555,6 @@ class DAAFunctionalityTestSuite {
   }
 
   async run() {
-    console.log('🧪 Starting Comprehensive DAA Functionality Test Suite');
-    console.log('=' .repeat(70));
 
     await this.testDAAInitialization();
     await this.testDAAAgentManagement();
@@ -576,17 +567,9 @@ class DAAFunctionalityTestSuite {
 
     const report = this.generateReport();
 
-    console.log('\n📊 DAA Test Results Summary');
-    console.log('=' .repeat(70));
-    console.log(`Total Tests: ${report.summary.totalTests}`);
-    console.log(`Passed: ${report.summary.passed}`);
     console.log(`Failed: ${report.summary.failed}`);
-    console.log(`Pass Rate: ${report.summary.passRate}`);
-    console.log(`Total Coverage Points: ${report.summary.totalCoveragePoints}`);
 
-    console.log('\n📊 Coverage Breakdown:');
     Object.entries(report.coverage).forEach(([area, count]) => {
-      console.log(`  ${area}: ${count} tests`);
     });
 
     if (report.errors.length > 0) {
@@ -596,9 +579,7 @@ class DAAFunctionalityTestSuite {
       });
     }
 
-    console.log('\n💡 Recommendations:');
     report.recommendations.forEach(rec => {
-      console.log(`  - ${rec}`);
     });
 
     // Save report to file
@@ -606,8 +587,6 @@ class DAAFunctionalityTestSuite {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
-    console.log(`\n📄 Report saved to: ${reportPath}`);
-    console.log('\n✅ DAA Functionality Test Suite Complete!');
 
     return report;
   }

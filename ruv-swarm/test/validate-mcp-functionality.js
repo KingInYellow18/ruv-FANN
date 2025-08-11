@@ -7,7 +7,6 @@
 const { EnhancedMCPTools } = require('../npm/src/mcp-tools-enhanced');
 
 async function validateMcpFunctionality() {
-    console.log('🔧 MCP Tool Functionality Validation\n');
     
     const results = {
         tools_tested: 0,
@@ -21,20 +20,14 @@ async function validateMcpFunctionality() {
     
     try {
         // Initialize the system
-        console.log('Initializing MCP tools...');
         await mcpTools.initialize();
-        console.log('✅ Initialization successful\n');
 
         // Test 1: features_detect
-        console.log('1. Testing features_detect...');
         const start1 = performance.now();
         try {
             const features = await mcpTools.features_detect({ category: 'all' });
             const time1 = performance.now() - start1;
             
-            console.log(`✅ features_detect passed (${time1.toFixed(1)}ms)`);
-            console.log(`   WASM modules: ${Object.keys(features.wasm.modules_loaded || {}).length}`);
-            console.log(`   SIMD support: ${features.wasm.simd_support ? 'Yes' : 'No'}`);
             
             results.tools_tested++;
             results.tools_passed++;
@@ -47,15 +40,11 @@ async function validateMcpFunctionality() {
         }
 
         // Test 2: memory_usage
-        console.log('\n2. Testing memory_usage...');
         const start2 = performance.now();
         try {
             const memory = await mcpTools.memory_usage({ detail: 'summary' });
             const time2 = performance.now() - start2;
             
-            console.log(`✅ memory_usage passed (${time2.toFixed(1)}ms)`);
-            console.log(`   Total: ${memory.total_mb.toFixed(2)}MB`);
-            console.log(`   WASM: ${memory.wasm_mb.toFixed(2)}MB`);
             
             results.tools_tested++;
             results.tools_passed++;
@@ -68,7 +57,6 @@ async function validateMcpFunctionality() {
         }
 
         // Test 3: swarm_init
-        console.log('\n3. Testing swarm_init...');
         const start3 = performance.now();
         let swarmId;
         try {
@@ -80,9 +68,6 @@ async function validateMcpFunctionality() {
             const time3 = performance.now() - start3;
             swarmId = swarm.id;
             
-            console.log(`✅ swarm_init passed (${time3.toFixed(1)}ms)`);
-            console.log(`   Swarm ID: ${swarm.id}`);
-            console.log(`   Topology: ${swarm.topology}`);
             console.log(`   Features: ${Object.entries(swarm.features).filter(([k,v]) => v).map(([k]) => k).join(', ')}`);
             
             results.tools_tested++;
@@ -96,7 +81,6 @@ async function validateMcpFunctionality() {
         }
 
         // Test 4: agent_spawn
-        console.log('\n4. Testing agent_spawn...');
         const start4 = performance.now();
         let agentId;
         try {
@@ -108,10 +92,6 @@ async function validateMcpFunctionality() {
             const time4 = performance.now() - start4;
             agentId = agent.agent.id;
             
-            console.log(`✅ agent_spawn passed (${time4.toFixed(1)}ms)`);
-            console.log(`   Agent ID: ${agent.agent.id}`);
-            console.log(`   Type: ${agent.agent.type}`);
-            console.log(`   Cognitive Pattern: ${agent.agent.cognitive_pattern}`);
             
             results.tools_tested++;
             results.tools_passed++;
@@ -124,7 +104,6 @@ async function validateMcpFunctionality() {
         }
 
         // Test 5: task_orchestrate
-        console.log('\n5. Testing task_orchestrate...');
         const start5 = performance.now();
         try {
             const task = await mcpTools.task_orchestrate({
@@ -134,10 +113,6 @@ async function validateMcpFunctionality() {
             });
             const time5 = performance.now() - start5;
             
-            console.log(`✅ task_orchestrate passed (${time5.toFixed(1)}ms)`);
-            console.log(`   Task ID: ${task.taskId}`);
-            console.log(`   Status: ${task.status}`);
-            console.log(`   Assigned Agents: ${task.assigned_agents.length}`);
             
             results.tools_tested++;
             results.tools_passed++;
@@ -150,15 +125,11 @@ async function validateMcpFunctionality() {
         }
 
         // Test 6: swarm_status
-        console.log('\n6. Testing swarm_status...');
         const start6 = performance.now();
         try {
             const status = await mcpTools.swarm_status({ verbose: false });
             const time6 = performance.now() - start6;
             
-            console.log(`✅ swarm_status passed (${time6.toFixed(1)}ms)`);
-            console.log(`   Active Swarms: ${status.active_swarms}`);
-            console.log(`   Memory Usage: ${(status.global_metrics.memoryUsage / (1024 * 1024)).toFixed(2)}MB`);
             
             results.tools_tested++;
             results.tools_passed++;
@@ -171,7 +142,6 @@ async function validateMcpFunctionality() {
         }
 
         // Test 7: benchmark_run (quick test)
-        console.log('\n7. Testing benchmark_run...');
         const start7 = performance.now();
         try {
             const benchmarks = await mcpTools.benchmark_run({
@@ -180,8 +150,6 @@ async function validateMcpFunctionality() {
             });
             const time7 = performance.now() - start7;
             
-            console.log(`✅ benchmark_run passed (${time7.toFixed(1)}ms)`);
-            console.log(`   Benchmark Type: ${benchmarks.benchmark_type}`);
             console.log(`   Total Time: ${benchmarks.performance.total_benchmark_time_ms.toFixed(1)}ms`);
             
             results.tools_tested++;
@@ -195,17 +163,12 @@ async function validateMcpFunctionality() {
         }
 
         // Test 8: neural_status
-        console.log('\n8. Testing neural_status...');
         const start8 = performance.now();
         try {
             const neural = await mcpTools.neural_status({ agentId });
             const time8 = performance.now() - start8;
             
-            console.log(`✅ neural_status passed (${time8.toFixed(1)}ms)`);
-            console.log(`   Available: ${neural.available}`);
             if (neural.available) {
-                console.log(`   Activation Functions: ${neural.activation_functions}`);
-                console.log(`   SIMD Acceleration: ${neural.simd_acceleration ? 'Yes' : 'No'}`);
             }
             
             results.tools_tested++;
@@ -219,15 +182,11 @@ async function validateMcpFunctionality() {
         }
 
         // Test 9: neural_patterns
-        console.log('\n9. Testing neural_patterns...');
         const start9 = performance.now();
         try {
             const patterns = await mcpTools.neural_patterns({ pattern: 'all' });
             const time9 = performance.now() - start9;
             
-            console.log(`✅ neural_patterns passed (${time9.toFixed(1)}ms)`);
-            console.log(`   Patterns Available: ${Object.keys(patterns).length}`);
-            console.log(`   Types: ${Object.keys(patterns).join(', ')}`);
             
             results.tools_tested++;
             results.tools_passed++;
@@ -243,13 +202,7 @@ async function validateMcpFunctionality() {
         const times = Object.values(results.execution_times);
         const avgTime = times.length > 0 ? times.reduce((a, b) => a + b, 0) / times.length : 0;
 
-        console.log('\n' + '='.repeat(50));
-        console.log('📊 VALIDATION SUMMARY');
-        console.log('='.repeat(50));
-        console.log(`Total Tools Tested: ${results.tools_tested}`);
-        console.log(`✅ Passed: ${results.tools_passed}`);
         console.log(`❌ Failed: ${results.tools_failed}`);
-        console.log(`Average Execution Time: ${avgTime.toFixed(1)}ms`);
         
         if (results.errors.length > 0) {
             console.log('\n❌ Errors:');
@@ -262,7 +215,6 @@ async function validateMcpFunctionality() {
         console.log('\n⚡ Performance Analysis:');
         Object.entries(results.execution_times).forEach(([tool, time]) => {
             const status = time < 100 ? '🟢' : time < 500 ? '🟡' : '🔴';
-            console.log(`  ${status} ${tool}: ${time.toFixed(1)}ms`);
         });
 
         return results;
@@ -277,7 +229,6 @@ async function validateMcpFunctionality() {
 // Run validation
 if (require.main === module) {
     validateMcpFunctionality().then(results => {
-        console.log('\nValidation complete.');
         process.exit(results.tools_failed > 0 ? 1 : 0);
     }).catch(error => {
         console.error('Validation failed:', error);

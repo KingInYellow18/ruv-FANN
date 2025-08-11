@@ -4,7 +4,6 @@ const fs = require('fs').promises;
 const path = require('path');
 
 async function setupClaudeIntegration() {
-    console.log('Setting up Claude Code integration...');
     
     try {
         // Create claude.md
@@ -70,7 +69,6 @@ Once configured, ruv-swarm MCP tools are available directly in Claude Code:
 `;
 
         await fs.writeFile('claude.md', claudeMdContent);
-        console.log('✅ Created claude.md');
         
         // Create .claude directory structure
         await fs.mkdir('.claude', { recursive: true });
@@ -151,7 +149,6 @@ Once configured, ruv-swarm MCP tools are available directly in Claude Code:
         await fs.writeFile('.claude/commands/spawn.md', spawnContent);
         await fs.writeFile('.claude/commands/orchestrate.md', orchestrateContent);
         
-        console.log('✅ Created .claude/commands/ directory with command files');
         
         // Create ruv-swarm wrapper script
         const wrapperScript = `#!/usr/bin/env bash
@@ -189,13 +186,7 @@ fi
 `;
 
         await fs.writeFile('ruv-swarm', wrapperScript, { mode: 0o755 });
-        console.log('✅ Created ruv-swarm wrapper script');
         
-        console.log('\n🎉 Claude Code integration setup complete!');
-        console.log('\n📋 Next steps:');
-        console.log('1. In Claude Code: claude mcp add ruv-swarm npx ruv-swarm mcp start');
-        console.log('2. Test with MCP tools: mcp__ruv-swarm__agent_spawn');
-        console.log('3. Check .claude/commands/ for detailed usage guides');
         
     } catch (error) {
         console.error('❌ Failed to setup Claude integration:', error.message);

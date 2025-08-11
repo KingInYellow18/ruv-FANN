@@ -42,7 +42,6 @@ class PerformanceBenchmarks {
         enableSIMD: true,
       });
 
-      console.log('✅ Benchmarking suite initialized');
     } catch (error) {
       console.error('❌ Failed to initialize benchmarking suite:', error);
       throw error;
@@ -64,31 +63,24 @@ class PerformanceBenchmarks {
 
     try {
       // 1. SIMD Operations Benchmark
-      console.log('📈 Benchmarking SIMD operations...');
       results.benchmarks.simdOperations = await this.benchmarkSIMDOperations();
 
       // 2. WASM Loading Performance
-      console.log('📦 Benchmarking WASM loading...');
       results.benchmarks.wasmLoading = await this.benchmarkWASMLoading();
 
       // 3. Memory Management
-      console.log('🧠 Benchmarking memory management...');
       results.benchmarks.memoryManagement = await this.benchmarkMemoryManagement();
 
       // 4. Neural Network Performance
-      console.log('🧠 Benchmarking neural networks...');
       results.benchmarks.neuralNetworks = await this.benchmarkNeuralNetworks();
 
       // 5. Claude Code Flow Coordination
-      console.log('⚡ Benchmarking Claude Flow coordination...');
       results.benchmarks.claudeFlowCoordination = await this.benchmarkClaudeFlowCoordination();
 
       // 6. Parallel Execution
-      console.log('🔄 Benchmarking parallel execution...');
       results.benchmarks.parallelExecution = await this.benchmarkParallelExecution();
 
       // 7. Cross-browser Compatibility
-      console.log('🌐 Testing cross-browser compatibility...');
       results.benchmarks.browserCompatibility = await this.benchmarkBrowserCompatibility();
 
       const totalTime = performance.now() - suiteStartTime;
@@ -97,7 +89,6 @@ class PerformanceBenchmarks {
       // Calculate overall performance score
       results.performanceScore = this.calculateOverallScore(results.benchmarks);
 
-      console.log(`✅ Benchmark suite completed in ${totalTime.toFixed(2)}ms`);
       console.log(`📊 Overall Performance Score: ${results.performanceScore.toFixed(1)}/100`);
 
       this.results.set('full_suite', results);
@@ -200,7 +191,6 @@ class PerformanceBenchmarks {
     const strategies = ['eager', 'progressive', 'on-demand'];
 
     for (const strategy of strategies) {
-      console.log(`Testing ${strategy} loading strategy...`);
 
       const startTime = performance.now();
 

@@ -40,7 +40,6 @@ function runCommand(args) {
 }
 
 async function runTests() {
-    console.log('🧪 Running Validation Tests for ruv-swarm CLI\n');
 
     const tests = [
         {
@@ -103,15 +102,12 @@ async function runTests() {
     let failed = 0;
 
     for (const test of tests) {
-        console.log(`\n🔍 Testing: ${test.name}`);
-        console.log(`   Command: ruv-swarm ${test.args.join(' ')}`);
         
         const result = await runCommand(test.args);
         const output = result.stdout + result.stderr;
         
         if (test.expectFailure) {
             if (result.code !== 0 && output.includes(test.expectedMessage)) {
-                console.log(`   ✅ PASS - Correctly rejected with: "${test.expectedMessage}"`);
                 passed++;
             } else {
                 console.log(`   ❌ FAIL - Expected failure with "${test.expectedMessage}", got: ${output.substring(0, 100)}...`);
@@ -119,7 +115,6 @@ async function runTests() {
             }
         } else {
             if (result.code === 0 && output.includes(test.expectedMessage)) {
-                console.log(`   ✅ PASS - Successfully executed with: "${test.expectedMessage}"`);
                 passed++;
             } else {
                 console.log(`   ❌ FAIL - Expected success with "${test.expectedMessage}", got: ${output.substring(0, 100)}...`);
@@ -128,13 +123,10 @@ async function runTests() {
         }
     }
 
-    console.log(`\n📊 Test Results:`);
-    console.log(`   ✅ Passed: ${passed}`);
     console.log(`   ❌ Failed: ${failed}`);
     console.log(`   📈 Success Rate: ${((passed / (passed + failed)) * 100).toFixed(1)}%`);
 
     if (failed === 0) {
-        console.log('\n🎉 All validation tests passed! Input validation is working correctly.');
         process.exit(0);
     } else {
         console.log('\n⚠️  Some validation tests failed. Please check the implementation.');

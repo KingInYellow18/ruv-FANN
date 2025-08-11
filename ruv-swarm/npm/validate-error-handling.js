@@ -56,7 +56,6 @@ async function validateErrorHandling() {
     const schemas = ValidationUtils.getAllSchemas();
     if (schemas.length < 25) throw new Error('Not enough tool schemas defined');
     
-    console.log('✅ Validation System: All tests passed');
     passed++;
   } catch (error) {
     console.log('❌ Validation System:', error.message);
@@ -88,7 +87,6 @@ async function validateErrorHandling() {
       }
     }
     
-    console.log('✅ Enhanced MCP Tools: All tests passed');
     passed++;
   } catch (error) {
     console.log('❌ Enhanced MCP Tools:', error.message);
@@ -113,7 +111,6 @@ async function validateErrorHandling() {
       }
     }
     
-    console.log('✅ File Integrity: All required files present');
     passed++;
   } catch (error) {
     console.log('❌ File Integrity:', error.message);
@@ -121,18 +118,12 @@ async function validateErrorHandling() {
   }
   
   // Final Report
-  console.log('\n' + '='.repeat(50));
   console.log('🧪 ERROR HANDLING VALIDATION COMPLETE');
-  console.log('='.repeat(50));
-  console.log(`✅ Passed: ${passed}`);
   console.log(`❌ Failed: ${failed}`);
   console.log(`📊 Success Rate: ${((passed / (passed + failed)) * 100).toFixed(1)}%`);
   
   if (failed === 0) {
     console.log('\n🎉 All validations passed! Error handling system is ready for use.');
-    console.log('\n📚 Quick Start:');
-    console.log('   import { EnhancedMCPTools } from "./src/mcp-tools-enhanced.js";');
-    console.log('   const tools = new EnhancedMCPTools();');
     console.log('   // All MCP tools now have robust error handling!');
   } else {
     console.log('\n⚠️  Some validations failed. Please check the error messages above.');

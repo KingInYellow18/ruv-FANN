@@ -89,7 +89,6 @@ global.assert = new Proxy(assert, {
 // Run all suites
 async function runSuites() {
   for (const suite of suites) {
-    console.log(`\n  ${suite.name}`);
 
     for (const test of suite.tests) {
       currentTest = test;
@@ -109,10 +108,8 @@ async function runSuites() {
           await suite.afterEach();
         }
 
-        console.log(`    ✓ ${test.name}`);
         results.passed++;
       } catch (error) {
-        console.log(`    ✗ ${test.name}`);
         console.log(`      ${error.message}`);
         results.failed++;
         results.errors.push({
@@ -139,9 +136,6 @@ export async function run(testFile) {
     await runSuites();
 
     // Print summary
-    console.log(`\n${ '='.repeat(50)}`);
-    console.log(`Total: ${results.total}`);
-    console.log(`Passed: ${results.passed}`);
     console.log(`Failed: ${results.failed}`);
 
     if (results.failed > 0) {
@@ -170,7 +164,6 @@ export async function runAll() {
     './hooks-coverage.test.js',
   ];
 
-  console.log('Running all coverage tests...\n');
 
   const allResults = {
     total: 0,
@@ -179,8 +172,6 @@ export async function runAll() {
   };
 
   for (const file of testFiles) {
-    console.log(`\nRunning ${file}...`);
-    console.log('='.repeat(50));
 
     const fileResults = await run(join(__dirname, file));
     allResults.total += fileResults.total;
@@ -195,13 +186,7 @@ export async function runAll() {
   }
 
   // Print overall summary
-  console.log(`\n${ '='.repeat(50)}`);
-  console.log('OVERALL SUMMARY');
-  console.log('='.repeat(50));
-  console.log(`Total Tests: ${allResults.total}`);
-  console.log(`Passed: ${allResults.passed}`);
   console.log(`Failed: ${allResults.failed}`);
-  console.log(`Success Rate: ${((allResults.passed / allResults.total) * 100).toFixed(2)}%`);
 
   return allResults;
 }

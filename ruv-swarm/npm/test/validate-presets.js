@@ -9,7 +9,6 @@ const execAsync = promisify(exec);
 const presets = ['default', 'minGPT', 'stateOfArt'];
 
 async function validateAllPresets() {
-  console.log('🧬 Validating All Neural Presets...\n');
 
   const results = {
     timestamp: new Date().toISOString(),
@@ -17,7 +16,6 @@ async function validateAllPresets() {
   };
 
   for (const preset of presets) {
-    console.log(`\n📋 Testing ${preset} preset...`);
 
     try {
       // Test with the preset
@@ -51,7 +49,6 @@ async function validateAllPresets() {
       };
 
       console.log(`  ✅ Tests: ${passed} passed, ${failed} failed`);
-      console.log(`  📊 Coverage: ${coverageData.total.lines.pct.toFixed(2)}% lines`);
 
     } catch (error) {
       console.log(`  ❌ Error: ${error.message}`);
@@ -139,7 +136,6 @@ ${presets.map(preset => {
 `;
 
   await fs.writeFile('PRESET_VALIDATION_REPORT.md', report);
-  console.log('\n📄 Report saved to PRESET_VALIDATION_REPORT.md');
 }
 
 // Run validation

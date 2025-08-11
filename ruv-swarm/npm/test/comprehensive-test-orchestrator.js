@@ -43,8 +43,6 @@ class ComprehensiveTestOrchestrator {
   }
 
   async runComprehensiveTests() {
-    console.log('🚀 Starting Comprehensive Test Orchestration');
-    console.log('==============================================\n');
 
     this.logEnvironment();
 
@@ -96,15 +94,10 @@ class ComprehensiveTestOrchestrator {
   }
 
   logEnvironment() {
-    console.log('🌍 Test Environment:');
     console.log(`   Platform: ${this.orchestrationResults.environment.platform} ${this.orchestrationResults.environment.arch}`);
-    console.log(`   Node.js: ${this.orchestrationResults.environment.nodeVersion}`);
-    console.log(`   Test Mode: ${this.orchestrationResults.environment.testMode}`);
-    console.log(`   Start Time: ${new Date(this.startTime).toISOString()}\n`);
   }
 
   async runTestSuite(suiteName, testFunction) {
-    console.log(`📋 Running ${suiteName}...`);
 
     const suite = {
       name: suiteName,
@@ -135,11 +128,9 @@ class ComprehensiveTestOrchestrator {
     suite.duration = suite.endTime - suite.startTime;
     this.orchestrationResults.testSuites.push(suite);
 
-    console.log(`   Duration: ${Math.round(suite.duration / 1000)}s\n`);
   }
 
   async runClaudeFlowTests() {
-    console.log('🧠 Testing Claude Code Flow Integration...');
 
     const claudeFlowTests = {
       timestamp: new Date().toISOString(),
@@ -306,11 +297,9 @@ class ComprehensiveTestOrchestrator {
       testSuite.passed = false;
     }
 
-    console.log(`     ${test.passed ? '✅' : '❌'} ${testName}: ${test.details} (${test.duration}ms)`);
   }
 
   async runCrossPlatformTests() {
-    console.log('🌐 Testing Cross-Platform Compatibility...');
 
     const platformTests = {
       timestamp: new Date().toISOString(),
@@ -421,7 +410,6 @@ class ComprehensiveTestOrchestrator {
     platformTests.passed = Object.values(platformTests.compatibility).every(supported => supported);
 
     platformTests.tests.forEach(test => {
-      console.log(`     ${test.passed ? '✅' : '❌'} ${test.name}: ${test.details}`);
     });
 
     return platformTests;
@@ -498,7 +486,6 @@ class ComprehensiveTestOrchestrator {
   }
 
   async generateOrchestrationReport() {
-    console.log('📄 Generating Comprehensive Orchestration Report...');
 
     // Calculate summary statistics
     this.orchestrationResults.summary.totalSuites = this.orchestrationResults.testSuites.length;
@@ -528,15 +515,8 @@ class ComprehensiveTestOrchestrator {
     await this.generateExecutiveSummary();
 
     // Console output
-    console.log('\n🎯 COMPREHENSIVE TEST ORCHESTRATION SUMMARY');
-    console.log('============================================');
-    console.log(`Overall Status: ${this.orchestrationResults.summary.overallStatus}`);
-    console.log(`Test Suites: ${this.orchestrationResults.summary.passedSuites}/${this.orchestrationResults.summary.totalSuites} passed`);
-    console.log(`Success Rate: ${(successRate * 100).toFixed(1)}%`);
     console.log(`Total Duration: ${Math.round(this.orchestrationResults.summary.totalDuration / 1000)}s`);
-    console.log(`CI/CD Ready: ${this.orchestrationResults.cicdReadiness ? 'YES' : 'NO'}`);
 
-    console.log('\n📊 Key Metrics:');
     if (this.orchestrationResults.metrics.performance.simdPerformance) {
       console.log(`   SIMD Performance: ${this.orchestrationResults.metrics.performance.simdPerformance}`);
     }
@@ -550,19 +530,14 @@ class ComprehensiveTestOrchestrator {
       console.log(`   Security Score: ${this.orchestrationResults.metrics.security.securityScore}/100`);
     }
 
-    console.log('\n📋 Test Suite Results:');
     this.orchestrationResults.testSuites.forEach(suite => {
-      console.log(`   ${suite.passed ? '✅' : '❌'} ${suite.name} (${Math.round(suite.duration / 1000)}s)`);
     });
 
     if (this.orchestrationResults.recommendations.length > 0) {
-      console.log('\n💡 Recommendations:');
       this.orchestrationResults.recommendations.forEach((rec, i) => {
-        console.log(`   ${i + 1}. ${rec}`);
       });
     }
 
-    console.log(`\n📄 Detailed report saved to: ${reportPath}`);
 
     return this.orchestrationResults;
   }

@@ -1986,7 +1986,6 @@ function __wbg_get_imports() {
         return ret;
     };
     imports.wbg.__wbg_log_c222819a41e063d3 = function(arg0) {
-        console.log(getObject(arg0));
     };
     imports.wbg.__wbg_message_97a2af9b89d693a3 = function(arg0) {
         const ret = getObject(arg0).message;

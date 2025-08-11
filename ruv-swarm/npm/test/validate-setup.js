@@ -13,7 +13,6 @@ import { dirname } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-console.log('🔍 Validating Test Setup...\n');
 
 const checks = [];
 let passed = 0;
@@ -21,10 +20,8 @@ let failed = 0;
 
 function check(name, condition, error = null) {
   if (condition) {
-    console.log(`✅ ${name}`);
     passed++;
   } else {
-    console.log(`❌ ${name}`);
     if (error) {
       console.log(`   ${error}`);
     }
@@ -34,7 +31,6 @@ function check(name, condition, error = null) {
 }
 
 // Check test files exist
-console.log('📁 Checking test files:');
 const testFiles = [
   'mcp-integration.test.js',
   'persistence.test.js',
@@ -50,12 +46,10 @@ testFiles.forEach(file => {
 });
 
 // Check example files
-console.log('\n📁 Checking example files:');
 const examplePath = path.join(__dirname, '..', 'examples', 'mcp-workflows.js');
 check('  mcp-workflows.js', fs.existsSync(examplePath), `File not found: ${examplePath}`);
 
 // Check dependencies
-console.log('\n📦 Checking dependencies:');
 try {
   const packageJson = require('../package.json');
   const requiredDeps = ['ws', 'uuid', 'better-sqlite3'];
@@ -70,13 +64,11 @@ try {
 }
 
 // Check Node.js version
-console.log('\n🔧 Checking environment:');
 const nodeVersion = process.version;
 const majorVersion = parseInt(nodeVersion.split('.')[0].substring(1), 10);
 check(`  Node.js version (${nodeVersion})`, majorVersion >= 14, 'Node.js 14+ required');
 
 // Check if we can import required modules
-console.log('\n📚 Checking module imports:');
 const modules = ['ws', 'uuid', 'sqlite3'];
 modules.forEach(mod => {
   try {
@@ -88,26 +80,15 @@ modules.forEach(mod => {
 });
 
 // Check MCP server availability
-console.log('\n🌐 Checking MCP server:');
 const mcpServerPath = path.join(__dirname, '..', '..', 'crates', 'ruv-swarm-mcp', 'Cargo.toml');
 check('  MCP server crate', fs.existsSync(mcpServerPath), 'MCP server crate not found');
 
 // Summary
-console.log(`\n${ '='.repeat(50)}`);
-console.log('📊 Validation Summary:');
-console.log(`  ✅ Passed: ${passed}`);
 console.log(`  ❌ Failed: ${failed}`);
-console.log('='.repeat(50));
 
 if (failed > 0) {
   console.log('\n⚠️  Some checks failed. Please address the issues above.');
-  console.log('💡 Try running: npm install');
   process.exit(1);
 } else {
-  console.log('\n✅ All checks passed! Test environment is ready.');
-  console.log('\n📚 Next steps:');
-  console.log('  1. Start MCP server: npm run mcp:server');
-  console.log('  2. Run all tests: npm run test:all');
-  console.log('  3. Run examples: npm run examples');
   process.exit(0);
 }

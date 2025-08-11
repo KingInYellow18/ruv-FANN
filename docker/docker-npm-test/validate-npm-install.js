@@ -9,7 +9,6 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-console.log('🔍 Starting ruv-swarm npm package validation...\n');
 
 const validationResults = {
   passed: [],
@@ -23,10 +22,8 @@ function runTest(testName, testFn) {
   try {
     const result = testFn();
     if (result === true) {
-      console.log('✅ PASSED');
       validationResults.passed.push(testName);
     } else if (result === 'warning') {
-      console.log('⚠️  WARNING');
       validationResults.warnings.push(testName);
     } else {
       console.log('❌ FAILED');
@@ -135,24 +132,16 @@ runTest('MCP Server Start', () => {
 });
 
 // Print summary
-console.log('\n📊 Validation Summary:');
-console.log('━'.repeat(50));
-console.log(`✅ Passed: ${validationResults.passed.length}`);
-console.log(`⚠️  Warnings: ${validationResults.warnings.length}`);
 console.log(`❌ Failed: ${validationResults.failed.length}`);
-console.log('━'.repeat(50));
 
 if (validationResults.failed.length > 0) {
   console.log('\n❌ Failed tests:');
   validationResults.failed.forEach(test => {
-    console.log(`  - ${test}`);
   });
 }
 
 if (validationResults.warnings.length > 0) {
-  console.log('\n⚠️  Warnings:');
   validationResults.warnings.forEach(test => {
-    console.log(`  - ${test}`);
   });
 }
 
@@ -170,7 +159,6 @@ const report = {
 };
 
 fs.writeFileSync('validation-report.json', JSON.stringify(report, null, 2));
-console.log('\n📄 Detailed report saved to validation-report.json');
 
 // Exit with appropriate code
 process.exit(validationResults.failed.length > 0 ? 1 : 0);

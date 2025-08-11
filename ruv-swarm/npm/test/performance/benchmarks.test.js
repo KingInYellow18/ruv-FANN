@@ -63,23 +63,10 @@ class BenchmarkRunner {
   }
 
   report() {
-    console.log(`\n${ '='.repeat(80)}`);
-    console.log(`Benchmark Results: ${this.name}`);
-    console.log('='.repeat(80));
 
     for (const result of this.results) {
-      console.log(`\n${result.name}:`);
-      console.log(`  Iterations: ${result.iterations}`);
-      console.log(`  Mean: ${result.mean.toFixed(3)}ms`);
-      console.log(`  Median: ${result.median.toFixed(3)}ms`);
-      console.log(`  P95: ${result.p95.toFixed(3)}ms`);
-      console.log(`  P99: ${result.p99.toFixed(3)}ms`);
-      console.log(`  Min: ${result.min.toFixed(3)}ms`);
-      console.log(`  Max: ${result.max.toFixed(3)}ms`);
-      console.log(`  Ops/sec: ${result.ops_per_second.toFixed(2)}`);
     }
 
-    console.log(`\n${ '='.repeat(80)}`);
   }
 }
 
@@ -416,10 +403,6 @@ describe('Performance Benchmarks', () => {
         rss: (finalMemory.rss - initialMemory.rss) / 1024 / 1024,
       };
 
-      console.log('\nMemory Usage:');
-      console.log(`  Heap increase: ${memoryIncrease.heapUsed.toFixed(2)} MB`);
-      console.log(`  External increase: ${memoryIncrease.external.toFixed(2)} MB`);
-      console.log(`  RSS increase: ${memoryIncrease.rss.toFixed(2)} MB`);
 
       // Should not use excessive memory
       assert(memoryIncrease.heapUsed < 100); // Less than 100MB for 100 agents
@@ -452,7 +435,6 @@ describe('Performance Benchmarks', () => {
         });
       }
 
-      console.log('\nScalability Results:');
       for (const result of results) {
         console.log(`  ${result.agents} agents: ${result.totalTime.toFixed(2)}ms total, ${result.timePerAgent.toFixed(3)}ms per agent`);
       }
@@ -532,7 +514,6 @@ describe('Performance Benchmarks', () => {
       }, 20);
 
       benchmark.report();
-      console.log('\nRealistic workflow completed successfully');
       assert(result.mean < 200); // Should complete in less than 200ms
     });
   });
@@ -541,5 +522,4 @@ describe('Performance Benchmarks', () => {
 // Run benchmarks
 // Direct execution
 console.log('Running Performance Benchmarks...');
-console.log('This may take a few minutes...\n');
 require('../../node_modules/.bin/jest');

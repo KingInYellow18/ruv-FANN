@@ -155,7 +155,6 @@ function logValidationError(error, command) {
     if (error.parameter) {
         console.log(`   Parameter: ${error.parameter}`);
     }
-    console.log(`\n💡 For help with valid parameters, run: ruv-swarm help`);
 }
 
 function stabilityLog(message) {
@@ -261,7 +260,6 @@ async function handleInit(args) {
         const topology = validateTopology(rawTopology);
         const maxAgents = validateMaxAgents(rawMaxAgents);
         
-        console.log('🚀 Initializing ruv-swarm...');
         
         const result = await mcpTools.swarm_init({
             topology,
@@ -272,16 +270,11 @@ async function handleInit(args) {
             enableForecasting: args.includes('--forecasting')
         });
         
-        console.log('🐝 Swarm initialized:');
-        console.log('   ID: ' + result.id);
-        console.log('   Topology: ' + result.topology);
-        console.log('   Max Agents: ' + result.maxAgents);
         console.log('   Features: ' + Object.entries(result.features).filter(([k,v]) => v).map(([k,v]) => k).join(', '));
         console.log('   Performance: ' + result.performance.initialization_time_ms.toFixed(1) + 'ms');
         
         // Setup Claude integration using modular approach
         if (setupClaude || forceSetup || mergeSetup) {
-            console.log('\n📚 Setting up modular Claude Code integration...');
             try {
                 await setupClaudeIntegration({
                     autoSetup: setupClaude,
@@ -294,20 +287,12 @@ async function handleInit(args) {
                 });
             } catch (error) {
                 console.log('⚠️  Claude integration setup had issues:', error.message);
-                console.log('💡 Manual setup: claude mcp add ruv-swarm npx ruv-swarm mcp start');
             }
         }
         
-        console.log('\n✅ Initialization complete!');
-        console.log('\n🔗 Next steps:');
-        console.log('   1. Test with MCP tools: mcp__ruv-swarm__agent_spawn');
-        console.log('   2. Use wrapper scripts for remote execution');
-        console.log('   3. Check .claude/commands/ for detailed guides');
         
         if (forceSetup) {
-            console.log('\n🔄 Files regenerated with --force flag');
         } else if (mergeSetup) {
-            console.log('\n🔄 Configuration merged with existing files');
         }
     } catch (error) {
         if (error instanceof ValidationError) {
@@ -335,15 +320,8 @@ async function handleSpawn(args) {
             enableNeuralNetwork: !args.includes('--no-neural')
         });
         
-        console.log('🤖 Agent spawned:');
-        console.log('   ID: ' + result.agent.id);
-        console.log('   Name: ' + result.agent.name);
-        console.log('   Type: ' + result.agent.type);
-        console.log('   Cognitive Pattern: ' + result.agent.cognitive_pattern);
         if (result.agent.neural_network_id) {
-            console.log('   Neural Network: ' + result.agent.neural_network_id);
         }
-        console.log('   Swarm Capacity: ' + result.swarm_info.capacity);
     } catch (error) {
         if (error instanceof ValidationError) {
             logValidationError(error, 'spawn');
@@ -359,8 +337,6 @@ async function handleOrchestrate(args) {
         
         const rawTask = args.join(' ');
         if (!rawTask) {
-            console.log('❌ No task provided');
-            console.log('Usage: ruv-swarm orchestrate "task description"');
             return;
         }
         
@@ -372,11 +348,6 @@ async function handleOrchestrate(args) {
             strategy: 'adaptive'
         });
         
-        console.log('📋 Task orchestrated:');
-        console.log('   ID: ' + result.taskId);
-        console.log('   Description: ' + result.description);
-        console.log('   Assigned Agents: ' + result.assigned_agents.length);
-        console.log('   Status: ' + result.status);
         console.log('   Estimated Completion: ' + result.performance.estimated_completion_ms + 'ms');
     } catch (error) {
         if (error instanceof ValidationError) {
@@ -391,9 +362,6 @@ async function handleClaudeInvoke(args) {
     const prompt = args.join(' ');
     
     if (!prompt.trim()) {
-        console.log('❌ No prompt provided');
-        console.log('Usage: ruv-swarm claude-invoke "your swarm prompt"');
-        console.log('Note: Use --dangerously-skip-permissions explicitly if needed');
         return;
     }
     
@@ -408,8 +376,6 @@ async function handleClaudeInvoke(args) {
         throw error;
     }
     
-    console.log('🚀 Invoking Claude Code with ruv-swarm integration...');
-    console.log('Prompt: ' + prompt.trim());
     
     try {
         // Create orchestrator with secure mode
@@ -436,18 +402,11 @@ async function handleStatus(args) {
     const result = await mcpTools.swarm_status({ verbose });
     
     if (swarmId) {
-        console.log(`🐝 Swarm Status (${swarmId}):`);
         console.log(`   Agents: ${result.agents.total} (${result.agents.active} active, ${result.agents.idle} idle)`);
         console.log(`   Tasks: ${result.tasks.total} (${result.tasks.pending} pending, ${result.tasks.in_progress} in progress)`);
     } else {
-        console.log('🌐 Global Status:');
-        console.log(`   Active Swarms: ${result.active_swarms}`);
-        console.log(`   Total Agents: ${result.global_metrics.totalAgents}`);
-        console.log(`   Total Tasks: ${result.global_metrics.totalTasks}`);
-        console.log(`   Memory Usage: ${result.global_metrics.memoryUsage / (1024 * 1024)}MB`);
         
         if (verbose) {
-            console.log('\n📊 WASM Modules:');
             Object.entries(result.runtime_info.wasm_modules).forEach(([name, status]) => {
                 console.log(`   ${name}: ${status.loaded ? '✅ Loaded' : '⏳ Not loaded'} (${(status.size / 1024).toFixed(0)}KB)`);
             });
@@ -460,8 +419,6 @@ async function handleMonitor(args) {
     
     const duration = parseInt(args.find(arg => arg.match(/^\d+$/))) || 10000;
     
-    console.log(`📊 Monitoring for ${duration}ms...`);
-    console.log('Press Ctrl+C to stop\n');
     
     const interval = setInterval(async () => {
         const status = await mcpTools.swarm_status({ verbose: false });
@@ -471,7 +428,6 @@ async function handleMonitor(args) {
     
     setTimeout(() => {
         clearInterval(interval);
-        console.log('\n\n✅ Monitoring complete');
     }, duration);
 }
 
@@ -697,7 +653,6 @@ async function startMcpServer(args) {
         } else {
             logger.error('WebSocket protocol not yet implemented', { protocol });
             console.log('❌ WebSocket protocol not yet implemented in production version');
-            console.log('Use stdio mode for Claude Code integration');
         }
     } catch (error) {
         logger.fatal('Failed to start MCP server', { error, protocol });
@@ -775,12 +730,6 @@ async function startStableMcpServer(args) {
 }
 
 async function getMcpStatus() {
-    console.log('🔍 MCP Server Status:');
-    console.log('   Protocol: stdio (for Claude Code integration)');
-    console.log('   Status: Ready to start');
-    console.log('   Usage: npx ruv-swarm mcp start [--stability]');
-    console.log('   Runtime: Infinite (no timeouts)');
-    console.log('   Stability: Auto-restart on crashes (use --stability flag)');
 }
 
 async function stopMcpServer() {
@@ -789,28 +738,12 @@ async function stopMcpServer() {
         childProcess.kill('SIGTERM');
         childProcess = null;
     }
-    console.log('✅ MCP server stopped');
 }
 
 async function listMcpTools() {
-    console.log('🛠️  Available MCP Tools:');
-    console.log('\n📊 Core Swarm Tools:');
-    console.log('   mcp__ruv-swarm__swarm_init - Initialize a new swarm');
-    console.log('   mcp__ruv-swarm__agent_spawn - Spawn new agents');
-    console.log('   mcp__ruv-swarm__task_orchestrate - Orchestrate tasks');
-    console.log('   mcp__ruv-swarm__swarm_status - Get swarm status');
-    console.log('   ... and 11 more core tools');
-    console.log('\n🤖 DAA (Decentralized Autonomous Agents) Tools:');
-    console.log('   mcp__ruv-swarm__daa_init - Initialize DAA service');
-    console.log('   mcp__ruv-swarm__daa_agent_create - Create autonomous agents');
-    console.log('   mcp__ruv-swarm__daa_workflow_create - Create DAA workflows');
-    console.log('   mcp__ruv-swarm__daa_learning_status - Get learning progress');
-    console.log('   ... and 6 more DAA tools');
-    console.log('\nFor full documentation, run: ruv-swarm init --claude');
 }
 
 function showMcpHelp() {
-    console.log(`
 🔌 MCP (Model Context Protocol) Commands
 
 Usage: ruv-swarm mcp <subcommand> [options]
@@ -843,7 +776,6 @@ For Claude Code integration:
 
 async function configureMcp(args) {
     console.log('🔧 MCP configuration is managed through Claude Code');
-    console.log('Run: ruv-swarm init --claude');
 }
 
 async function getResourceContent(uri) {
@@ -1290,7 +1222,6 @@ async function handleNeural(args) {
                 return await neuralCLI.export(args.slice(1));
             case 'help':
             default:
-                console.log(`Neural Network Commands:
   neural status                    Show neural network status
   neural train [options]           Train neural models
   neural patterns [model]          View learned patterns
@@ -1321,7 +1252,6 @@ async function handleBenchmark(args) {
                 return await benchmarkCLI.compare(args.slice(1));
             case 'help':
             default:
-                console.log(`Benchmark Commands:
   benchmark run [options]          Run performance benchmarks
   benchmark compare [files]        Compare benchmark results
 
@@ -1375,7 +1305,6 @@ async function handleDiagnose(args) {
 
 async function showHelp() {
     const version = await getVersion();
-    console.log(`
 🐝 ruv-swarm v${version} - Production-ready WASM-powered neural swarm orchestration
 
 Usage: ruv-swarm <command> [options]
@@ -1443,7 +1372,6 @@ async function main() {
     // Handle --version flag
     if (args.includes('--version') || args.includes('-v')) {
         const version = await getVersion();
-        console.log(version);
         return;
     }
     
@@ -1490,19 +1418,9 @@ async function main() {
                 break;
             case 'version':
                 const version = await getVersion();
-                console.log('ruv-swarm v' + version);
                 console.log('Production-ready WASM-powered neural swarm orchestration');
                 console.log('Security & Stability Enhanced Edition');
                 console.log('\n🔒 Security Features:');
-                console.log('   • Input validation and sanitization');
-                console.log('   • Explicit permission control for Claude invocation');
-                console.log('   • Command injection prevention');
-                console.log('   • WASM integrity verification');
-                console.log('\n🛡️ Stability Features:');
-                console.log('   • Auto-restart on crashes (use --stability flag)');
-                console.log('   • Circuit breaker pattern');
-                console.log('   • Graceful shutdown handling');
-                console.log('   • Process supervision');
                 console.log('\n✅ Security Status: All vulnerabilities from Issue #107 resolved');
                 console.log('🚀 Production Status: Ready for deployment');
                 break;

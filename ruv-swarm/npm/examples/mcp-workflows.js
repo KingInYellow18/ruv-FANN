@@ -23,7 +23,6 @@ class RuvSwarmMCP {
             this.ws.on('open', async () => {
                 try {
                     const result = await this.call('initialize', { clientInfo });
-                    console.log(`✅ Connected to RUV-Swarm MCP Server v${result.serverInfo.version}`);
                     resolve(result);
                 } catch (error) {
                     reject(error);
@@ -177,17 +176,14 @@ class RuvSwarmMCP {
  * Demonstrates full development lifecycle with multiple agent types
  */
 async function webAppDevelopmentWorkflow(client) {
-    console.log('\n🚀 Workflow 1: Complete Web Application Development\n');
     
     // Phase 1: Research and Planning
-    console.log('📋 Phase 1: Research and Planning');
     
     // Spawn research team
     const researchLead = await client.spawnAgent('researcher', 'research-lead', {
         specialization: 'web_architecture',
         max_concurrent_tasks: 3
     });
-    console.log(`  ✅ Spawned Research Lead: ${researchLead.agent_id}`);
     
     // Store project requirements
     await client.storeMemory('project_requirements', {
@@ -211,7 +207,6 @@ async function webAppDevelopmentWorkflow(client) {
             team_size: 5
         }
     });
-    console.log('  ✅ Stored project requirements');
     
     // Create research tasks
     const researchTask = await client.createTask(
@@ -220,10 +215,8 @@ async function webAppDevelopmentWorkflow(client) {
         'high',
         researchLead.agent_id
     );
-    console.log(`  ✅ Created research task: ${researchTask.task_id}`);
     
     // Phase 2: Architecture Design
-    console.log('\n🏗️  Phase 2: Architecture Design');
     
     // Orchestrate architecture design
     const architectureResult = await client.orchestrate(
@@ -234,7 +227,6 @@ async function webAppDevelopmentWorkflow(client) {
             maxAgents: 3
         }
     );
-    console.log(`  ✅ Architecture orchestration started: ${architectureResult.task_id}`);
     
     // Store architecture decisions
     await client.storeMemory('architecture_decisions', {
@@ -251,7 +243,6 @@ async function webAppDevelopmentWorkflow(client) {
     });
     
     // Phase 3: Development Team Assembly
-    console.log('\n👥 Phase 3: Development Team Assembly');
     
     const team = {
         frontend: [],
@@ -267,7 +258,6 @@ async function webAppDevelopmentWorkflow(client) {
         });
         team.frontend.push(dev.agent_id);
     }
-    console.log(`  ✅ Spawned ${team.frontend.length} frontend developers`);
     
     // Spawn backend developers
     for (let i = 0; i < 3; i++) {
@@ -277,7 +267,6 @@ async function webAppDevelopmentWorkflow(client) {
         });
         team.backend.push(dev.agent_id);
     }
-    console.log(`  ✅ Spawned ${team.backend.length} backend developers`);
     
     // Spawn testers
     for (let i = 0; i < 2; i++) {
@@ -287,13 +276,11 @@ async function webAppDevelopmentWorkflow(client) {
         });
         team.testers.push(tester.agent_id);
     }
-    console.log(`  ✅ Spawned ${team.testers.length} QA engineers`);
     
     // Store team structure
     await client.storeMemory('development_team', team);
     
     // Phase 4: Sprint Planning and Task Distribution
-    console.log('\n📊 Phase 4: Sprint Planning and Task Distribution');
     
     // Create development tasks for Sprint 1
     const sprint1Tasks = [
@@ -315,19 +302,15 @@ async function webAppDevelopmentWorkflow(client) {
         );
         taskIds.push(result.task_id);
     }
-    console.log(`  ✅ Created ${taskIds.length} tasks for Sprint 1`);
     
     // Phase 5: Development Monitoring
-    console.log('\n📡 Phase 5: Development Monitoring');
     
     // Set up event monitoring
     client.on('ruv-swarm/event', (event) => {
-        console.log(`  📢 Event: ${event.event.type} - ${event.event.data.message || ''}`);
     });
     
     // Start monitoring
     await client.monitor(['task_started', 'task_completed', 'agent_message'], 10);
-    console.log('  ✅ Monitoring active for 10 seconds');
     
     // Phase 6: Performance Optimization
     console.log('\n⚡ Phase 6: Performance Optimization');
@@ -338,24 +321,15 @@ async function webAppDevelopmentWorkflow(client) {
         min_agents: 5
     }, false);
     
-    console.log('  ✅ Optimization recommendations:');
     optimization.recommendations.forEach(rec => {
-        console.log(`    - ${rec}`);
     });
     
     // Phase 7: Status Review
-    console.log('\n📈 Phase 7: Status Review');
     
     const status = await client.query({}, true);
-    console.log(`  Total Agents: ${status.total_agents}`);
-    console.log(`  Active Tasks: ${status.active_tasks}`);
-    console.log(`  Completed Tasks: ${status.completed_tasks}`);
     
     if (status.metrics) {
         console.log('  Performance Metrics:');
-        console.log(`    - CPU Usage: ${status.metrics.cpu_usage || 'N/A'}%`);
-        console.log(`    - Memory Usage: ${status.metrics.memory_usage || 'N/A'}MB`);
-        console.log(`    - Task Throughput: ${status.metrics.task_throughput || 'N/A'}/min`);
     }
 }
 
@@ -364,7 +338,6 @@ async function webAppDevelopmentWorkflow(client) {
  * Demonstrates distributed research with neural learning
  */
 async function aiResearchSwarmWorkflow(client) {
-    console.log('\n🧠 Workflow 2: AI Research Swarm\n');
     
     // Initialize research context
     await client.storeMemory('research_context', {
@@ -390,7 +363,6 @@ async function aiResearchSwarmWorkflow(client) {
             parallel: true
         }
     );
-    console.log(`  ✅ Research swarm initiated: ${research.task_id}`);
     
     // Create specialized research agents
     const researchers = [];
@@ -409,7 +381,6 @@ async function aiResearchSwarmWorkflow(client) {
             knowledge_base: 'academic_papers'
         });
         researchers.push(agent);
-        console.log(`  ✅ Spawned ${spec} expert: ${agent.agent_id}`);
     }
     
     // Create analysis tasks
@@ -440,7 +411,6 @@ async function aiResearchSwarmWorkflow(client) {
     });
     
     // Neural network pattern learning simulation
-    console.log('\n🔬 Neural Pattern Learning');
     
     const analyst = await client.spawnAgent('analyst', 'neural-pattern-analyzer', {
         neural_enabled: true,
@@ -466,7 +436,6 @@ async function aiResearchSwarmWorkflow(client) {
         analyst.agent_id
     );
     
-    console.log(`  ✅ Neural learning task created for pattern analysis`);
 }
 
 /**
@@ -474,7 +443,6 @@ async function aiResearchSwarmWorkflow(client) {
  * Demonstrates maintenance and optimization workflows
  */
 async function cicdPipelineWorkflow(client) {
-    console.log('\n🔄 Workflow 3: CI/CD Pipeline Automation\n');
     
     // Setup pipeline configuration
     await client.storeMemory('pipeline_config', {
@@ -511,7 +479,6 @@ async function cicdPipelineWorkflow(client) {
         })
     };
     
-    console.log('  ✅ CI/CD agent team assembled');
     
     // Execute pipeline workflow
     const fs = require('fs').promises;
@@ -575,7 +542,6 @@ async function cicdPipelineWorkflow(client) {
         author: 'developer@company.com'
     }, true);
     
-    console.log(`  ✅ Pipeline workflow started: ${execution.workflow_id}`);
     
     // Monitor pipeline execution
     await client.monitor(['task_started', 'task_completed', 'workflow_stage_complete'], 15);
@@ -587,7 +553,6 @@ async function cicdPipelineWorkflow(client) {
         incremental_builds: true
     }, true);
     
-    console.log('  ✅ Pipeline optimizations applied');
     
     // Clean up
     await fs.unlink(workflowPath);
@@ -598,7 +563,6 @@ async function cicdPipelineWorkflow(client) {
  * Demonstrates complex data processing with neural networks
  */
 async function dataAnalysisPipeline(client) {
-    console.log('\n📊 Workflow 4: Data Analysis and ML Pipeline\n');
     
     // Store dataset metadata
     await client.storeMemory('dataset_metadata', {
@@ -621,7 +585,6 @@ async function dataAnalysisPipeline(client) {
         }
     );
     
-    console.log(`  ✅ Data pipeline orchestration started: ${pipeline.task_id}`);
     
     // Create specialized data agents
     const dataTeam = {
@@ -668,7 +631,6 @@ async function dataAnalysisPipeline(client) {
         await client.createTask('analysis', t.task, 'high', t.agent);
     }
     
-    console.log(`  ✅ Created ${tasks.length} pipeline tasks`);
     
     // Store model training configuration
     await client.storeMemory('model_config', {
@@ -693,7 +655,6 @@ async function dataAnalysisPipeline(client) {
     });
     
     // Simulate training progress
-    console.log('\n  📈 Training Progress:');
     const epochs = [1, 10, 25, 50, 75, 100];
     for (const epoch of epochs) {
         await client.storeMemory(`training_metrics_epoch_${epoch}`, {
@@ -731,7 +692,6 @@ async function dataAnalysisPipeline(client) {
         ]
     });
     
-    console.log('\n  ✅ Model training completed successfully');
 }
 
 /**
@@ -739,7 +699,6 @@ async function dataAnalysisPipeline(client) {
  * Demonstrates complex swarm behaviors and coordination patterns
  */
 async function swarmCoordinationWorkflow(client) {
-    console.log('\n🐝 Workflow 5: Multi-Agent Swarm Coordination\n');
     
     // Define swarm mission
     await client.storeMemory('swarm_mission', {
@@ -783,7 +742,6 @@ async function swarmCoordinationWorkflow(client) {
         });
         swarm.coordinators.push(coordinator);
     }
-    console.log(`  ✅ Spawned ${swarm.coordinators.length} coordinators`);
     
     // Spawn worker agents
     const workerTypes = ['coder', 'researcher', 'documenter'];
@@ -796,7 +754,6 @@ async function swarmCoordinationWorkflow(client) {
         });
         swarm.workers.push(worker);
     }
-    console.log(`  ✅ Spawned ${swarm.workers.length} workers`);
     
     // Spawn reviewer agents
     for (let i = 0; i < 2; i++) {
@@ -806,7 +763,6 @@ async function swarmCoordinationWorkflow(client) {
         });
         swarm.reviewers.push(reviewer);
     }
-    console.log(`  ✅ Spawned ${swarm.reviewers.length} reviewers`);
     
     // Store swarm structure
     await client.storeMemory('swarm_structure', swarm);
@@ -841,7 +797,6 @@ async function swarmCoordinationWorkflow(client) {
     
     // Execute coordinated task clusters
     for (const cluster of coordinatedTasks) {
-        console.log(`\n  📋 Executing: ${cluster.description}`);
         
         // Coordinator creates master task
         const masterTask = await client.createTask(
@@ -862,17 +817,13 @@ async function swarmCoordinationWorkflow(client) {
             );
         }
         
-        console.log(`    ✅ Created ${cluster.subtasks.length + 1} coordinated tasks`);
     }
     
     // Monitor swarm behavior
-    console.log('\n  👁️  Monitoring Swarm Behavior');
     
     client.on('ruv-swarm/event', (event) => {
         if (event.event.type === 'swarm_consensus') {
-            console.log(`    🤝 Consensus reached: ${event.event.data.decision}`);
         } else if (event.event.type === 'task_handoff') {
-            console.log(`    🔄 Task handoff: ${event.event.data.from} → ${event.event.data.to}`);
         }
     });
     
@@ -885,21 +836,14 @@ async function swarmCoordinationWorkflow(client) {
         redundancy_level: 'adaptive'
     }, true);
     
-    console.log('\n  ✅ Swarm optimization completed');
-    console.log(`    Recommendations applied: ${swarmOptimization.recommendations.length}`);
     
     // Final swarm status
     const swarmStatus = await client.query({ swarm: true }, true);
-    console.log('\n  📊 Final Swarm Status:');
-    console.log(`    Active Agents: ${swarmStatus.total_agents}`);
-    console.log(`    Tasks Completed: ${swarmStatus.completed_tasks}`);
     console.log(`    Coordination Efficiency: ${((swarmStatus.completed_tasks / swarmStatus.total_agents) * 100).toFixed(1)}%`);
 }
 
 // Main execution function
 async function main() {
-    console.log('🚀 RUV-SWARM MCP Workflow Examples');
-    console.log('=' .repeat(50));
     
     const client = new RuvSwarmMCP();
     
@@ -947,17 +891,11 @@ async function main() {
         }
         
         // Display final statistics
-        console.log('\n📊 Workflow Execution Summary');
-        console.log('=' .repeat(50));
         
         const finalStatus = await client.query({}, true);
-        console.log(`Total Agents Created: ${finalStatus.total_agents}`);
-        console.log(`Total Tasks Executed: ${finalStatus.active_tasks + finalStatus.completed_tasks}`);
-        console.log(`Tasks Completed: ${finalStatus.completed_tasks}`);
         
         // List all stored memory keys
         const agents = await client.listAgents(true);
-        console.log(`\n📝 Stored Memory Keys: ${agents.count} agents tracked`);
         
     } catch (error) {
         console.error('❌ Error:', error);
@@ -978,14 +916,6 @@ module.exports = {
 
 // Run if called directly
 if (require.main === module) {
-    console.log('\nUsage: node mcp-workflows.js [workflow]');
-    console.log('Workflows:');
-    console.log('  1 or webapp   - Web Application Development');
-    console.log('  2 or research - AI Research Swarm');
-    console.log('  3 or cicd     - CI/CD Pipeline');
-    console.log('  4 or data     - Data Analysis Pipeline');
-    console.log('  5 or swarm    - Swarm Coordination');
-    console.log('  all           - Run all workflows (default)\n');
     
     main().catch(console.error);
 }

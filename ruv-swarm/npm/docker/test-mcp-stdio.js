@@ -80,7 +80,6 @@ async function testLoggerStderrOutput() {
       });
       
       // Write to stdout (MCP messages)
-      console.log(JSON.stringify({ jsonrpc: '2.0', id: 1, result: 'test' }));
       
       // Write logs to stderr
       logger.info('Test log message', { test: true });

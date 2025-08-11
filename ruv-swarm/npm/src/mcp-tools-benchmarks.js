@@ -16,16 +16,12 @@ export class MCPBenchmarks {
      * Run specialized benchmarks - only real tests, no fake/dummy ones
      */
   async runBenchmarks(type = 'all', iterations = 10) {
-    console.log(`MCPBenchmarks.runBenchmarks called with type='${type}', iterations=${iterations}`);
     const benchmarks = {};
 
     // Only include real memory benchmarks - no fake setTimeout tests
     if (type === 'all' || type === 'memory') {
       try {
-        console.log('🔍 ENTERING MEMORY BENCHMARK SECTION');
-        console.log('Running enhanced memory benchmarks...');
         benchmarks.memory = await this.runEnhancedMemoryBenchmarks(iterations);
-        console.log('Memory benchmarks completed:', benchmarks.memory);
       } catch (error) {
         console.error('Memory benchmark error:', error);
         benchmarks.memory = { error: error.message };
@@ -43,7 +39,6 @@ export class MCPBenchmarks {
       }
     }
 
-    console.log('Final benchmarks object keys:', Object.keys(benchmarks));
 
     const result = {
       benchmark_type: type,
@@ -64,7 +59,6 @@ export class MCPBenchmarks {
      * Enhanced Memory-specific benchmarks - REAL TESTS ONLY
      */
   async runEnhancedMemoryBenchmarks(iterations) {
-    console.log(`Starting runMemoryBenchmarks with ${iterations} iterations`);
     const benchmarks = {
       memory_allocation: [],
       memory_access: [],

@@ -345,7 +345,6 @@ class SwarmPersistence {
 
 // Test suites
 async function runPersistenceTests() {
-  console.log('🗄️  Starting Persistence Layer Tests\n');
 
   const results = {
     passed: 0,
@@ -358,7 +357,6 @@ async function runPersistenceTests() {
   async function test(name, fn) {
     try {
       await fn();
-      console.log(`✅ ${name}`);
       results.passed++;
     } catch (error) {
       console.error(`❌ ${name}`);
@@ -658,8 +656,6 @@ async function runPersistenceTests() {
       );
       const queryTime = Date.now() - queryStart;
 
-      console.log(`   Inserted ${count} agents in ${insertTime}ms`);
-      console.log(`   Queried ${coders.length} coders in ${queryTime}ms`);
 
       assert(insertTime < 5000); // Should complete within 5 seconds
       assert(queryTime < 100); // Query should be fast
@@ -679,10 +675,7 @@ async function runPersistenceTests() {
   }
 
   // Summary
-  console.log('\n📊 Persistence Test Results');
-  console.log('─'.repeat(50));
   console.log(`Total Tests: ${results.passed + results.failed}`);
-  console.log(`✅ Passed: ${results.passed}`);
   console.log(`❌ Failed: ${results.failed}`);
 
   if (results.errors.length > 0) {

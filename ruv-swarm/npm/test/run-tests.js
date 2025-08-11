@@ -50,13 +50,10 @@ const colors = {
 };
 
 function log(message, color = 'reset') {
-  console.log(`${colors[color]}${message}${colors.reset}`);
 }
 
 function logSection(title) {
-  console.log(`\n${ '='.repeat(80)}`);
   log(title, 'bright');
-  console.log(`${'='.repeat(80) }\n`);
 }
 
 async function runJest(suite, coverage = false) {
@@ -198,7 +195,6 @@ process.on('unhandledRejection', (error) => {
 
 // Show usage
 if (process.argv.includes('--help')) {
-  console.log(`
 Usage: node run-tests.js [options]
 
 Options:

@@ -60,7 +60,6 @@ class EdgeCaseCoverageTestSuite {
     try {
       await testFn();
       this.results.passed++;
-      console.log(`✅ ${name}`);
       return true;
     } catch (error) {
       this.results.failed++;
@@ -72,7 +71,6 @@ class EdgeCaseCoverageTestSuite {
 
   // Test Edge Cases in Main Module
   async testMainModuleEdgeCases() {
-    console.log('\n🔍 Testing Main Module Edge Cases...');
 
     if (ruvSwarm) {
       await this.runTest('RuvSwarm - Null initialization options', async() => {
@@ -171,7 +169,6 @@ class EdgeCaseCoverageTestSuite {
 
   // Test Type Validation Edge Cases
   async testTypeValidationEdgeCases() {
-    console.log('\n🔍 Testing Type Validation Edge Cases...');
 
     await this.runTest('Type Validation - Function as parameter', async() => {
       const func = () => 'test';
@@ -234,7 +231,6 @@ class EdgeCaseCoverageTestSuite {
 
   // Test Boundary Conditions
   async testBoundaryConditions() {
-    console.log('\n🔍 Testing Boundary Conditions...');
 
     await this.runTest('Boundary - Empty array processing', async() => {
       const emptyArray = [];
@@ -336,7 +332,6 @@ class EdgeCaseCoverageTestSuite {
 
   // Test Null and Undefined Checks
   async testNullUndefinedChecks() {
-    console.log('\n🔍 Testing Null and Undefined Checks...');
 
     await this.runTest('Null Check - Null parameter handling', async() => {
       const processValue = (value) => {
@@ -453,8 +448,6 @@ class EdgeCaseCoverageTestSuite {
   }
 
   async run() {
-    console.log('⚔️ Starting Edge Case Coverage Test Suite');
-    console.log('=' .repeat(60));
 
     await this.testMainModuleEdgeCases();
     await this.testErrorModuleEdgeCases();
@@ -465,17 +458,9 @@ class EdgeCaseCoverageTestSuite {
 
     const report = this.generateReport();
 
-    console.log('\n📊 Edge Case Test Results Summary');
-    console.log('=' .repeat(60));
-    console.log(`Total Tests: ${report.summary.totalTests}`);
-    console.log(`Passed: ${report.summary.passed}`);
     console.log(`Failed: ${report.summary.failed}`);
-    console.log(`Pass Rate: ${report.summary.passRate}`);
-    console.log(`Total Coverage Points: ${report.summary.totalCoveragePoints}`);
 
-    console.log('\n📊 Coverage Breakdown:');
     Object.entries(report.coverage).forEach(([area, count]) => {
-      console.log(`  ${area}: ${count} tests`);
     });
 
     if (report.errors.length > 0) {
@@ -485,9 +470,7 @@ class EdgeCaseCoverageTestSuite {
       });
     }
 
-    console.log('\n💡 Recommendations:');
     report.recommendations.forEach(rec => {
-      console.log(`  - ${rec}`);
     });
 
     // Save report to file
@@ -495,8 +478,6 @@ class EdgeCaseCoverageTestSuite {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
-    console.log(`\n📄 Report saved to: ${reportPath}`);
-    console.log('\n✅ Edge Case Coverage Test Suite Complete!');
 
     return report;
   }

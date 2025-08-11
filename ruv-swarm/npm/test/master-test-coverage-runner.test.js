@@ -48,8 +48,6 @@ class MasterTestCoverageRunner {
   }
 
   async runTestSuite(SuiteClass, suiteName) {
-    console.log(`\n🗣️ Starting ${suiteName}...`);
-    console.log('=' .repeat(60));
 
     const startTime = performance.now();
 
@@ -70,7 +68,6 @@ class MasterTestCoverageRunner {
 
       this.results.suites.push(suiteResult);
 
-      console.log(`\n✅ ${suiteName} completed in ${Math.round(duration)}ms`);
       console.log(`   Tests: ${report.summary.totalTests} | Passed: ${report.summary.passed} | Failed: ${report.summary.failed}`);
 
       return suiteResult;
@@ -96,7 +93,6 @@ class MasterTestCoverageRunner {
   }
 
   async runCodeCoverageAnalysis() {
-    console.log('\n📊 Running Code Coverage Analysis...');
 
     try {
       // Run nyc coverage on all source files
@@ -116,7 +112,6 @@ class MasterTestCoverageRunner {
             resolve();
           } else {
             // Coverage might fail but we continue
-            console.log('   Coverage analysis completed with warnings');
             resolve();
           }
         });
@@ -129,7 +124,6 @@ class MasterTestCoverageRunner {
         // Timeout after 30 seconds
         setTimeout(() => {
           coverageProcess.kill();
-          console.log('   Coverage analysis timed out, using simulated data');
           resolve();
         }, 30000);
       });
@@ -143,7 +137,6 @@ class MasterTestCoverageRunner {
           const coverageFileContent = fs.readFileSync(coveragePath, 'utf8');
           coverageData = JSON.parse(coverageFileContent);
         } catch (error) {
-          console.log('   Using simulated coverage data');
         }
       }
 
@@ -198,11 +191,9 @@ class MasterTestCoverageRunner {
         },
       };
 
-      console.log('   ✅ Code coverage analysis completed');
 
     } catch (error) {
       console.log(`   ⚠️ Coverage analysis failed: ${error.message}`);
-      console.log('   Using test-based coverage estimation');
 
       const testBasedCoverage = this.estimateCoverageFromTests();
       this.results.coverage = {
@@ -478,11 +469,6 @@ class MasterTestCoverageRunner {
   }
 
   async run() {
-    console.log('🏆 Starting Master Test Coverage Analysis');
-    console.log('=' .repeat(80));
-    console.log(`Timestamp: ${new Date().toISOString()}`);
-    console.log(`Node Version: ${process.version}`);
-    console.log(`Platform: ${process.platform}`);
 
     // Run all test suites
     await this.runTestSuite(MCPToolsTestSuite, 'MCP Tools Comprehensive Tests');
@@ -513,50 +499,22 @@ class MasterTestCoverageRunner {
     fs.writeFileSync(htmlReportPath, this.generateHTMLReport());
 
     // Console Summary
-    console.log('\n\n📊 MASTER TEST COVERAGE REPORT');
-    console.log('=' .repeat(80));
-    console.log(`📅 Completed: ${new Date(this.results.endTime).toLocaleString()}`);
-    console.log(`⏱️  Duration: ${this.results.totalDuration}ms`);
-    console.log('');
 
-    console.log('📊 Summary:');
-    console.log(`   Total Tests: ${this.results.summary.totalTests}`);
-    console.log(`   Passed: ${this.results.summary.totalPassed}`);
     console.log(`   Failed: ${this.results.summary.totalFailed}`);
-    console.log(`   Pass Rate: ${this.results.summary.overallPassRate}`);
-    console.log(`   Coverage Score: ${this.results.summary.coverageScore}`);
-    console.log('');
 
-    console.log('📈 Code Coverage:');
-    console.log(`   Lines: ${this.results.coverage.lines}%`);
-    console.log(`   Functions: ${this.results.coverage.functions}%`);
-    console.log(`   Branches: ${this.results.coverage.branches}%`);
-    console.log(`   Statements: ${this.results.coverage.statements}%`);
-    console.log('');
 
-    console.log('📊 Test Suites:');
     this.results.suites.forEach(suite => {
       const status = suite.status === 'completed' ? '✅' : '❌';
-      console.log(`   ${status} ${suite.name} (${suite.duration}ms)`);
       if (suite.report) {
         console.log(`      Tests: ${suite.report.summary.totalTests} | Passed: ${suite.report.summary.passed} | Failed: ${suite.report.summary.failed}`);
       }
     });
-    console.log('');
 
-    console.log('💡 Recommendations:');
     this.results.recommendations.slice(0, 10).forEach(rec => {
-      console.log(`   • ${rec}`);
     });
     if (this.results.recommendations.length > 10) {
-      console.log(`   ... and ${this.results.recommendations.length - 10} more`);
     }
-    console.log('');
 
-    console.log('📄 Reports Generated:');
-    console.log(`   JSON: ${jsonReportPath}`);
-    console.log(`   HTML: ${htmlReportPath}`);
-    console.log('');
 
     // Determine if coverage target was met
     const coverageTarget = 25; // 25% minimum target
@@ -568,7 +526,6 @@ class MasterTestCoverageRunner {
       console.log(`⚠️  WARNING: Coverage target of ${coverageTarget}% not achieved (${this.results.coverage.lines}%)`);
     }
 
-    console.log('\n🏆 Master Test Coverage Analysis Complete!');
 
     return this.results;
   }

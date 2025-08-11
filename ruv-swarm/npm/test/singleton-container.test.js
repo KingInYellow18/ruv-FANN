@@ -30,7 +30,6 @@ class DependentService {
 }
 
 async function runTests() {
-  console.log('🧪 Running Singleton Container Tests...\n');
 
   let testsPassed = 0;
   let testsTotal = 0;
@@ -39,7 +38,6 @@ async function runTests() {
     testsTotal++;
     try {
       testFn();
-      console.log(`✅ ${name}`);
       testsPassed++;
     } catch (error) {
       console.error(`❌ ${name}: ${error.message}`);
@@ -50,7 +48,6 @@ async function runTests() {
     testsTotal++;
     return testFn()
       .then(() => {
-        console.log(`✅ ${name}`);
         testsPassed++;
       })
       .catch(error => {
@@ -305,7 +302,6 @@ async function runTests() {
   });
 
   // Final Results
-  console.log(`\n📊 Test Results: ${testsPassed}/${testsTotal} passed`);
   
   if (testsPassed === testsTotal) {
     console.log('🎉 All tests passed! Singleton Container is ready for production.');

@@ -103,11 +103,6 @@ class PerformanceValidator {
         simdSupport: wasmSupport,
       };
 
-      console.log(`✅ Baselines established in ${Date.now() - startTime}ms`);
-      console.log(`   Single Agent: ${singleAgentTime}ms`);
-      console.log(`   Memory: ${(memUsage.heapUsed / 1024 / 1024).toFixed(1)}MB`);
-      console.log(`   WASM Load: ${wasmLoadTime}ms`);
-      console.log(`   SIMD Support: ${wasmSupport}\n`);
 
     } catch (error) {
       console.error('❌ Failed to establish baselines:', error.message);
@@ -172,9 +167,6 @@ class PerformanceValidator {
       this.testResults.performance.simd.actual = `${improvement.toFixed(2) }x`;
       this.testResults.performance.simd.passed = testResult.passed;
 
-      console.log(`   No SIMD: ${noSIMDTime}ms`);
-      console.log(`   With SIMD: ${simdTime}ms`);
-      console.log(`   Improvement: ${improvement.toFixed(2)}x`);
       console.log(`   ${testResult.passed ? '✅ PASSED' : '❌ FAILED'} (Target: 6-10x)\n`);
 
     } catch (error) {
@@ -187,7 +179,6 @@ class PerformanceValidator {
   }
 
   async validateSpeedOptimizations() {
-    console.log('🏃 Validating Speed Optimizations (Target: 2.8-4.4x improvement)...');
 
     const testResult = {
       test: 'Speed Optimizations',
@@ -225,9 +216,6 @@ class PerformanceValidator {
       this.testResults.performance.speed.actual = `${speedup.toFixed(2) }x`;
       this.testResults.performance.speed.passed = testResult.passed;
 
-      console.log(`   Baseline: ${baselineTime}ms`);
-      console.log(`   Optimized: ${optimizedTime}ms`);
-      console.log(`   Speedup: ${speedup.toFixed(2)}x`);
       console.log(`   ${testResult.passed ? '✅ PASSED' : '❌ FAILED'} (Target: 2.8-4.4x)\n`);
 
     } catch (error) {
@@ -240,7 +228,6 @@ class PerformanceValidator {
   }
 
   async validateLoadTesting() {
-    console.log('🔥 Validating Load Testing (Target: 50+ concurrent agents)...');
 
     const testResult = {
       test: 'Load Testing',
@@ -305,10 +292,6 @@ class PerformanceValidator {
       this.testResults.performance.loadTesting.actual = `${agents.length} agents`;
       this.testResults.performance.loadTesting.passed = testResult.passed;
 
-      console.log(`   Agents spawned: ${agents.length}`);
-      console.log(`   Total time: ${totalTime}ms`);
-      console.log(`   Memory usage: ${memoryMB.toFixed(1)}MB`);
-      console.log(`   Avg per agent: ${(totalTime / agents.length).toFixed(1)}ms`);
       console.log(`   ${testResult.passed ? '✅ PASSED' : '❌ FAILED'} (Target: 50+ agents)\n`);
 
     } catch (error) {
@@ -321,7 +304,6 @@ class PerformanceValidator {
   }
 
   async validateMemoryEfficiency() {
-    console.log('💾 Validating Memory Efficiency (Target: <500MB @ 50 agents)...');
 
     const testResult = {
       test: 'Memory Efficiency',
@@ -365,10 +347,6 @@ class PerformanceValidator {
       this.testResults.performance.memoryEfficiency.actual = `${peakMemory.toFixed(1) }MB`;
       this.testResults.performance.memoryEfficiency.passed = testResult.passed;
 
-      console.log(`   Initial memory: ${initialMemory.toFixed(1)}MB`);
-      console.log(`   Peak memory: ${peakMemory.toFixed(1)}MB`);
-      console.log(`   Memory increase: ${memoryIncrease.toFixed(1)}MB`);
-      console.log(`   Per agent: ${(memoryIncrease / 50).toFixed(1)}MB`);
       console.log(`   ${testResult.passed ? '✅ PASSED' : '❌ FAILED'} (Target: <500MB)\n`);
 
     } catch (error) {
@@ -381,7 +359,6 @@ class PerformanceValidator {
   }
 
   async validateDAAIntegration() {
-    console.log('🔗 Validating DAA Integration (Target: seamless integration)...');
 
     const testResult = {
       test: 'DAA Integration',
@@ -417,9 +394,6 @@ class PerformanceValidator {
       this.testResults.performance.daaIntegration.actual = testResult.passed ? 'integrated' : 'partial';
       this.testResults.performance.daaIntegration.passed = testResult.passed;
 
-      console.log(`   DAA Repository: ${daaExists ? '✅' : '❌'}`);
-      console.log(`   Cargo Tests: ${cargoTest.success ? '✅' : '❌'}`);
-      console.log(`   MCP Integration: ${mcpTest.success ? '✅' : '❌'}`);
       console.log(`   ${testResult.passed ? '✅ PASSED' : '❌ FAILED'} (Target: seamless)\n`);
 
     } catch (error) {
@@ -432,7 +406,6 @@ class PerformanceValidator {
   }
 
   async validateCrossPlatform() {
-    console.log('🌐 Validating Cross-Platform Compatibility...');
 
     const testResult = {
       test: 'Cross-Platform Compatibility',
@@ -467,10 +440,6 @@ class PerformanceValidator {
 
       testResult.passed = wasmCompatible && sqliteCompatible && nodeCompatible;
 
-      console.log(`   Platform: ${platform} ${arch}`);
-      console.log(`   Node.js: ${nodeVersion} ${nodeCompatible ? '✅' : '❌'}`);
-      console.log(`   WASM: ${wasmCompatible ? '✅' : '❌'}`);
-      console.log(`   SQLite: ${sqliteCompatible ? '✅' : '❌'}`);
       console.log(`   ${testResult.passed ? '✅ PASSED' : '❌ FAILED'}\n`);
 
     } catch (error) {
@@ -483,7 +452,6 @@ class PerformanceValidator {
   }
 
   async generateValidationReport() {
-    console.log('📄 Generating Comprehensive Validation Report...');
 
     const passedTests = this.testResults.tests.filter(t => t.passed).length;
     const totalTests = this.testResults.tests.length;
@@ -506,9 +474,6 @@ class PerformanceValidator {
     await fs.writeFile(reportPath, JSON.stringify(report, null, 2));
 
     // Generate readable summary
-    console.log('\n📊 VALIDATION SUMMARY');
-    console.log('=====================');
-    console.log(`Tests Passed: ${passedTests}/${totalTests} (${successRate}%)`);
     console.log(`Overall Status: ${report.summary.overallPassed ? '✅ PASSED' : '❌ FAILED'}`);
 
     console.log('\n🎯 Performance Targets:');
@@ -517,13 +482,10 @@ class PerformanceValidator {
     });
 
     if (report.recommendations.length > 0) {
-      console.log('\n💡 Recommendations:');
       report.recommendations.forEach((rec, i) => {
-        console.log(`   ${i + 1}. ${rec}`);
       });
     }
 
-    console.log(`\n📄 Detailed report saved to: ${reportPath}`);
 
     return report;
   }

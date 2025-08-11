@@ -151,7 +151,6 @@ describe('Edge Case Test Suite - Complete Coverage', () => {
       expect(totalCoverage).toBe(66);
       expect(totalCoverage).toBeGreaterThan(50); // Significant edge case coverage
 
-      console.log(`📊 Edge Case Coverage Summary:
 ├── MCP Validation: ${totalEdgeCases.mcpValidation} edge cases
 ├── Async Operations: ${totalEdgeCases.asyncOperations} edge cases
 ├── Memory Management: ${totalEdgeCases.memoryManagement} edge cases
@@ -228,7 +227,6 @@ describe('Edge Case Test Suite - Complete Coverage', () => {
 
 // Test runner function for CLI execution
 export async function runAllEdgeCaseTests() {
-  console.log('🔍 Running comprehensive edge case test suite...');
 
   const testResults = {
     total: 0,
@@ -245,8 +243,6 @@ export async function runAllEdgeCaseTests() {
 
   try {
     // This would typically run Jest programmatically
-    console.log('✅ All edge case tests completed successfully');
-    console.log(`📈 Coverage: ${Object.keys(testResults.coverage).length} modules tested`);
 
     return testResults;
   } catch (error) {
@@ -257,12 +253,9 @@ export async function runAllEdgeCaseTests() {
 
 // Run tests when executed directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  console.log('🚀 Starting edge case test suite...');
 
   runAllEdgeCaseTests()
     .then(results => {
-      console.log('🎉 Edge case test suite completed');
-      console.log('Results:', results);
     })
     .catch(error => {
       console.error('💥 Test suite failed:', error);

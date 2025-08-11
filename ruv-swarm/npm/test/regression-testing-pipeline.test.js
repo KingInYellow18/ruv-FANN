@@ -37,8 +37,6 @@ class RegressionTestingPipeline {
   }
 
   async runRegressionPipeline() {
-    console.log('🔄 Starting Regression Testing Pipeline');
-    console.log('=======================================\n');
 
     this.logBuildInfo();
 
@@ -83,15 +81,9 @@ class RegressionTestingPipeline {
   }
 
   logBuildInfo() {
-    console.log('🏗️  Build Information:');
-    console.log(`   Commit: ${this.pipelineResults.buildInfo.commit}`);
-    console.log(`   Branch: ${this.pipelineResults.buildInfo.branch}`);
-    console.log(`   Build: #${this.pipelineResults.buildInfo.buildNumber}`);
-    console.log(`   Environment: ${this.pipelineResults.buildInfo.environment}\n`);
   }
 
   async runStage(stageName, stageFunction) {
-    console.log(`📋 Stage: ${stageName}`);
 
     const stage = {
       name: stageName,
@@ -118,7 +110,6 @@ class RegressionTestingPipeline {
 
     stage.duration = Date.now() - stage.startTime;
     this.pipelineResults.stages.push(stage);
-    console.log('');
 
     return stage;
   }
@@ -878,13 +869,6 @@ async function runRegressionPipeline() {
     const pipeline = new RegressionTestingPipeline();
     const results = await pipeline.runRegressionPipeline();
 
-    console.log('\n🎯 REGRESSION PIPELINE SUMMARY');
-    console.log('===============================');
-    console.log(`Overall Status: ${results.overallStatus}`);
-    console.log(`Stages: ${results.summary?.passedStages}/${results.summary?.totalStages} passed`);
-    console.log(`Regressions: ${results.regressions.length}`);
-    console.log(`Improvements: ${results.improvements.length}`);
-    console.log(`Deployment Ready: ${results.cicdIntegration?.deploymentReady ? 'YES' : 'NO'}`);
 
     process.exit(results.overallStatus === 'PASSED' ? 0 : 1);
   } catch (error) {

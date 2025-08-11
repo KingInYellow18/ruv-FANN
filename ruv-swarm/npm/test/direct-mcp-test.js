@@ -10,7 +10,6 @@ const execPromise = util.promisify(exec);
 
 // Test each MCP tool
 async function testMcpTools() {
-  console.log('🚀 Testing MCP Tools Directly\n');
 
   const tests = [
     {
@@ -76,7 +75,6 @@ async function testMcpTools() {
   ];
 
   for (const test of tests) {
-    console.log(`Testing ${test.name}...`);
 
     try {
       const cmd = `echo '${JSON.stringify(test.request)}' | node bin/ruv-swarm.js mcp start --protocol=stdio 2>/dev/null`;
@@ -88,9 +86,7 @@ async function testMcpTools() {
           if (line.trim() && line.includes('jsonrpc')) {
             const response = JSON.parse(line);
             if (response.result) {
-              console.log(`✅ ${test.name}: SUCCESS`);
               if (response.result.content && response.result.content[0]) {
-                console.log(`   Result: ${response.result.content[0].text.split('\n')[0]}`);
               }
             } else if (response.error) {
               console.log(`❌ ${test.name}: ERROR - ${response.error.message}`);
@@ -99,19 +95,16 @@ async function testMcpTools() {
           }
         }
       } else {
-        console.log(`❌ ${test.name}: No response`);
       }
     } catch (error) {
       console.log(`❌ ${test.name}: FAILED - ${error.message}`);
     }
 
-    console.log('');
   }
 }
 
 // Test parallel agent creation
 async function testParallelAgents() {
-  console.log('\n🤖 Testing Parallel Agent Creation\n');
 
   const agentTypes = ['researcher', 'coder', 'analyst', 'optimizer', 'coordinator'];
   const promises = [];
@@ -137,11 +130,9 @@ async function testParallelAgents() {
 
   try {
     const results = await Promise.all(promises);
-    console.log(`✅ Created ${results.length} agents in parallel`);
 
     results.forEach((result, i) => {
       if (result.stdout && result.stdout.includes('jsonrpc')) {
-        console.log(`   Agent ${i + 1}: ${agentTypes[i]}`);
       }
     });
   } catch (error) {
@@ -154,7 +145,6 @@ async function runAllTests() {
   await testMcpTools();
   await testParallelAgents();
 
-  console.log('\n✨ Test completed!');
 }
 
 runAllTests().catch(console.error);

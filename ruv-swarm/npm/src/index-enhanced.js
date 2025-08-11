@@ -37,7 +37,6 @@ class RuvSwarm {
    * Cleanup method for proper resource disposal
    */
   destroy() {
-    console.log('🧹 Cleaning up RuvSwarm instance...');
 
     // Terminate all active swarms
     for (const swarm of this.activeSwarms.values()) {
@@ -89,12 +88,10 @@ class RuvSwarm {
     // Check if already initialized through container
     if (instance.isInitialized) {
       if (debug) {
-        console.log('[DEBUG] RuvSwarm already initialized through container');
       }
       return instance;
     }
 
-    console.log('🧠 Initializing ruv-swarm with WASM capabilities...');
 
     try {
       // Initialize WASM modules
@@ -118,7 +115,6 @@ class RuvSwarm {
           
           instance.persistence = new SwarmPersistencePooled(undefined, poolOptions);
           await instance.persistence.initialize();
-          console.log('💾 High-availability pooled persistence layer initialized');
           console.log(`📊 Pool configuration: ${poolOptions.maxReaders} readers, ${poolOptions.maxWorkers} workers`);
         } catch (error) {
           console.warn('⚠️ Pooled persistence not available:', error.message);
@@ -131,7 +127,6 @@ class RuvSwarm {
         try {
           await instance.wasmLoader.loadModule('neural');
           instance.features.neural_networks = true;
-          console.log('🧠 Neural network capabilities loaded');
         } catch (error) {
           console.warn('⚠️ Neural network module not available:', error.message);
           instance.features.neural_networks = false;
@@ -143,15 +138,12 @@ class RuvSwarm {
         try {
           await instance.wasmLoader.loadModule('forecasting');
           instance.features.forecasting = true;
-          console.log('📈 Forecasting capabilities loaded');
         } catch (error) {
           console.warn('⚠️ Forecasting module not available:', error.message);
           instance.features.forecasting = false;
         }
       }
 
-      console.log('✅ ruv-swarm initialized successfully');
-      console.log('📊 Features:', instance.features);
 
       // Mark as initialized
       instance.isInitialized = true;
@@ -182,7 +174,6 @@ class RuvSwarm {
         this.features.cognitive_diversity = true; // Default enabled
       }
 
-      console.log('🔍 Feature detection complete');
     } catch (error) {
       console.warn('⚠️ Feature detection failed:', error.message);
     }
@@ -265,7 +256,6 @@ class RuvSwarm {
     this.activeSwarms.set(swarm.id, swarm);
     this.metrics.totalSwarms++;
 
-    console.log(`🐝 Created swarm: ${name} (${swarm.id})`);
     return swarm;
   }
 
@@ -435,7 +425,6 @@ class Swarm {
       }
     }
 
-    console.log(`🤖 Spawned agent: ${result.name} (${type})`);
     return agent;
   }
 
@@ -567,7 +556,6 @@ class Swarm {
     }
 
     // Fallback monitoring
-    console.log(`📊 Monitoring swarm ${this.id} for ${duration}ms...`);
     return {
       duration,
       interval,
@@ -576,7 +564,6 @@ class Swarm {
   }
 
   async terminate() {
-    console.log(`🛑 Terminating swarm: ${this.id}`);
     this.ruvSwarm.activeSwarms.delete(this.id);
   }
 }
@@ -595,7 +582,6 @@ class Agent {
   }
 
   async execute(_task) {
-    console.log(`🏃 Agent ${this.name} executing task`);
     this.status = 'busy';
 
     // Simulate task execution
@@ -620,7 +606,6 @@ class Agent {
 
   async updateStatus(status) {
     this.status = status;
-    console.log(`📊 Agent ${this.name} status: ${status}`);
   }
 }
 
@@ -648,7 +633,6 @@ class Task {
     this.startTime = Date.now();
     this.progress = 0.1;
 
-    console.log(`🏃 Executing task: ${this.description} with ${this.assignedAgents.length} agents`);
 
     try {
       // Execute task with all assigned agents
@@ -692,7 +676,6 @@ class Task {
         }
       }
 
-      console.log(`✅ Task completed: ${this.description} (${this.endTime - this.startTime}ms)`);
 
     } catch (error) {
       this.status = 'failed';

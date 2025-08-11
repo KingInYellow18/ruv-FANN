@@ -14,14 +14,7 @@ import { performance } from 'perf_hooks';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-console.log('================================================');
 console.log('ruv-swarm v1.0.6 Performance Benchmark Suite');
-console.log('================================================');
-console.log(`Date: ${new Date().toISOString()}`);
-console.log(`Node Version: ${process.version}`);
-console.log(`Platform: ${process.platform}`);
-console.log(`Architecture: ${process.arch}`);
-console.log('');
 
 const results = {
   testSuite: 'performance-benchmarks',
@@ -41,7 +34,6 @@ const results = {
 // Benchmark utilities
 function benchmark(name, fn, iterations = 1000) {
   return new Promise(async(resolve) => {
-    console.log(`Running: ${name}`);
     const timings = [];
 
     // Warmup
@@ -60,7 +52,6 @@ function benchmark(name, fn, iterations = 1000) {
         process.stdout.write('.');
       }
     }
-    console.log(' Done!');
 
     // Calculate statistics
     timings.sort((a, b) => a - b);
@@ -76,15 +67,12 @@ function benchmark(name, fn, iterations = 1000) {
     };
 
     results.benchmarks.push(stats);
-    console.log(`  Mean: ${stats.mean.toFixed(3)}ms, P95: ${stats.p95.toFixed(3)}ms`);
     resolve(stats);
   });
 }
 
 // Benchmark tests
 async function benchmarkSwarmCreation() {
-  console.log('\n1. Swarm Creation Benchmarks');
-  console.log('============================');
 
   await benchmark('Swarm Creation (Small)', () => {
     const swarm = new RuvSwarm({ maxAgents: 4 });
@@ -103,8 +91,6 @@ async function benchmarkSwarmCreation() {
 }
 
 async function benchmarkAgentOperations() {
-  console.log('\n2. Agent Operation Benchmarks');
-  console.log('=============================');
 
   const swarm = new RuvSwarm({ maxAgents: 32 });
 
@@ -129,8 +115,6 @@ async function benchmarkAgentOperations() {
 }
 
 async function benchmarkNeuralOperations() {
-  console.log('\n3. Neural Network Benchmarks');
-  console.log('============================');
 
   const agent = new NeuralAgent('neural-bench', 'researcher');
   await agent.initialize();
@@ -153,8 +137,6 @@ async function benchmarkNeuralOperations() {
 }
 
 async function benchmarkMemoryOperations() {
-  console.log('\n4. Memory Operation Benchmarks');
-  console.log('==============================');
 
   const swarm = new RuvSwarm({ maxAgents: 8 });
 
@@ -175,8 +157,6 @@ async function benchmarkMemoryOperations() {
 }
 
 async function benchmarkTaskOrchestration() {
-  console.log('\n5. Task Orchestration Benchmarks');
-  console.log('================================');
 
   const swarm = new RuvSwarm({
     topology: 'hierarchical',
@@ -207,8 +187,6 @@ async function benchmarkTaskOrchestration() {
 }
 
 async function benchmarkWASMSpecific() {
-  console.log('\n6. WASM-Specific Benchmarks');
-  console.log('===========================');
 
   // Direct WASM function calls if available
   try {
@@ -218,7 +196,6 @@ async function benchmarkWASMSpecific() {
         return wasmModule.benchmark_operation();
       });
     } else {
-      console.log('  ⚠️  Direct WASM benchmarks not available');
     }
   } catch (error) {
     console.log('  ⚠️  WASM benchmark error:', error.message);
@@ -259,17 +236,10 @@ async function generatePerformanceReport() {
   await fs.mkdir(path.dirname(resultsPath), { recursive: true });
   await fs.writeFile(resultsPath, JSON.stringify(results, null, 2));
 
-  console.log('\n================================================');
   console.log('Performance Benchmark Summary');
-  console.log('================================================');
-  console.log(`Total Benchmarks: ${aggregateStats.totalBenchmarks}`);
-  console.log(`Average Mean Time: ${aggregateStats.avgMeanTime.toFixed(3)}ms`);
-  console.log(`Average P95 Time: ${aggregateStats.avgP95Time.toFixed(3)}ms`);
   console.log(`Fastest Operation: ${aggregateStats.fastestOperation.name} (${aggregateStats.fastestOperation.mean.toFixed(3)}ms)`);
   console.log(`Slowest Operation: ${aggregateStats.slowestOperation.name} (${aggregateStats.slowestOperation.mean.toFixed(3)}ms)`);
   console.log(`Performance Grade: ${grade}`);
-  console.log('');
-  console.log(`Results saved to: ${resultsPath}`);
 }
 
 // Run all benchmarks

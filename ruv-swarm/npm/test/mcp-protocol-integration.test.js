@@ -42,7 +42,6 @@ class MCPProtocolIntegrationTestSuite {
     try {
       await testFn();
       this.results.passed++;
-      console.log(`✅ ${name}`);
       return true;
     } catch (error) {
       this.results.failed++;
@@ -54,7 +53,6 @@ class MCPProtocolIntegrationTestSuite {
 
   // Test MCP Protocol Basics
   async testMCPProtocolBasics() {
-    console.log('\n🔍 Testing MCP Protocol Basics...');
 
     await this.runTest('Protocol - Message structure validation', async() => {
       const mcpMessage = {
@@ -135,7 +133,6 @@ class MCPProtocolIntegrationTestSuite {
 
   // Test MCP Communication
   async testMCPCommunication() {
-    console.log('\n🔍 Testing MCP Communication...');
 
     await this.runTest('Communication - JSON-RPC request/response cycle', async() => {
       // Simulate a complete request/response cycle
@@ -226,7 +223,6 @@ class MCPProtocolIntegrationTestSuite {
 
   // Test MCP Serialization
   async testMCPSerialization() {
-    console.log('\n🔍 Testing MCP Serialization...');
 
     await this.runTest('Serialization - JSON serialization/deserialization', async() => {
       const originalMessage = {
@@ -632,7 +628,6 @@ class MCPProtocolIntegrationTestSuite {
 
   // Test MCP Compatibility
   async testMCPCompatibility() {
-    console.log('\n🔍 Testing MCP Compatibility...');
 
     await this.runTest('Compatibility - Different JSON-RPC clients', async() => {
       // Test compatibility with various client formats
@@ -793,8 +788,6 @@ class MCPProtocolIntegrationTestSuite {
   }
 
   async run() {
-    console.log('🔗 Starting Comprehensive MCP Protocol Integration Test Suite');
-    console.log('=' .repeat(75));
 
     await this.testMCPProtocolBasics();
     await this.testMCPCommunication();
@@ -806,17 +799,9 @@ class MCPProtocolIntegrationTestSuite {
 
     const report = this.generateReport();
 
-    console.log('\n📊 MCP Protocol Test Results Summary');
-    console.log('=' .repeat(75));
-    console.log(`Total Tests: ${report.summary.totalTests}`);
-    console.log(`Passed: ${report.summary.passed}`);
     console.log(`Failed: ${report.summary.failed}`);
-    console.log(`Pass Rate: ${report.summary.passRate}`);
-    console.log(`Total Coverage Points: ${report.summary.totalCoveragePoints}`);
 
-    console.log('\n📊 Coverage Breakdown:');
     Object.entries(report.coverage).forEach(([area, count]) => {
-      console.log(`  ${area}: ${count} tests`);
     });
 
     if (report.errors.length > 0) {
@@ -826,9 +811,7 @@ class MCPProtocolIntegrationTestSuite {
       });
     }
 
-    console.log('\n💡 Recommendations:');
     report.recommendations.forEach(rec => {
-      console.log(`  - ${rec}`);
     });
 
     // Save report to file
@@ -836,8 +819,6 @@ class MCPProtocolIntegrationTestSuite {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
-    console.log(`\n📄 Report saved to: ${reportPath}`);
-    console.log('\n✅ MCP Protocol Integration Test Suite Complete!');
 
     return report;
   }

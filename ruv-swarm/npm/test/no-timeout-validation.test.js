@@ -36,7 +36,6 @@ describe('No Timeout Validation Suite', () => {
             expect(originalSetTimeoutMatches).not.toBeNull();
             expect(originalSetTimeoutMatches.length).toBeGreaterThan(0);
             
-            console.log('✅ All setTimeout calls successfully removed');
         });
 
         test('ALL setInterval calls should be removed', () => {
@@ -48,21 +47,18 @@ describe('No Timeout Validation Suite', () => {
             expect(originalSetIntervalMatches).not.toBeNull();
             expect(originalSetIntervalMatches.length).toBeGreaterThan(0);
             
-            console.log('✅ All setInterval calls successfully removed');
         });
 
         test('ALL clearTimeout calls should be removed', () => {
             const clearTimeoutMatches = noTimeoutCode.match(/clearTimeout\s*\(/g);
             expect(clearTimeoutMatches).toBeNull();
             
-            console.log('✅ All clearTimeout calls successfully removed');
         });
 
         test('ALL clearInterval calls should be removed', () => {
             const clearIntervalMatches = noTimeoutCode.match(/clearInterval\s*\(/g);
             expect(clearIntervalMatches).toBeNull();
             
-            console.log('✅ All clearInterval calls successfully removed');
         });
 
         test('Heartbeat-related code should be removed', () => {
@@ -76,7 +72,6 @@ describe('No Timeout Validation Suite', () => {
             expect(originalCode).toMatch(/lastActivity/);
             expect(originalCode).toMatch(/MCP_HEARTBEAT/);
             
-            console.log('✅ All heartbeat mechanisms successfully removed');
         });
 
         test('Timeout environment variables should be removed', () => {
@@ -87,7 +82,6 @@ describe('No Timeout Validation Suite', () => {
             expect(originalCode).toMatch(/MCP_HEARTBEAT_INTERVAL/);
             expect(originalCode).toMatch(/MCP_HEARTBEAT_TIMEOUT/);
             
-            console.log('✅ All timeout environment variables successfully removed');
         });
 
         test('Activity monitoring should be removed', () => {
@@ -95,7 +89,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).not.toMatch(/heartbeatChecker/);
             expect(noTimeoutCode).not.toMatch(/heartbeatCheckInterval/);
             
-            console.log('✅ All activity monitoring successfully removed');
         });
     });
 
@@ -114,7 +107,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/validateAgentType/);
             expect(noTimeoutCode).toMatch(/validateTaskDescription/);
             
-            console.log('✅ Input validation preserved');
         });
 
         test('Error handling should be preserved', () => {
@@ -130,7 +122,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/detectSIMDSupport/);
             expect(noTimeoutCode).toMatch(/initializeSystem/);
             
-            console.log('✅ WASM integrity preserved');
         });
     });
 
@@ -140,7 +131,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/stabilityLog/);
             expect(noTimeoutCode).toMatch(/MAX_RESTARTS/);
             
-            console.log('✅ Stability mode preserved');
         });
 
         test('Process signal handling should be preserved', () => {
@@ -148,7 +138,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/SIGINT/);
             expect(noTimeoutCode).toMatch(/process\.on/);
             
-            console.log('✅ Process signal handling preserved');
         });
 
         test('Auto-restart functionality should be preserved', () => {
@@ -156,7 +145,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/childProcess/);
             expect(noTimeoutCode).toMatch(/spawn/);
             
-            console.log('✅ Auto-restart functionality preserved');
         });
     });
 
@@ -166,7 +154,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/EnhancedMCPTools/);
             expect(noTimeoutCode).toMatch(/daaMcpTools/);
             
-            console.log('✅ MCP tools preserved');
         });
 
         test('Agent spawning should be preserved', () => {
@@ -174,14 +161,12 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/handleSpawn/);
             expect(noTimeoutCode).toMatch(/VALID_AGENT_TYPES/);
             
-            console.log('✅ Agent spawning preserved');
         });
 
         test('Task orchestration should be preserved', () => {
             expect(noTimeoutCode).toMatch(/task_orchestrate/);
             expect(noTimeoutCode).toMatch(/handleOrchestrate/);
             
-            console.log('✅ Task orchestration preserved');
         });
 
         test('Swarm initialization should be preserved', () => {
@@ -189,7 +174,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/handleInit/);
             expect(noTimeoutCode).toMatch(/VALID_TOPOLOGIES/);
             
-            console.log('✅ Swarm initialization preserved');
         });
     });
 
@@ -199,7 +183,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/ruv-swarm-no-timeout/);
             expect(noTimeoutCode).toMatch(/INFINITE RUNTIME/);
             
-            console.log('✅ Properly identified as no-timeout version');
         });
 
         test('Should have timeout removal documentation', () => {
@@ -207,7 +190,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/BULLETPROOF OPERATION/);
             expect(noTimeoutCode).toMatch(/NO DISCONNECTIONS/);
             
-            console.log('✅ Timeout removal properly documented');
         });
     });
 
@@ -219,7 +201,6 @@ describe('No Timeout Validation Suite', () => {
                 expect(stdout).toMatch(/INFINITE RUNTIME/);
                 expect(stderr).toBe('');
                 
-                console.log('✅ Help command works without timeouts');
             } catch (error) {
                 console.error('❌ Help command failed:', error.message);
                 throw error;
@@ -233,7 +214,6 @@ describe('No Timeout Validation Suite', () => {
                 expect(stdout).toMatch(/TIMEOUT MECHANISMS COMPLETELY REMOVED/);
                 expect(stderr).toBe('');
                 
-                console.log('✅ Version command works without timeouts');
             } catch (error) {
                 console.error('❌ Version command failed:', error.message);
                 throw error;
@@ -247,7 +227,6 @@ describe('No Timeout Validation Suite', () => {
                 expect(stdout).toMatch(/TIMEOUT MECHANISMS: COMPLETELY DISABLED/);
                 expect(stderr).toBe('');
                 
-                console.log('✅ MCP status works without timeouts');
             } catch (error) {
                 console.error('❌ MCP status failed:', error.message);
                 throw error;
@@ -261,7 +240,6 @@ describe('No Timeout Validation Suite', () => {
                 expect(stdout).toMatch(/NO TIMEOUT MECHANISMS/);
                 expect(stderr).toBe('');
                 
-                console.log('✅ MCP tools list works without timeouts');
             } catch (error) {
                 console.error('❌ MCP tools list failed:', error.message);
                 throw error;
@@ -276,7 +254,6 @@ describe('No Timeout Validation Suite', () => {
                 expect(stdout).toMatch(/REMOVED VARIABLES/);
                 expect(stderr).toBe('');
                 
-                console.log('✅ MCP help works without timeouts');
             } catch (error) {
                 console.error('❌ MCP help failed:', error.message);
                 throw error;
@@ -291,14 +268,12 @@ describe('No Timeout Validation Suite', () => {
                 import(noTimeoutPath);
             }).not.toThrow();
             
-            console.log('✅ Code syntax is valid');
         });
 
         test('Should have proper imports', () => {
             expect(noTimeoutCode).toMatch(/import.*from/);
             expect(noTimeoutCode).toMatch(/export.*{/);
             
-            console.log('✅ ES module imports/exports are valid');
         });
 
         test('Should have proper shebang', () => {
@@ -330,7 +305,6 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/while.*elapsed/);
             expect(noTimeoutCode).toMatch(/await new Promise/);
             
-            console.log('✅ Efficient monitoring approach implemented');
         });
     });
 
@@ -340,20 +314,17 @@ describe('No Timeout Validation Suite', () => {
             expect(noTimeoutCode).toMatch(/INFINITE RUNTIME/);
             expect(noTimeoutCode).toMatch(/BULLETPROOF OPERATION/);
             
-            console.log('✅ Help messages updated for no-timeout version');
         });
 
         test('Should have updated resource content', () => {
             expect(noTimeoutCode).toMatch(/getResourceContent/);
             expect(noTimeoutCode).toMatch(/NO TIMEOUT VERSION/);
             
-            console.log('✅ Resource content updated for no-timeout version');
         });
 
         test('Should have updated tool descriptions', () => {
             expect(noTimeoutCode).toMatch(/NO TIMEOUT VERSION.*description/);
             
-            console.log('✅ Tool descriptions updated for no-timeout version');
         });
     });
 });
@@ -369,7 +340,6 @@ describe('Integration Testing', () => {
         expect(noTimeoutCode).toMatch(/resources\/list/);
         expect(noTimeoutCode).toMatch(/resources\/read/);
         
-        console.log('✅ MCP protocol compliance maintained');
     });
 
     test('Should maintain all security features', () => {
@@ -436,12 +406,7 @@ describe('Overall Validation Summary', () => {
             }
         }
 
-        console.log(`\n🎯 TIMEOUT ELIMINATION SUMMARY:`);
-        console.log(`✅ Timeout mechanisms removed: ${removedCount}/10`);
-        console.log(`✅ Essential features preserved: ${preservedCount}/10`);
-        console.log(`🔥 RESULT: ALL TIMEOUT MECHANISMS SUCCESSFULLY ELIMINATED`);
         console.log(`🛡️ RESULT: ALL SECURITY FEATURES PRESERVED`);
-        console.log(`⚡ RESULT: BULLETPROOF INFINITE RUNTIME ACHIEVED`);
 
         expect(removedCount).toBe(10);
         expect(preservedCount).toBe(10);

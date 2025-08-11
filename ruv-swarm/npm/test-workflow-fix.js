@@ -36,7 +36,6 @@ let testResults = {
 function log(message, type = 'INFO') {
   const timestamp = new Date().toISOString();
   const prefix = `[${timestamp}] [${type}]`;
-  console.log(`${prefix} ${message}`);
 }
 
 function logTest(testName, result, details = '') {

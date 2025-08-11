@@ -76,7 +76,6 @@ const daaToolsToTest = [
  */
 async function runTest(testName, command, args, expectedOutput, timeout = 30000) {
   return new Promise((resolve) => {
-    console.log(`\n🧪 Testing ${testName}...`);
 
     const child = spawn('npx', ['ruv-swarm', command, ...args], {
       cwd: join(__dirname, '..'),
@@ -92,7 +91,6 @@ async function runTest(testName, command, args, expectedOutput, timeout = 30000)
       if (!completed) {
         completed = true;
         child.kill('SIGTERM');
-        console.log(`❌ ${testName}: TIMEOUT after ${timeout}ms`);
         resolve({
           success: false,
           error: `Timeout after ${timeout}ms`,
@@ -118,12 +116,8 @@ async function runTest(testName, command, args, expectedOutput, timeout = 30000)
         const success = stdout.includes(expectedOutput) || code === 0;
 
         if (success) {
-          console.log(`✅ ${testName}: PASSED`);
         } else {
           console.log(`❌ ${testName}: FAILED - Expected "${expectedOutput}" in output`);
-          console.log(`   Exit code: ${code}`);
-          console.log(`   Stdout: ${stdout.slice(0, 200)}...`);
-          console.log(`   Stderr: ${stderr.slice(0, 200)}...`);
         }
 
         resolve({
@@ -156,8 +150,6 @@ async function runTest(testName, command, args, expectedOutput, timeout = 30000)
  * Main test runner
  */
 async function runCoverageValidation() {
-  console.log('🚀 Starting MCP Coverage Validation Mission...');
-  console.log('========================================');
 
   // Test MCP tools
   console.log('\n📋 Testing Core MCP Tools (3 previously failing tools)');
@@ -183,7 +175,6 @@ async function runCoverageValidation() {
   }
 
   // Test DAA integration
-  console.log('\n🧠 Testing DAA Tools Integration (10 tools)');
   for (const test of daaToolsToTest) {
     testResults.totalTests++;
     testResults.daaTools.tested++;
@@ -220,16 +211,9 @@ function generateFinalReport() {
   const daaSuccessRate = (testResults.daaTools.passed / testResults.daaTools.tested) * 100;
   const overallSuccessRate = (testResults.passed / testResults.totalTests) * 100;
 
-  console.log('\n\n📊 MCP COVERAGE SPECIALIST MISSION REPORT');
-  console.log('==========================================');
-  console.log(`\n⏱️  Duration: ${duration.toFixed(1)}s`);
-  console.log(`📋 Total Tests: ${testResults.totalTests}`);
-  console.log(`✅ Passed: ${testResults.passed} (${overallSuccessRate.toFixed(1)}%)`);
   console.log(`❌ Failed: ${testResults.failed} (${((testResults.failed / testResults.totalTests) * 100).toFixed(1)}%)`);
 
-  console.log('\n🔧 MCP TOOLS COVERAGE:');
   console.log(`   ├── Tested: ${testResults.mcpTools.tested}/3 previously failing tools`);
-  console.log(`   ├── ✅ Passed: ${testResults.mcpTools.passed} (${mcpSuccessRate.toFixed(1)}%)`);
   console.log(`   └── ❌ Failed: ${testResults.mcpTools.failed.length}`);
 
   if (testResults.mcpTools.failed.length > 0) {
@@ -239,9 +223,6 @@ function generateFinalReport() {
     });
   }
 
-  console.log('\n🧠 DAA TOOLS INTEGRATION:');
-  console.log(`   ├── Tested: ${testResults.daaTools.tested}/10 DAA tools`);
-  console.log(`   ├── ✅ Passed: ${testResults.daaTools.passed} (${daaSuccessRate.toFixed(1)}%)`);
   console.log(`   └── ❌ Failed: ${testResults.daaTools.failed.length}`);
 
   if (testResults.daaTools.failed.length > 0) {
@@ -253,17 +234,9 @@ function generateFinalReport() {
 
   // Mission status
   const missionSuccess = overallSuccessRate >= 80;
-  console.log(`\n🎯 MISSION STATUS: ${missionSuccess ? '✅ SUCCESS' : '⚠️ NEEDS IMPROVEMENT'}`);
-  console.log('   Target: 80% success rate');
-  console.log(`   Achieved: ${overallSuccessRate.toFixed(1)}%`);
 
   // Key improvements
-  console.log('\n🔧 KEY FIXES IMPLEMENTED:');
   console.log('   ✅ Fixed neural_train validation errors (MCPValidationError → ErrorFactory)');
-  console.log('   ✅ Fixed task_results database graceful degradation');
-  console.log('   ✅ Fixed swarm_monitor real-time monitoring');
-  console.log('   ✅ Integrated all 10 DAA tools into main MCP class');
-  console.log('   ✅ Replaced missing validation functions with inline logic');
 
   // Save detailed report
   const reportPath = join(__dirname, '..', 'test-reports', `mcp-coverage-validation-${Date.now()}.json`);
@@ -284,7 +257,6 @@ function generateFinalReport() {
     ],
   }, null, 2));
 
-  console.log(`\n📄 Detailed report saved to: ${reportPath}`);
 
   if (missionSuccess) {
     console.log('\n🎉 MISSION ACCOMPLISHED! All critical MCP and DAA tools are now functional!');

@@ -38,7 +38,6 @@ class TestReportGenerator {
   }
 
   async generate() {
-    console.log('Generating comprehensive test report...\n');
 
     // Count test files
     this.countTestFiles();
@@ -54,11 +53,6 @@ class TestReportGenerator {
     this.generateJSONReport();
     this.generateHTMLReport();
 
-    console.log('\n✅ Test report generation complete!');
-    console.log('   - Markdown: test-report.md');
-    console.log('   - JSON: test-report.json');
-    console.log('   - HTML: test-report.html');
-    console.log('   - Coverage: coverage/lcov-report/index.html');
   }
 
   countTestFiles() {
@@ -102,7 +96,6 @@ class TestReportGenerator {
   }
 
   async runTestsWithCoverage() {
-    console.log('Running tests with coverage...');
 
     try {
       const output = execSync('npm test -- --coverage --json --outputFile=test-results.json', {

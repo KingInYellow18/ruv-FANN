@@ -98,25 +98,15 @@ class TestReport {
   }
 
   printSummary() {
-    console.log('\n📊 Test Summary');
-    console.log('═'.repeat(60));
 
-    console.log('\n📦 Test Suites:');
-    console.log(`  Total: ${this.summary.totalSuites}`);
-    console.log(`  ✅ Passed: ${this.summary.passedSuites}`);
     console.log(`  ❌ Failed: ${this.summary.failedSuites}`);
 
-    console.log('\n🧪 Individual Tests:');
-    console.log(`  Total: ${this.summary.totalTests}`);
-    console.log(`  ✅ Passed: ${this.summary.passedTests}`);
     console.log(`  ❌ Failed: ${this.summary.failedTests}`);
 
-    console.log(`\n⏱️  Total Duration: ${(this.summary.totalDuration / 1000).toFixed(2)}s`);
 
     if (this.summary.failedSuites > 0) {
       console.log('\n❌ Failed Suites:');
       this.suites.filter(s => !s.passed).forEach(suite => {
-        console.log(`  - ${suite.name}`);
         if (suite.errors && suite.errors.length > 0) {
           suite.errors.slice(0, 3).forEach(error => {
             console.log(`    • ${error}`);
@@ -128,15 +118,12 @@ class TestReport {
       });
     }
 
-    console.log(`\n${ '═'.repeat(60)}`);
     console.log(this.summary.failedSuites === 0 ? '✅ All tests passed!' : '❌ Some tests failed');
   }
 }
 
 // Test execution utilities
 async function runTestSuite(suite, report) {
-  console.log(`\n🚀 Running ${suite.name}`);
-  console.log('─'.repeat(50));
 
   const suiteStartTime = Date.now();
   const suiteResult = {
@@ -213,7 +200,6 @@ async function runTestSuite(suite, report) {
 let mcpServer = null;
 
 async function startMCPServer() {
-  console.log('🚀 Starting MCP Server...');
 
   return new Promise((resolve, reject) => {
     mcpServer = spawn('npm', ['run', 'mcp:server'], {
@@ -225,7 +211,6 @@ async function startMCPServer() {
 
     mcpServer.stdout.on('data', (data) => {
       const output = data.toString();
-      console.log(`MCP Server: ${output.trim()}`);
 
       if (output.includes('Starting RUV-Swarm MCP server') || output.includes('listening')) {
         serverStarted = true;
@@ -250,7 +235,6 @@ async function startMCPServer() {
 
 async function stopMCPServer() {
   if (mcpServer) {
-    console.log('\n🛑 Stopping MCP Server...');
 
     // Try graceful shutdown first
     mcpServer.kill('SIGTERM');
@@ -319,11 +303,6 @@ class PerformanceMonitor {
 
 // Main test orchestration
 async function main() {
-  console.log('🧪 RUV-SWARM Comprehensive Test Suite');
-  console.log('═'.repeat(60));
-  console.log(`Started at: ${new Date().toISOString()}`);
-  console.log(`Node version: ${process.version}`);
-  console.log(`Platform: ${process.platform} ${process.arch}`);
 
   const report = new TestReport();
   const perfMonitor = new PerformanceMonitor();
@@ -338,17 +317,14 @@ async function main() {
     if (requiresServer) {
       try {
         await startMCPServer();
-        console.log('✅ MCP Server started successfully\n');
       } catch (error) {
         console.error('❌ Failed to start MCP Server:', error.message);
-        console.log('⚠️  Skipping tests that require MCP server\n');
       }
     }
 
     // Run each test suite
     for (const suite of TEST_SUITES) {
       if (suite.requiresServer && !mcpServer) {
-        console.log(`\n⚠️  Skipping ${suite.name} (requires MCP server)`);
         report.addSuite({
           name: suite.name,
           file: suite.file,
@@ -384,13 +360,10 @@ async function main() {
     // Add performance metrics to report
     const perfReport = perfMonitor.getReport();
     console.log('\n📈 Performance Metrics:');
-    console.log(`  Average CPU: ${perfReport.averageCpuSeconds}s`);
-    console.log(`  Max Memory: ${perfReport.maxMemoryMB}MB`);
 
     // Save detailed report
     const reportPath = path.join(__dirname, `test-report-${Date.now()}.json`);
     await report.saveReport(reportPath);
-    console.log(`\n📄 Detailed report saved to: ${reportPath}`);
 
     // Print summary
     report.printSummary();
@@ -402,7 +375,6 @@ async function main() {
 
 // Handle interrupts
 process.on('SIGINT', async() => {
-  console.log('\n⚠️  Test run interrupted');
   await stopMCPServer();
   process.exit(1);
 });

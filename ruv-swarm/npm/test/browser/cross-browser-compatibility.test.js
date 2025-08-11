@@ -50,7 +50,6 @@ describe('Cross-Browser WASM Compatibility', () => {
       server.listen(0, '127.0.0.1', () => {
         const { port } = server.address();
         serverUrl = `http://127.0.0.1:${port}`;
-        console.log(`Test server running at ${serverUrl}`);
         resolve();
       });
     });
@@ -145,7 +144,6 @@ describe('Cross-Browser WASM Compatibility', () => {
           };
         });
 
-        console.log(`${name} SIMD support:`, simdInfo);
 
         // SIMD is optional, so we just log the result
         if (simdInfo.simdDetected) {
@@ -197,7 +195,6 @@ describe('Cross-Browser WASM Compatibility', () => {
           }
         });
 
-        console.log(`${name} SharedArrayBuffer:`, sharedMemoryTest);
 
         // SharedArrayBuffer requires specific headers, may not be available
         if (sharedMemoryTest.available && sharedMemoryTest.atomicsSupported) {
@@ -241,7 +238,6 @@ describe('Cross-Browser WASM Compatibility', () => {
         });
 
         expect(memoryTest.grew).toBe(true);
-        console.log(`${name} memory growth: ${memoryTest.initial} -> ${memoryTest.afterAlloc}`);
 
         await context.close();
       });
@@ -289,7 +285,6 @@ describe('Cross-Browser WASM Compatibility', () => {
         expect(nnTest.success).toBe(true);
         expect(nnTest.outputLength).toBe(5);
         expect(nnTest.outputSum).toBeCloseTo(1.0, 1); // Softmax should sum to ~1
-        console.log(`${name} NN inference time: ${nnTest.inferenceTime.toFixed(2)}ms`);
 
         await context.close();
       });
@@ -411,9 +406,6 @@ describe('Cross-Browser WASM Compatibility', () => {
         });
 
         console.log(`${name} Performance Benchmarks:`);
-        console.log(`  Vector ops (100k elements): ${perfTest.vectorOps.toFixed(2)}ms`);
-        console.log(`  Matrix mult (100x100): ${perfTest.matrixOps.toFixed(2)}ms`);
-        console.log(`  NN inference (avg): ${perfTest.nnInference.toFixed(2)}ms`);
 
         // Performance should be reasonable across browsers
         expect(perfTest.vectorOps).toBeLessThan(50);

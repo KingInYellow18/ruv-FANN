@@ -537,7 +537,6 @@ describe('Neural Network Edge Cases', () => {
 
 // Run tests when executed directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  console.log('Running neural network edge case tests...');
 
   // Run all tests
   const { run } = await import('../test-runner.js');

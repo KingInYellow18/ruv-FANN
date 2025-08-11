@@ -497,5 +497,4 @@ describe('Task Class Tests', () => {
 });
 
 // Run tests
-console.log('Running RuvSwarm Core Unit Tests...');
 import('../../../node_modules/.bin/jest');

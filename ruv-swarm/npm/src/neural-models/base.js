@@ -27,7 +27,6 @@ class NeuralModel {
 
   async backward(loss, _learningRate) {
     // Default backward pass - can be overridden
-    console.log(`Backward pass for ${this.modelType} with loss: ${loss}`);
     return true;
   }
 
@@ -210,13 +209,11 @@ class NeuralModel {
     };
 
     // In a real implementation, save to file
-    console.log(`Saving ${this.modelType} model to ${filePath}`);
     return modelData;
   }
 
   async load(filePath) {
     // In a real implementation, load from file
-    console.log(`Loading ${this.modelType} model from ${filePath}`);
     return true;
   }
 
@@ -227,7 +224,6 @@ class NeuralModel {
 
   setWeights(_weights) {
     // To be overridden by subclasses
-    console.log(`Setting weights for ${this.modelType}`);
   }
 
   getConfig() {

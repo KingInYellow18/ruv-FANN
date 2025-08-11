@@ -271,7 +271,6 @@ describe('WASM Functions Unit Tests', () => {
   describe('SIMD Operations', () => {
     it('should perform SIMD vector addition', () => {
       if (!wasmModule.exports.detectSIMDSupport()) {
-        console.log('SIMD not supported, skipping test');
         return;
       }
 
@@ -284,7 +283,6 @@ describe('WASM Functions Unit Tests', () => {
 
     it('should perform SIMD matrix multiplication', () => {
       if (!wasmModule.exports.detectSIMDSupport()) {
-        console.log('SIMD not supported, skipping test');
         return;
       }
 
@@ -311,9 +309,6 @@ describe('WASM Functions Unit Tests', () => {
         const simdResult = wasmModule.exports.vectorAddSIMD(a, b);
         const simdTime = performance.now() - simdStart;
 
-        console.log(`Non-SIMD time: ${nonSimdTime.toFixed(2)}ms`);
-        console.log(`SIMD time: ${simdTime.toFixed(2)}ms`);
-        console.log(`Speedup: ${(nonSimdTime / simdTime).toFixed(2)}x`);
 
         expect(simdTime).toBeLessThan(nonSimdTime);
       }
@@ -363,7 +358,6 @@ describe('WASM Functions Unit Tests', () => {
       const time = performance.now() - start;
       const avgTime = time / iterations;
 
-      console.log(`Agent creation average time: ${avgTime.toFixed(3)}ms`);
       expect(avgTime).toBeLessThan(1); // Should be less than 1ms per agent
     });
 
@@ -386,7 +380,6 @@ describe('WASM Functions Unit Tests', () => {
       const time = performance.now() - start;
 
       const avgTime = time / iterations;
-      console.log(`Neural network inference average time: ${avgTime.toFixed(3)}ms`);
       expect(avgTime).toBeLessThan(0.5); // Should be less than 0.5ms per inference
 
       wasmModule.exports.removeNeuralNetwork(network);
@@ -409,8 +402,6 @@ describe('WASM Functions Unit Tests', () => {
       const avgTime = time / iterations;
       const throughput = (size * iterations) / (time / 1000) / (1024 * 1024); // MB/s
 
-      console.log(`Memory operation average time: ${avgTime.toFixed(3)}ms`);
-      console.log(`Memory throughput: ${throughput.toFixed(2)} MB/s`);
       expect(throughput).toBeGreaterThan(100); // Should be at least 100 MB/s
     });
   });

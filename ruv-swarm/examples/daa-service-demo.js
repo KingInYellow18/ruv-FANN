@@ -17,12 +17,10 @@ const measurePerformance = async (name, fn) => {
   const start = performance.now();
   const result = await fn();
   const duration = performance.now() - start;
-  console.log(`⏱️  ${name}: ${formatDuration(duration)}`);
   return result;
 };
 
 async function demonstrateDAAService() {
-  console.log('🚀 DAA Service Demonstration\n');
 
   try {
     // Initialize the service
@@ -33,14 +31,11 @@ async function demonstrateDAAService() {
     // Set up event listeners
     daaService.on('decisionMade', ({ agentId, latency, withinThreshold }) => {
       const status = withinThreshold ? '✅' : '⚠️';
-      console.log(`${status} Decision latency for ${agentId}: ${formatDuration(latency)}`);
     });
 
     daaService.on('workflowStepCompleted', ({ workflowId, stepId, duration }) => {
-      console.log(`📋 Workflow ${workflowId} step ${stepId} completed in ${formatDuration(duration)}`);
     });
 
-    console.log('\n1️⃣ Agent Lifecycle Management\n');
 
     // Create multiple agents with different capabilities
     const agents = await measurePerformance('Batch agent creation', async () => {
@@ -52,7 +47,6 @@ async function demonstrateDAAService() {
       ]);
     });
 
-    console.log(`✅ Created ${agents.filter(r => r.success).length} agents\n`);
 
     console.log('2️⃣ Cross-Boundary Communication Performance\n');
 
@@ -105,14 +99,12 @@ async function demonstrateDAAService() {
     };
 
     // Make multiple decisions to test latency
-    console.log('Testing cross-boundary call latency (target < 1ms):\n');
     
     for (let i = 0; i < 5; i++) {
       await daaService.makeDecision('analyzer-001', decisionContext);
       await new Promise(resolve => setTimeout(resolve, 100)); // Small delay between calls
     }
 
-    console.log('\n3️⃣ Multi-Agent Workflow Coordination\n');
 
     // Create a complex workflow
     const workflow = await daaService.createWorkflow(
@@ -158,7 +150,6 @@ async function demonstrateDAAService() {
       }
     );
 
-    console.log(`📋 Created workflow: ${workflow.id}\n`);
 
     // Execute workflow steps
     await measurePerformance('Execute analysis step', async () => {
@@ -179,16 +170,13 @@ async function demonstrateDAAService() {
 
     // Get workflow status
     const workflowStatus = daaService.workflows.getWorkflowStatus('data-processing-pipeline');
-    console.log('\n📊 Workflow Status:', JSON.stringify(workflowStatus, null, 2));
 
-    console.log('\n4️⃣ State Persistence & Synchronization\n');
 
     // Synchronize states across agents
     const synchronizedStates = await measurePerformance('State synchronization', async () => {
       return await daaService.synchronizeStates(['analyzer-001', 'optimizer-001', 'coordinator-001']);
     });
 
-    console.log(`🔄 Synchronized ${synchronizedStates.size} agent states\n`);
 
     console.log('5️⃣ Performance Metrics\n');
 
@@ -196,33 +184,19 @@ async function demonstrateDAAService() {
     const metrics = daaService.getPerformanceMetrics();
     
     console.log('System Performance:');
-    console.log(`  • Total Agents: ${metrics.system.totalAgents}`);
-    console.log(`  • Active Workflows: ${metrics.system.activeWorkflows}`);
-    console.log('\nAverage Latencies:');
     console.log(`  • Cross-boundary calls: ${formatDuration(metrics.system.averageLatencies.crossBoundaryCall)}`);
-    console.log(`  • Agent spawn: ${formatDuration(metrics.system.averageLatencies.agentSpawn)}`);
-    console.log(`  • State sync: ${formatDuration(metrics.system.averageLatencies.stateSync)}`);
-    console.log(`  • Workflow steps: ${formatDuration(metrics.system.averageLatencies.workflowStep)}`);
 
-    console.log('\nAgent Metrics:');
     for (const [agentId, agentMetrics] of Object.entries(metrics.agents)) {
-      console.log(`\n  ${agentId}:`);
-      console.log(`    • Decisions: ${agentMetrics.decisionsMade}`);
-      console.log(`    • Avg Response: ${formatDuration(agentMetrics.averageResponseTime)}`);
       console.log(`    • Errors: ${agentMetrics.errors}`);
-      console.log(`    • Uptime: ${(agentMetrics.uptime / 1000).toFixed(1)}s`);
     }
 
-    console.log('\n6️⃣ Resource Optimization\n');
 
     // Optimize resources
     const optimization = await measurePerformance('Resource optimization', async () => {
       return await daaService.optimizeResources();
     });
 
-    console.log('Optimization result:', optimization);
 
-    console.log('\n7️⃣ Batch Operations Demo\n');
 
     // Batch decision making
     const batchDecisions = await measurePerformance('Batch decisions (10 decisions)', async () => {
@@ -237,22 +211,17 @@ async function demonstrateDAAService() {
     });
 
     const successCount = batchDecisions.filter(r => r.success).length;
-    console.log(`✅ ${successCount}/${batchDecisions.length} decisions succeeded\n`);
 
-    console.log('8️⃣ Service Status\n');
 
     // Get comprehensive service status
     const status = daaService.getStatus();
-    console.log(JSON.stringify(status, null, 2));
 
-    console.log('\n🧹 Cleanup\n');
 
     // Clean up resources
     await measurePerformance('Service cleanup', async () => {
       await daaService.cleanup();
     });
 
-    console.log('\n✅ DAA Service demonstration completed!');
 
   } catch (error) {
     console.error('❌ Error during demonstration:', error);
@@ -261,7 +230,6 @@ async function demonstrateDAAService() {
 
 // Advanced workflow example
 async function demonstrateAdvancedWorkflow() {
-  console.log('\n\n🎯 Advanced Multi-Agent Workflow Demo\n');
 
   await daaService.initialize();
 
@@ -328,7 +296,6 @@ async function demonstrateAdvancedWorkflow() {
   );
 
   // Execute the PAL loop
-  console.log('Executing Perception-Action-Learning loop...\n');
 
   for (const step of ['perceive', 'plan', 'execute', 'learn']) {
     const agentMap = {
@@ -344,10 +311,8 @@ async function demonstrateAdvancedWorkflow() {
       [agentMap[step]]
     );
 
-    console.log(`✓ ${step}: ${JSON.stringify(result)}`);
   }
 
-  console.log('\n✅ Advanced workflow completed!');
 }
 
 // Run demonstrations

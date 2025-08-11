@@ -451,7 +451,6 @@ async function ensemblePredict(ensemble, input) {
 
 // Run tests when executed directly
 if (import.meta.url === `file://${process.argv[1]}`) {
-  console.log('Running neural models coverage tests...');
 
   // Run all tests
   const { run } = await import('./test-runner.js');

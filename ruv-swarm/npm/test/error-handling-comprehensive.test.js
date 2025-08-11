@@ -69,7 +69,6 @@ class ErrorHandlingTestSuite {
     try {
       await testFn();
       this.results.passed++;
-      console.log(`✅ ${name}`);
       return true;
     } catch (error) {
       this.results.failed++;
@@ -81,7 +80,6 @@ class ErrorHandlingTestSuite {
 
   // Test Input Validation
   async testInputValidation() {
-    console.log('\n🔍 Testing Input Validation...');
 
     await this.runTest('Validation - Valid input schema', async() => {
       const result = this.errorHandler.validateInput(
@@ -128,7 +126,6 @@ class ErrorHandlingTestSuite {
 
   // Test Input Sanitization
   async testInputSanitization() {
-    console.log('\n🔍 Testing Input Sanitization...');
 
     await this.runTest('Sanitization - SQL injection prevention', async() => {
       const maliciousInput = "'; DROP TABLE users; --";
@@ -621,7 +618,6 @@ class ErrorHandlingTestSuite {
 
   async run() {
     console.log('🛡️ Starting Comprehensive Error Handling Test Suite');
-    console.log('=' .repeat(70));
 
     await this.testInputValidation();
     await this.testInputSanitization();
@@ -635,16 +631,9 @@ class ErrorHandlingTestSuite {
     const report = this.generateReport();
 
     console.log('\n📊 Error Handling Test Results Summary');
-    console.log('=' .repeat(70));
-    console.log(`Total Tests: ${report.summary.totalTests}`);
-    console.log(`Passed: ${report.summary.passed}`);
     console.log(`Failed: ${report.summary.failed}`);
-    console.log(`Pass Rate: ${report.summary.passRate}`);
-    console.log(`Total Coverage Points: ${report.summary.totalCoveragePoints}`);
 
-    console.log('\n📊 Coverage Breakdown:');
     Object.entries(report.coverage).forEach(([area, count]) => {
-      console.log(`  ${area}: ${count} tests`);
     });
 
     if (report.errors.length > 0) {
@@ -654,9 +643,7 @@ class ErrorHandlingTestSuite {
       });
     }
 
-    console.log('\n💡 Recommendations:');
     report.recommendations.forEach(rec => {
-      console.log(`  - ${rec}`);
     });
 
     // Save report to file
@@ -664,7 +651,6 @@ class ErrorHandlingTestSuite {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
-    console.log(`\n📄 Report saved to: ${reportPath}`);
     console.log('\n✅ Error Handling Test Suite Complete!');
 
     return report;

@@ -54,24 +54,16 @@ async function runDiagnosticTests(logger) {
 
   const results = await diagnostics.runDiagnosticTests();
 
-  console.log('\n📋 Diagnostic Test Results:');
-  console.log('═══════════════════════════\n');
 
   results.tests.forEach(test => {
     const icon = test.success ? '✅' : '❌';
-    console.log(`${icon} ${test.name}`);
     if (!test.success) {
       console.log(`   Error: ${test.error}`);
     } else if (test.allocated) {
-      console.log(`   Allocated: ${test.allocated}`);
     } else if (test.path) {
-      console.log(`   Path: ${test.path}`);
     }
   });
 
-  console.log('\n📊 Summary:');
-  console.log(`   Total Tests: ${results.summary.total}`);
-  console.log(`   ✅ Passed: ${results.summary.passed}`);
   console.log(`   ❌ Failed: ${results.summary.failed}`);
 
   if (results.summary.failed > 0) {
@@ -102,11 +94,7 @@ async function generateReport(args, logger) {
       fs.writeFileSync(reportPath, formatReportAsMarkdown(report));
     }
 
-    console.log(`\n📄 Report saved to: ${reportPath}`);
   } else {
-    console.log('\n📊 Diagnostic Report:');
-    console.log('═══════════════════════');
-    console.log(formatReportForConsole(report));
   }
 
   // Disable diagnostics
@@ -119,11 +107,6 @@ async function startMonitoring(args, logger) {
 
   logger.info('Starting system monitoring...', { duration, interval });
 
-  console.log('\n🔍 System Monitoring');
-  console.log('═══════════════════════');
-  console.log(`Duration: ${duration} seconds`);
-  console.log(`Interval: ${interval}ms`);
-  console.log('\nPress Ctrl+C to stop\n');
 
   diagnostics.enableAll();
   diagnostics.system.startMonitoring(interval);
@@ -134,33 +117,22 @@ async function startMonitoring(args, logger) {
     const connection = diagnostics.connection.getConnectionSummary();
 
     console.clear();
-    console.log('🔍 System Monitoring');
-    console.log('═══════════════════════');
-    console.log(`\n📊 System Health: ${health.status.toUpperCase()}`);
 
     if (health.issues.length > 0) {
-      console.log('\n⚠️  Issues:');
       health.issues.forEach(issue => console.log(`   - ${issue}`));
     }
 
-    console.log('\n💾 Metrics:');
     Object.entries(health.metrics).forEach(([key, value]) => {
-      console.log(`   ${key}: ${value}`);
     });
 
-    console.log('\n🔌 Connections:');
-    console.log(`   Active: ${connection.activeConnections}`);
-    console.log(`   Total Events: ${connection.totalEvents}`);
     console.log(`   Failure Rate: ${(connection.failureRate * 100).toFixed(1)}%`);
 
-    console.log('\n\nPress Ctrl+C to stop');
   }, 2000);
 
   // Set up timeout
   setTimeout(() => {
     clearInterval(displayInterval);
     diagnostics.disableAll();
-    console.log('\n✅ Monitoring completed');
     process.exit(0);
   }, duration * 1000);
 
@@ -168,7 +140,6 @@ async function startMonitoring(args, logger) {
   process.on('SIGINT', () => {
     clearInterval(displayInterval);
     diagnostics.disableAll();
-    console.log('\n\n✅ Monitoring stopped');
     process.exit(0);
   });
 }
@@ -186,7 +157,6 @@ async function analyzeLogs(args, logger) {
 
   const logFiles = fs.readdirSync(logDir).filter(f => f.endsWith('.log'));
 
-  console.log(`\n📁 Found ${logFiles.length} log files in ${logDir}`);
 
   const results = {
     totalLines: 0,
@@ -212,46 +182,24 @@ async function analyzeLogs(args, logger) {
     }
   });
 
-  console.log('\n📊 Analysis Results:');
-  console.log(`   Total Lines: ${results.totalLines}`);
-  console.log(`   Matches: ${results.matches}`);
-  console.log(`   Pattern: ${pattern}`);
 
   if (results.matches > 0) {
-    console.log('\n📄 Files with matches:');
     Object.entries(results.files).forEach(([file, data]) => {
-      console.log(`\n   ${file} (${data.matches} matches):`);
       data.samples.forEach(sample => {
-        console.log(`      ${sample.substring(0, 100)}...`);
       });
     });
   }
 }
 
 function showLoggingConfig(logger) {
-  console.log('\n⚙️  Logging Configuration');
-  console.log('═══════════════════════════\n');
 
   const config = loggingConfig.logConfiguration();
 
   // Configuration is already logged to stderr by logConfiguration()
   // Just add usage instructions
 
-  console.log('\n📝 Environment Variables:');
   console.log('   LOG_LEVEL         - Global log level (TRACE|DEBUG|INFO|WARN|ERROR|FATAL)');
-  console.log('   MCP_LOG_LEVEL     - MCP server log level');
-  console.log('   TOOLS_LOG_LEVEL   - MCP tools log level');
-  console.log('   SWARM_LOG_LEVEL   - Swarm core log level');
-  console.log('   AGENT_LOG_LEVEL   - Agent log level');
-  console.log('   NEURAL_LOG_LEVEL  - Neural network log level');
-  console.log('   LOG_TO_FILE       - Enable file logging (true|false)');
-  console.log('   LOG_FORMAT        - Log format (text|json)');
-  console.log('   LOG_DIR           - Log directory path');
 
-  console.log('\n💡 Examples:');
-  console.log('   LOG_LEVEL=DEBUG npx ruv-swarm mcp start');
-  console.log('   MCP_LOG_LEVEL=TRACE TOOLS_LOG_LEVEL=DEBUG npx ruv-swarm mcp start');
-  console.log('   LOG_TO_FILE=true LOG_DIR=./mylogs npx ruv-swarm mcp start');
 }
 
 function formatReportForConsole(report) {
@@ -324,7 +272,6 @@ function formatReportAsMarkdown(report) {
 }
 
 function showHelp() {
-  console.log(`
 🔍 ruv-swarm Diagnostics
 
 Usage: npx ruv-swarm diagnose <command> [options]

@@ -237,7 +237,6 @@ async function runBenchmarks() {
   
   try {
     // 1. Module loading and size
-    console.log('1. Testing WASM module loading...');
     const { wasmModule, loadTime, moduleSize } = await loadWasmModule();
     results.metrics.moduleLoading = {
       loadTime: `${loadTime.toFixed(2)}ms`,
@@ -267,7 +266,6 @@ async function runBenchmarks() {
     };
     
     // 3. Function call overhead
-    console.log('3. Measuring JS-WASM function call overhead...');
     const callOverhead = await benchmarkFunctionCalls();
     results.metrics.functionCalls = callOverhead;
     
@@ -284,7 +282,6 @@ async function runBenchmarks() {
     }
     
     // 4. Memory allocation patterns
-    console.log('4. Testing memory allocation patterns...');
     const memoryResults = await testMemoryAllocation();
     results.metrics.memoryAllocation = memoryResults;
     
@@ -298,7 +295,6 @@ async function runBenchmarks() {
     }
     
     // 5. SIMD optimization
-    console.log('5. Checking SIMD optimization...');
     const simdResults = testSIMDOptimization();
     results.metrics.simdOptimization = simdResults;
     
@@ -315,7 +311,6 @@ async function runBenchmarks() {
     }
     
     // 6. Neural network performance
-    console.log('6. Benchmarking neural network operations...');
     const nnResults = await benchmarkNeuralNetwork();
     results.metrics.neuralNetwork = nnResults;
     
@@ -332,7 +327,6 @@ async function runBenchmarks() {
     }
     
     // 7. Native comparison
-    console.log('7. Comparing with native baseline...');
     const nativeComparison = createNativeBaseline();
     results.metrics.nativeComparison = nativeComparison;
     
@@ -365,12 +359,10 @@ async function runBenchmarks() {
 // Run benchmarks and output results
 runBenchmarks().then(results => {
   console.log('\n=== WASM Performance Benchmark Results ===\n');
-  console.log(JSON.stringify(results, null, 2));
   
   // Save results to file
   const outputPath = path.join(__dirname, 'wasm-performance-report.json');
   fs.writeFileSync(outputPath, JSON.stringify(results, null, 2));
-  console.log(`\nResults saved to: ${outputPath}`);
 }).catch(error => {
   console.error('Fatal error:', error);
   process.exit(1);

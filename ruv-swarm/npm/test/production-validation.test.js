@@ -29,7 +29,6 @@ class ProductionValidationTest {
                 error: null
             });
             this.passed++;
-            console.log(`✅ ${testName} - ${duration}ms`);
         } catch (error) {
             const duration = Date.now() - startTime;
             this.testResults.push({
@@ -263,10 +262,7 @@ class ProductionValidationTest {
         await this.testGlobalStateManagement();
         const totalTime = Date.now() - startTime;
         
-        console.log('\n📊 Test Results Summary:');
-        console.log(`✅ Passed: ${this.passed}`);
         console.log(`❌ Failed: ${this.failed}`);
-        console.log(`⏱️  Total Time: ${totalTime}ms`);
         console.log(`📈 Success Rate: ${((this.passed / (this.passed + this.failed)) * 100).toFixed(1)}%`);
         
         if (this.failed > 0) {

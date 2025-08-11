@@ -147,7 +147,6 @@ class ClaudeFlowEnhanced {
    * Initialize Claude Code Flow with ruv-swarm integration
    */
   async initialize(options = {}) {
-    console.log('🚀 Initializing Claude Code Flow Enhanced...');
 
     const {
       enforceBatching = true,
@@ -173,8 +172,6 @@ class ClaudeFlowEnhanced {
         this.enableBatchToolEnforcement();
       }
 
-      console.log('✅ Claude Code Flow Enhanced initialized');
-      console.log('📊 Features:', {
         simdSupported: this.ruvSwarm.features.simd_support,
         neuralNetworks: this.ruvSwarm.features.neural_networks,
         batchingEnforced: enforceBatching,
@@ -208,7 +205,6 @@ class ClaudeFlowEnhanced {
     // Track MCP tool usage
     this.interceptMCPToolCalls();
 
-    console.log('🛡️ BatchTool enforcement enabled - parallel execution mandatory');
   }
 
   /**
@@ -271,8 +267,6 @@ class ClaudeFlowEnhanced {
 
     this.workflows.set(workflow.id, workflow);
 
-    console.log(`📋 Created optimized workflow: ${name}`);
-    console.log(`⚡ Parallelization rate: ${(workflow.metrics.parallelizationRate * 100).toFixed(1)}%`);
 
     return workflow;
   }
@@ -346,7 +340,6 @@ class ClaudeFlowEnhanced {
       throw new ClaudeFlowError(`Workflow not found: ${workflowId}`, 'WORKFLOW_NOT_FOUND');
     }
 
-    console.log(`🚀 Executing workflow: ${workflow.name}`);
 
     // Create swarm for coordination
     const swarm = await this.mcpTools.swarm_init({
@@ -367,12 +360,10 @@ class ClaudeFlowEnhanced {
       // Group steps into parallel batches
       const batches = this.createExecutionBatches(workflow.steps);
 
-      console.log(`📦 Created ${batches.length} execution batches`);
 
       const results = [];
 
       for (const [batchIndex, batch] of batches.entries()) {
-        console.log(`⚡ Executing batch ${batchIndex + 1}/${batches.length} (${batch.length} steps)`);
 
         if (batch.length === 1) {
           // Single step execution
@@ -395,7 +386,6 @@ class ClaudeFlowEnhanced {
       coordination.duration = coordination.endTime - coordination.startTime;
       coordination.results = results;
 
-      console.log(`✅ Workflow completed in ${coordination.duration}ms`);
 
       // Calculate performance metrics
       const metrics = this.calculateExecutionMetrics(workflow, coordination);
@@ -466,7 +456,6 @@ class ClaudeFlowEnhanced {
   async executeStepsBatch(steps, context, swarm) {
     this.batchEnforcer.trackOperation('parallel_batch_execution');
 
-    console.log(`🔄 PARALLEL EXECUTION: ${steps.length} steps in single batch`);
 
     // Create parallel promises for all steps
     const stepPromises = steps.map(async(step, index) => {
@@ -481,7 +470,6 @@ class ClaudeFlowEnhanced {
 
         const result = await this.executeStep(step, context, swarm);
 
-        console.log(`✅ Step ${index + 1}/${steps.length} completed: ${step.name || step.id}`);
 
         return {
           stepId: step.id,

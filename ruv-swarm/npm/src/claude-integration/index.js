@@ -31,12 +31,6 @@ class ClaudeIntegrationOrchestrator {
      * Setup complete Claude Code integration
      */
   async setupIntegration() {
-    console.log('🚀 Setting up modular Claude Code integration...');
-    console.log('   Working directory:', this.options.workingDir);
-    console.log('   Force setup:', this.options.forceSetup);
-    console.log('   Backup setup:', this.options.backupSetup);
-    console.log('   Merge setup:', this.options.mergeSetup);
-    console.log('   Auto setup MCP:', this.options.autoSetup);
 
     try {
       const results = {
@@ -47,7 +41,6 @@ class ClaudeIntegrationOrchestrator {
       };
 
       // Step 1: Generate documentation
-      console.log('\n📚 Step 1: Documentation Generation');
       results.modules.docs = await this.docs.generateAll({
         force: this.options.forceSetup,
         merge: this.options.mergeSetup,
@@ -57,12 +50,10 @@ class ClaudeIntegrationOrchestrator {
       });
 
       // Step 2: Setup remote capabilities
-      console.log('\n🌐 Step 2: Remote Execution Setup');
       results.modules.remote = await this.remote.createAll();
 
       // Step 3: Initialize core integration (if auto setup enabled)
       if (this.options.autoSetup) {
-        console.log('\n🔧 Step 3: Core Integration Setup');
         try {
           results.modules.core = await this.core.initialize();
         } catch (error) {
@@ -75,7 +66,6 @@ class ClaudeIntegrationOrchestrator {
           };
         }
       } else {
-        console.log('\n💡 Step 3: Manual Core Setup Required');
         results.modules.core = {
           success: true,
           manualSetup: true,
@@ -87,23 +77,11 @@ class ClaudeIntegrationOrchestrator {
       }
 
       // Summary
-      console.log('\n✅ Modular Claude Code integration setup complete!');
-      console.log('\n📋 What was created:');
       console.log('   📄 claude.md - Main configuration guide');
-      console.log('   📁 .claude/commands/ - Command documentation');
-      console.log('   🔧 Cross-platform wrapper scripts');
-      console.log('   🤖 Claude helper scripts');
-      console.log('   🌐 Remote execution support');
 
-      console.log('\n🔗 Next steps:');
       if (results.modules.core.manualSetup) {
-        console.log('   1. claude mcp add ruv-swarm npx ruv-swarm mcp start');
-        console.log('   2. Test with MCP tools: mcp__ruv-swarm__agent_spawn');
       } else {
-        console.log('   1. Test with MCP tools: mcp__ruv-swarm__agent_spawn');
       }
-      console.log('   3. Check .claude/commands/ for detailed usage guides');
-      console.log('   4. Use wrapper scripts for remote execution');
 
       return results;
 
@@ -124,7 +102,6 @@ class ClaudeIntegrationOrchestrator {
      * Check integration status
      */
   async checkStatus() {
-    console.log('🔍 Checking Claude Code integration status...');
 
     try {
       const status = {
@@ -134,8 +111,6 @@ class ClaudeIntegrationOrchestrator {
         timestamp: new Date().toISOString(),
       };
 
-      console.log('Claude CLI available:', status.claudeAvailable ? '✅' : '❌');
-      console.log('Integration files exist:', status.filesExist ? '✅' : '❌');
 
       return status;
     } catch (error) {
@@ -148,7 +123,6 @@ class ClaudeIntegrationOrchestrator {
      * Clean up integration files
      */
   async cleanup() {
-    console.log('🧹 Cleaning up Claude Code integration files...');
 
     const fs = require('fs').promises;
     const path = require('path');
@@ -176,7 +150,6 @@ class ClaudeIntegrationOrchestrator {
         }
       }
 
-      console.log('✅ Cleanup complete. Removed:', removedFiles.join(', '));
       return { success: true, removedFiles };
 
     } catch (error) {

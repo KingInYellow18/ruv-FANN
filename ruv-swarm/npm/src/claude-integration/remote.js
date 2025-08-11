@@ -302,7 +302,6 @@ if "%1"=="research" (
      * Create all wrapper scripts
      */
   async createWrappers() {
-    console.log('🔧 Creating remote wrapper scripts...');
 
     try {
       const scripts = [
@@ -331,7 +330,6 @@ if "%1"=="research" (
         createdFiles.push(script.name);
       }
 
-      console.log(`✅ Created wrapper scripts: ${ createdFiles.join(', ')}`);
       return { files: createdFiles, success: true };
 
     } catch (error) {
@@ -344,7 +342,6 @@ if "%1"=="research" (
      * Create Claude helper scripts
      */
   async createClaudeHelpers() {
-    console.log('🤖 Creating Claude helper scripts...');
 
     try {
       const helpers = this.generateClaudeHelpers();
@@ -370,7 +367,6 @@ if "%1"=="research" (
         createdFiles.push(script.name);
       }
 
-      console.log(`✅ Created Claude helper scripts: ${ createdFiles.join(', ')}`);
       return { files: createdFiles, success: true };
 
     } catch (error) {
@@ -383,7 +379,6 @@ if "%1"=="research" (
      * Create all remote scripts
      */
   async createAll() {
-    console.log('🌐 Setting up remote execution capabilities...');
 
     try {
       const results = {
@@ -392,10 +387,6 @@ if "%1"=="research" (
         success: true,
       };
 
-      console.log('✅ Remote execution setup complete');
-      console.log('   - Cross-platform wrapper scripts');
-      console.log('   - Claude integration helpers');
-      console.log('   - Remote execution detection');
 
       return results;
     } catch (error) {

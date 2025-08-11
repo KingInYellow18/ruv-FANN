@@ -9,7 +9,6 @@ import assert from 'assert';
 const mockRuvSwarm = {
   RuvSwarm: {
     initialize: async(options) => {
-      console.log('Initializing RuvSwarm with options:', options);
       return {
         createSwarm: async(config) => {
           return {
@@ -42,7 +41,6 @@ const mockRuvSwarm = {
 };
 
 async function runTests() {
-  console.log('Running RuvSwarm tests...\n');
 
   let passed = 0;
   let failed = 0;
@@ -50,7 +48,6 @@ async function runTests() {
   async function test(name, fn) {
     try {
       await fn();
-      console.log(`✓ ${name}`);
       passed++;
     } catch (error) {
       console.error(`✗ ${name}`);

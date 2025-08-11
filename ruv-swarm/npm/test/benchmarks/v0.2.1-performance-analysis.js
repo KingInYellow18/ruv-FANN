@@ -41,7 +41,6 @@ class PerformanceAnalyzer {
   }
 
   async testModuleWarnings() {
-    console.log('🔍 Testing Module Warning Fixes...');
     const result = await this.runCommand('npx', ['ruv-swarm', 'neural', 'status']);
 
     const hasModuleWarning = result.error.includes('MODULE_TYPELESS_PACKAGE_JSON');
@@ -87,7 +86,6 @@ class PerformanceAnalyzer {
   }
 
   async testBenchmarks() {
-    console.log('📊 Running Comprehensive Benchmarks...');
 
     const benchResult = await this.runCommand('npx', ['ruv-swarm', 'benchmark', 'run', '--type', 'neural', '--iterations', '20']);
 
@@ -110,7 +108,6 @@ class PerformanceAnalyzer {
   }
 
   async testPersistence() {
-    console.log('💾 Testing Persistence Functionality...');
 
     // Test session save
     const sessionId = `test-${Date.now()}`;
@@ -139,7 +136,6 @@ class PerformanceAnalyzer {
   }
 
   async testInputValidation() {
-    console.log('🛡️ Testing Input Validation...');
 
     // Test with invalid inputs
     const invalidTests = [
@@ -167,7 +163,6 @@ class PerformanceAnalyzer {
   }
 
   async analyzeImprovements() {
-    console.log('📈 Analyzing v0.2.1 Improvements...');
 
     // Compare with v0.2.0 baseline (simulated)
     const v020Baseline = {
@@ -208,7 +203,6 @@ class PerformanceAnalyzer {
   }
 
   async generateReport() {
-    console.log('📝 Generating Comprehensive Report...');
 
     const report = `# ruv-swarm v0.2.1 Performance Analysis Report
 
@@ -327,10 +321,6 @@ The system is now more robust, with ${(this.results.metrics.inputValidation?.sco
 
       const report = await this.generateReport();
 
-      console.log('\n✅ Analysis Complete!');
-      console.log('\n📊 Summary:');
-      console.log(`- Neural Accuracy: ${this.results.metrics.neuralTraining?.accuracy}%`);
-      console.log(`- Benchmark Score: ${this.results.metrics.benchmarks?.overallScore}%`);
       console.log(`- Fixes Applied: ${this.results.fixes.filter(f => f.fixed).length}/${this.results.fixes.length}`);
 
     } catch (error) {

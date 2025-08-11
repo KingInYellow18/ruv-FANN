@@ -95,7 +95,6 @@ class WasmBindingsLoader {
       globalWasm = this.wasm;
       
       this.initialized = true;
-      console.log('✅ WASM bindings loaded successfully (actual WASM)');
       return this;
     } catch (error) {
       console.error('❌ Failed to initialize WASM bindings:', error);
@@ -231,7 +230,6 @@ class WasmBindingsLoader {
     };
     
     imports.wbg.__wbg_log_c222819a41e063d3 = function(arg0) {
-      console.log(getObject(arg0));
     };
     
     imports.wbg.__wbg_message_97a2af9b89d693a3 = function(arg0) {
@@ -400,12 +398,10 @@ class WasmBindingsLoader {
     };
     
     this.train_network = (network_id, data, epochs) => {
-      console.log(`Training network ${network_id} for ${epochs} epochs`);
       return true;
     };
     
     this.forward_pass = (network_id, input) => {
-      console.log(`Forward pass on network ${network_id}`);
       return new Float32Array([0.5, 0.5, 0.5]); // Placeholder output
     };
   }
@@ -413,12 +409,10 @@ class WasmBindingsLoader {
   // Add forecasting specific functions
   addForecastingFunctions() {
     this.create_forecasting_model = (type) => {
-      console.log(`Creating forecasting model of type ${type}`);
       return 1; // Model ID
     };
     
     this.forecast = (model_id, data, horizon) => {
-      console.log(`Forecasting with model ${model_id} for horizon ${horizon}`);
       return new Float32Array([0.1, 0.2, 0.3]); // Placeholder forecast
     };
   }

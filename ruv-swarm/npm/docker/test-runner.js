@@ -482,12 +482,6 @@ class MCPTestRunner {
     const resultsTable = table(resultsData);
 
     // Print report to console
-    console.log('\n' + chalk.bold.cyan('MCP Reliability Test Report'));
-    console.log(chalk.gray('='.repeat(50)));
-    console.log('\n' + chalk.bold('Summary:'));
-    console.log(summaryTable);
-    console.log('\n' + chalk.bold('Test Results:'));
-    console.log(resultsTable);
 
     // Save detailed report
     const reportPath = `/app/reports/test-report-${Date.now()}.json`;

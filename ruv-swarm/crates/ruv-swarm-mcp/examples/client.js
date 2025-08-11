@@ -21,13 +21,11 @@ class MCPClient {
       this.ws = new WebSocket(this.url);
 
       this.ws.on('open', () => {
-        console.log('Connected to MCP server');
         resolve();
       });
 
       this.ws.on('message', (data) => {
         const response = JSON.parse(data);
-        console.log('Received:', JSON.stringify(response, null, 2));
 
         if (response.id && this.pendingRequests.has(response.id)) {
           const { resolve, reject } = this.pendingRequests.get(response.id);
@@ -47,7 +45,6 @@ class MCPClient {
       });
 
       this.ws.on('close', () => {
-        console.log('Disconnected from MCP server');
       });
     });
   }
@@ -64,7 +61,6 @@ class MCPClient {
 
       this.pendingRequests.set(id, { resolve, reject });
       this.ws.send(JSON.stringify(request));
-      console.log('Sent:', JSON.stringify(request, null, 2));
     });
   }
 
@@ -100,14 +96,11 @@ async function main() {
 
     // Initialize session
     const initResult = await client.initialize();
-    console.log('\nInitialization result:', initResult);
 
     // List available tools
     const tools = await client.listTools();
-    console.log('\nAvailable tools:', tools.tools.length);
 
     // Spawn a researcher agent
-    console.log('\nSpawning researcher agent...');
     const spawnResult = await client.callTool('ruv-swarm.spawn', {
       agent_type: 'researcher',
       name: 'Research Agent 1',
@@ -119,26 +112,20 @@ async function main() {
         max_concurrent_tasks: 5
       }
     });
-    console.log('Agent spawned:', spawnResult);
 
     // Create a task
-    console.log('\nCreating research task...');
     const taskResult = await client.callTool('ruv-swarm.task.create', {
       task_type: 'research',
       description: 'Research state-of-the-art in swarm intelligence',
       priority: 'high'
     });
-    console.log('Task created:', taskResult);
 
     // Query swarm state
-    console.log('\nQuerying swarm state...');
     const stateResult = await client.callTool('ruv-swarm.query', {
       include_metrics: true
     });
-    console.log('Swarm state:', stateResult);
 
     // Orchestrate a task
-    console.log('\nOrchestrating development task...');
     const orchestrateResult = await client.callTool('ruv-swarm.orchestrate', {
       objective: 'Implement distributed consensus algorithm',
       strategy: 'development',
@@ -146,10 +133,8 @@ async function main() {
       max_agents: 5,
       parallel: true
     });
-    console.log('Orchestration started:', orchestrateResult);
 
     // Store data in memory
-    console.log('\nStoring data in swarm memory...');
     const memoryResult = await client.callTool('ruv-swarm.memory.store', {
       key: 'research_findings',
       value: {
@@ -158,22 +143,17 @@ async function main() {
         timestamp: new Date().toISOString()
       }
     });
-    console.log('Data stored:', memoryResult);
 
     // Retrieve data from memory
-    console.log('\nRetrieving data from memory...');
     const getResult = await client.callTool('ruv-swarm.memory.get', {
       key: 'research_findings'
     });
-    console.log('Retrieved data:', getResult);
 
     // Monitor events for 5 seconds
-    console.log('\nStarting event monitoring...');
     const monitorResult = await client.callTool('ruv-swarm.monitor', {
       event_types: ['agent_spawned', 'task_completed'],
       duration_secs: 5
     });
-    console.log('Monitoring started:', monitorResult);
 
     // Wait a bit for monitoring
     await new Promise(resolve => setTimeout(resolve, 6000));

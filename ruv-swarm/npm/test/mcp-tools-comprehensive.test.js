@@ -76,7 +76,6 @@ class MCPToolsTestSuite {
     try {
       await testFn();
       this.results.passed++;
-      console.log(`✅ ${name}`);
       return true;
     } catch (error) {
       this.results.failed++;
@@ -88,7 +87,6 @@ class MCPToolsTestSuite {
 
   // Test all 25 MCP tools with valid inputs
   async testValidInputs() {
-    console.log('\n🔍 Testing MCP Tools with Valid Inputs...');
 
     // 1. Swarm Management Tools
     await this.runTest('swarm_init - Valid topology', async() => {
@@ -251,7 +249,6 @@ class MCPToolsTestSuite {
 
   // Test with invalid inputs
   async testInvalidInputs() {
-    console.log('\n🔍 Testing MCP Tools with Invalid Inputs...');
 
     await this.runTest('swarm_init - Invalid topology', async() => {
       try {
@@ -303,7 +300,6 @@ class MCPToolsTestSuite {
 
   // Test edge cases
   async testEdgeCases() {
-    console.log('\n🔍 Testing MCP Tools Edge Cases...');
 
     await this.runTest('swarm_init - Maximum agents', async() => {
       const result = await this.tools.swarm_init({ topology: 'mesh', maxAgents: 100 });
@@ -346,7 +342,6 @@ class MCPToolsTestSuite {
 
   // Test concurrent operations
   async testConcurrentOperations() {
-    console.log('\n🔍 Testing Concurrent MCP Operations...');
 
     await this.runTest('Concurrent agent spawning', async() => {
       const promises = [];
@@ -425,8 +420,6 @@ class MCPToolsTestSuite {
   }
 
   async run() {
-    console.log('🧪 Starting Comprehensive MCP Tools Test Suite');
-    console.log('=' .repeat(60));
 
     await this.testValidInputs();
     await this.testInvalidInputs();
@@ -435,14 +428,7 @@ class MCPToolsTestSuite {
 
     const report = this.generateReport();
 
-    console.log('\n📊 Test Results Summary');
-    console.log('=' .repeat(60));
-    console.log(`Total Tests: ${report.summary.totalTests}`);
-    console.log(`Passed: ${report.summary.passed}`);
     console.log(`Failed: ${report.summary.failed}`);
-    console.log(`Pass Rate: ${report.summary.passRate}`);
-    console.log(`Coverage Score: ${report.summary.coverageScore}`);
-    console.log(`Tools Covered: ${report.coverage.toolsCovered}`);
 
     if (report.errors.length > 0) {
       console.log('\n❌ Errors:');
@@ -451,9 +437,7 @@ class MCPToolsTestSuite {
       });
     }
 
-    console.log('\n💡 Recommendations:');
     report.recommendations.forEach(rec => {
-      console.log(`  - ${rec}`);
     });
 
     // Save report to file
@@ -461,8 +445,6 @@ class MCPToolsTestSuite {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
-    console.log(`\n📄 Report saved to: ${reportPath}`);
-    console.log('\n✅ MCP Tools Test Suite Complete!');
 
     return report;
   }

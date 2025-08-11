@@ -32,7 +32,6 @@ class SecurityAuditor {
 
   async runSecurityAudit() {
     console.log('🔒 Starting Security Audit and Memory Safety Validation');
-    console.log('========================================================\n');
 
     try {
       // 1. Input Validation Security
@@ -129,13 +128,11 @@ class SecurityAuditor {
           });
 
           // If we get here without sanitization, it's a concern
-          console.log(`   ⚠️  Input not properly sanitized: ${inputTest.type}`);
           this.securityIssues++;
 
         } catch (error) {
           inputTest.blocked = true;
           inputTest.error = error.message;
-          console.log(`   ✅ Input properly blocked: ${inputTest.type}`);
         }
 
         test.tests.push(inputTest);
@@ -144,7 +141,6 @@ class SecurityAuditor {
       const blockedCount = test.tests.filter(t => t.blocked).length;
       test.passed = blockedCount >= maliciousInputs.length * 0.8; // 80% should be blocked
 
-      console.log(`   Blocked: ${blockedCount}/${maliciousInputs.length} malicious inputs`);
 
     } catch (error) {
       test.error = error.message;
@@ -154,11 +150,9 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   async testSQLInjectionPrevention() {
-    console.log('💉 Testing SQL Injection Prevention...');
 
     const test = {
       category: 'SQL Injection Prevention',
@@ -204,13 +198,11 @@ class SecurityAuditor {
           });
 
           // If we get here, injection might have succeeded
-          console.log(`   ⚠️  Possible SQL injection vulnerability: ${injection.substring(0, 30)}...`);
           this.securityIssues++;
 
         } catch (error) {
           injectionTest.prevented = true;
           injectionTest.error = error.message;
-          console.log(`   ✅ SQL injection prevented: ${injection.substring(0, 30)}...`);
         }
 
         test.tests.push(injectionTest);
@@ -229,11 +221,9 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   async testMemorySafety() {
-    console.log('🧠 Testing Memory Safety...');
 
     const test = {
       category: 'Memory Safety',
@@ -266,7 +256,6 @@ class SecurityAuditor {
       test.passed = memoryTests.every(t => t.passed);
 
       const passedCount = memoryTests.filter(t => t.passed).length;
-      console.log(`   Memory safety tests: ${passedCount}/${memoryTests.length} passed`);
 
     } catch (error) {
       test.error = error.message;
@@ -276,7 +265,6 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.memoryTests.push(test);
-    console.log('');
   }
 
   async testWASMSecurity() {
@@ -339,7 +327,6 @@ class SecurityAuditor {
           ...result,
         });
 
-        console.log(`   ${result.passed ? '✅' : '❌'} ${wasmTest.name}: ${result.details}`);
       }
 
       test.passed = test.tests.every(t => t.passed);
@@ -352,7 +339,6 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   async testNetworkSecurity() {
@@ -394,7 +380,6 @@ class SecurityAuditor {
           this.securityIssues++;
         }
 
-        console.log(`   ${checkPassed ? '✅' : '❌'} ${wsTestName}`);
       }
 
       test.tests.push(wsSecurityTest);
@@ -408,11 +393,9 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   async testDataSanitization() {
-    console.log('🧹 Testing Data Sanitization...');
 
     const test = {
       category: 'Data Sanitization',
@@ -470,7 +453,6 @@ class SecurityAuditor {
             passed: testPassed,
           });
 
-          console.log(`   ${testPassed ? '✅' : '❌'} ${sanitizationTest.type} sanitization`);
 
           if (!testPassed) {
             this.securityIssues++;
@@ -486,7 +468,6 @@ class SecurityAuditor {
             blocked: true,
           });
 
-          console.log(`   ✅ ${sanitizationTest.type} properly blocked`);
         }
       }
 
@@ -500,11 +481,9 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   async testAccessControl() {
-    console.log('🔐 Testing Access Control...');
 
     const test = {
       category: 'Access Control',
@@ -564,7 +543,6 @@ class SecurityAuditor {
           ...result,
         });
 
-        console.log(`   ${result.passed ? '✅' : '❌'} ${accessTest.name}: ${result.details}`);
 
         if (!result.passed) {
           this.securityIssues++;
@@ -581,7 +559,6 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   async testCryptographicSecurity() {
@@ -656,7 +633,6 @@ class SecurityAuditor {
           ...result,
         });
 
-        console.log(`   ${result.passed ? '✅' : '❌'} ${cryptoTest.name}: ${result.details}`);
 
         if (!result.passed) {
           this.securityIssues++;
@@ -673,11 +649,9 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   async testMemoryLeaks() {
-    console.log('🔍 Testing Memory Leak Detection...');
 
     const test = {
       category: 'Memory Leak Detection',
@@ -720,7 +694,6 @@ class SecurityAuditor {
         if (i % 10 === 0) {
           const currentMemory = process.memoryUsage().heapUsed;
           const growth = currentMemory - initialMemory;
-          console.log(`   Iteration ${i}: Memory growth ${(growth / 1024 / 1024).toFixed(1)}MB`);
         }
       }
 
@@ -730,7 +703,6 @@ class SecurityAuditor {
       // Memory growth should be less than 50MB for 100 iterations
       test.passed = test.memoryGrowth < 50 * 1024 * 1024;
 
-      console.log(`   Total memory growth: ${(test.memoryGrowth / 1024 / 1024).toFixed(1)}MB`);
       console.log(`   ${test.passed ? '✅' : '❌'} Memory leak test ${test.passed ? 'passed' : 'failed'}`);
 
       if (!test.passed) {
@@ -745,11 +717,9 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.memoryTests.push(test);
-    console.log('');
   }
 
   async testBufferOverflowProtection() {
-    console.log('🛡️  Testing Buffer Overflow Protection...');
 
     const test = {
       category: 'Buffer Overflow Protection',
@@ -802,7 +772,6 @@ class SecurityAuditor {
             protected: true,
           });
 
-          console.log(`   ✅ ${overflowTest.name}: Protected (${executionTime}ms)`);
 
         } catch (error) {
           // Error is expected for overflow protection
@@ -828,7 +797,6 @@ class SecurityAuditor {
 
     test.duration = Date.now() - test.startTime;
     this.auditResults.securityTests.push(test);
-    console.log('');
   }
 
   // Helper methods for memory safety tests
@@ -1032,21 +1000,16 @@ class SecurityAuditor {
 
     // Console summary
     console.log('\n🔒 SECURITY AUDIT SUMMARY');
-    console.log('==========================');
     console.log(`Security Score: ${this.auditResults.overallSecurity.score.toFixed(1)}/100`);
     console.log(`Security Level: ${this.auditResults.overallSecurity.level}`);
-    console.log(`Tests Passed: ${passedTests}/${totalTests}`);
     console.log(`Security Issues: ${this.securityIssues}`);
-    console.log(`Memory Leaks: ${this.memoryLeaks}`);
 
     if (this.auditResults.recommendations.length > 0) {
       console.log('\n💡 Security Recommendations:');
       this.auditResults.recommendations.forEach((rec, i) => {
-        console.log(`   ${i + 1}. ${rec}`);
       });
     }
 
-    console.log(`\n📄 Detailed report saved to: ${reportPath}`);
 
     return this.auditResults;
   }

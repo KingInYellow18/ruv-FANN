@@ -22,7 +22,6 @@ async function cleanup(testDir) {
 }
 
 async function testForceFlag() {
-  console.log('\n🧪 Testing --force flag (should overwrite without backup)');
   
   const testDir = await createTestDir('force');
   const filePath = path.join(testDir, 'CLAUDE.md');
@@ -47,8 +46,6 @@ async function testForceFlag() {
     const files = await fs.readdir(testDir);
     const backupFiles = files.filter(f => f.startsWith('CLAUDE.md.backup.'));
     
-    console.log(`   ✅ File overwritten: ${hasRuvSwarmContent && noOriginalContent}`);
-    console.log(`   ✅ No backup created: ${backupFiles.length === 0}`);
     
     await cleanup(testDir);
     return hasRuvSwarmContent && noOriginalContent && backupFiles.length === 0;
@@ -60,7 +57,6 @@ async function testForceFlag() {
 }
 
 async function testBackupFlag() {
-  console.log('\n🧪 Testing --backup flag (should backup existing)');
   
   const testDir = await createTestDir('backup');
   const filePath = path.join(testDir, 'CLAUDE.md');
@@ -93,9 +89,6 @@ async function testBackupFlag() {
     const hasRuvSwarmContent = newContent.includes('ruv-swarm');
     const noOriginalContent = !newContent.includes('Original content to backup');
     
-    console.log(`   ✅ Backup created: ${backupFiles.length > 0}`);
-    console.log(`   ✅ Backup content correct: ${backupContentCorrect}`);
-    console.log(`   ✅ File overwritten: ${hasRuvSwarmContent && noOriginalContent}`);
     
     await cleanup(testDir);
     return backupFiles.length > 0 && backupContentCorrect && hasRuvSwarmContent && noOriginalContent;
@@ -107,7 +100,6 @@ async function testBackupFlag() {
 }
 
 async function testMergeFlag() {
-  console.log('\n🧪 Testing --merge flag (should intelligently combine)');
   
   const testDir = await createTestDir('merge');
   const filePath = path.join(testDir, 'CLAUDE.md');
@@ -139,9 +131,6 @@ More custom content.
     const hasRuvSwarmContent = mergedContent.includes('ruv-swarm');
     const isNotSimpleAppend = !mergedContent.endsWith(existingContent);
     
-    console.log(`   ✅ Original content preserved: ${hasOriginalContent}`);
-    console.log(`   ✅ ruv-swarm content added: ${hasRuvSwarmContent}`);
-    console.log(`   ✅ Intelligent merge (not append): ${isNotSimpleAppend}`);
     
     await cleanup(testDir);
     return hasOriginalContent && hasRuvSwarmContent;
@@ -186,7 +175,6 @@ async function testProtectionLogic() {
 }
 
 async function testFlagCombinations() {
-  console.log('\n🧪 Testing flag combinations');
   
   // Test --force + --backup (should create backup then overwrite)
   const testDir = await createTestDir('combo');
@@ -212,8 +200,6 @@ async function testFlagCombinations() {
     const newContent = await fs.readFile(filePath, 'utf8');
     const hasRuvSwarmContent = newContent.includes('ruv-swarm');
     
-    console.log(`   ✅ --force + --backup creates backup: ${backupFiles.length > 0}`);
-    console.log(`   ✅ --force + --backup overwrites: ${hasRuvSwarmContent}`);
     
     await cleanup(testDir);
     return backupFiles.length > 0 && hasRuvSwarmContent;
@@ -225,7 +211,6 @@ async function testFlagCombinations() {
 }
 
 async function main() {
-  console.log('🚀 Testing docs.js flag behavior (corrected)...\n');
   
   const results = {
     force: await testForceFlag(),
@@ -235,29 +220,16 @@ async function main() {
     combinations: await testFlagCombinations()
   };
   
-  console.log('\n📊 Test Results Summary:');
-  console.log('─'.repeat(40));
   
   Object.entries(results).forEach(([test, passed]) => {
     const status = passed ? '✅ PASS' : '❌ FAIL';
-    console.log(`   ${status} ${test} flag behavior`);
   });
   
   const allPassed = Object.values(results).every(r => r);
-  console.log('\n' + '═'.repeat(40));
   console.log(`🎯 Overall Result: ${allPassed ? '✅ ALL TESTS PASS' : '❌ SOME TESTS FAILED'}`);
   
   if (allPassed) {
-    console.log('🎉 Flag behavior matches ruv\'s specifications!');
-    console.log('');
-    console.log('📋 Summary of behaviors:');
-    console.log('   • --force: Overwrites without backup ✅');
-    console.log('   • --backup: Creates backup then overwrites ✅');
-    console.log('   • --merge: Intelligently combines content ✅');
-    console.log('   • Protection: Blocks when no flags given ✅');
-    console.log('   • --force + --backup: Creates backup then overwrites ✅');
   } else {
-    console.log('⚠️  Flag behavior needs fixes.');
   }
 }
 

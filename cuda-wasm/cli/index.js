@@ -10,11 +10,9 @@ const { transpileCuda, analyzeKernel, benchmark, getVersion } = require('../dist
 // Simple spinner replacement for ora
 const createSpinner = (text) => ({
   start() {
-    console.log(text);
     return this;
   },
   succeed(text) {
-    console.log(chalk.green('✓'), text || 'Done!');
   },
   fail(text) {
     console.log(chalk.red('✗'), text || 'Failed!');
@@ -58,17 +56,10 @@ program
       spinner.succeed(chalk.green(`✓ Transpiled successfully to ${outputPath}`));
       
       // Show results
-      console.log(chalk.blue('\nTranspilation Results:'));
-      console.log(`  Input: ${result.inputFile}`);
-      console.log(`  Output: ${result.outputFile}`);
-      console.log(`  Size: ${result.size} bytes`);
-      console.log(`  Optimizations: ${result.optimizations.join(', ')}`);
       if (result.kernels) {
-        console.log(`  Kernels: ${result.kernels.join(', ')}`);
       }
       
       if (result.warnings && result.warnings.length > 0) {
-        console.log(chalk.yellow('\nWarnings:'));
         result.warnings.forEach(warning => console.log(`  - ${warning}`));
       }
     } catch (error) {
@@ -89,22 +80,13 @@ program
       
       spinner.succeed(chalk.green('✓ Analysis complete'));
       
-      console.log(chalk.blue('\nKernel Analysis:'));
-      console.log(chalk.yellow('Kernel Name:'), analysis.kernelName);
-      console.log(chalk.yellow('Complexity:'), analysis.complexity);
-      console.log(chalk.yellow('Memory Access:'), analysis.memoryAccess);
       
       if (analysis.metrics) {
         console.log(chalk.blue('\nPerformance Metrics:'));
-        console.log(chalk.yellow('Thread Utilization:'), analysis.metrics.threadUtilization);
-        console.log(chalk.yellow('Shared Memory Usage:'), analysis.metrics.sharedMemoryUsage);
-        console.log(chalk.yellow('Register Usage:'), analysis.metrics.estimatedRegisterUsage);
       }
       
       if (analysis.optimization_suggestions.length > 0) {
-        console.log(chalk.blue('\nOptimization Suggestions:'));
         analysis.optimization_suggestions.forEach((suggestion, i) => {
-          console.log(chalk.yellow(`${i + 1}.`), suggestion);
         });
       }
     } catch (error) {
@@ -129,12 +111,6 @@ program
       
       spinner.succeed(chalk.green('✓ Benchmarks complete'));
       
-      console.log(chalk.blue('\nBenchmark Results:'));
-      console.log(chalk.yellow('Native execution time:'), `${results.nativeTime}ms`);
-      console.log(chalk.yellow('WASM execution time:'), `${results.wasmTime}ms`);
-      console.log(chalk.yellow('Speedup:'), `${results.speedup}x`);
-      console.log(chalk.yellow('Throughput:'), results.throughput);
-      console.log(chalk.yellow('Efficiency:'), results.efficiency);
     } catch (error) {
       spinner.fail(chalk.red(`✗ Benchmark failed: ${error.message}`));
       process.exit(1);
@@ -227,10 +203,6 @@ For more information, visit: https://github.com/ruvnet/ruv-FANN/tree/main/cuda-w
       await fs.writeFile(path.join(projectPath, 'README.md'), readme);
       
       spinner.succeed(chalk.green(`✓ Project initialized at ${projectPath}`));
-      console.log(chalk.blue('\nNext steps:'));
-      console.log(chalk.yellow('1.'), `cd ${options.name}`);
-      console.log(chalk.yellow('2.'), 'npm install');
-      console.log(chalk.yellow('3.'), 'npm run build');
     } catch (error) {
       spinner.fail(chalk.red(`✗ Initialization failed: ${error.message}`));
       process.exit(1);

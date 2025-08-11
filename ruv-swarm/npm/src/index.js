@@ -90,7 +90,6 @@ class WASMLoader {
       wasmInstance = result.instance;
 
       if (this.debug) {
-        console.log(`Loaded WASM module: ${moduleFile}`);
       }
 
       return result;
@@ -180,7 +179,6 @@ class RuvSwarm {
     // Get runtime features
     const features = new bindings.RuntimeFeatures();
     if (options.debug) {
-      console.log('Runtime features:', {
         simd: features.simd_available,
         threads: features.threads_available,
         memoryLimit: features.memory_limit,
@@ -346,7 +344,6 @@ const consoleLog = (message) => {
   if (wasmInstance && wasmInstance.exports.console_log) {
     wasmInstance.exports.console_log(message);
   } else {
-    console.log(message);
   }
 };
 

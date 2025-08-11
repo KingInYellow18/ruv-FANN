@@ -23,7 +23,6 @@ class ClaudeGitHubHooks {
    * Pre-task hook: Claim a GitHub issue before starting work
    */
   async preTask(taskDescription) {
-    console.log(`🎯 Pre-task: Looking for GitHub issues related to: ${taskDescription}`);
 
     try {
       // Search for related issues
@@ -40,12 +39,10 @@ class ClaudeGitHubHooks {
         const claimed = await this.coordinator.claimTask(this.swarmId, matchedTask.number);
         if (claimed) {
           this.activeTask = matchedTask.number;
-          console.log(`✅ Claimed GitHub issue #${matchedTask.number}: ${matchedTask.title}`);
           return { claimed: true, issue: matchedTask.number };
         }
       }
 
-      console.log('ℹ️ No matching GitHub issue found, proceeding without claim');
       return { claimed: false };
     } catch (error) {
       console.error('❌ Pre-task hook error:', error.message);
@@ -64,7 +61,6 @@ class ClaudeGitHubHooks {
     try {
       const message = `Updated \`${path.basename(filePath)}\`\n\n${changes.summary || 'File modified'}`;
       await this.coordinator.updateTaskProgress(this.swarmId, this.activeTask, message);
-      console.log(`📝 Updated GitHub issue #${this.activeTask} with edit progress`);
     } catch (error) {
       console.error('❌ Post-edit hook error:', error.message);
     }
@@ -85,12 +81,10 @@ class ClaudeGitHubHooks {
 
         // Option to auto-close issue (disabled by default)
         if (result.autoClose) {
-          console.log(`🏁 Closing GitHub issue #${this.activeTask}`);
           // Use gh CLI to close issue
         }
       } else {
         await this.coordinator.releaseTask(this.swarmId, this.activeTask);
-        console.log(`🔓 Released GitHub issue #${this.activeTask}`);
       }
 
       this.activeTask = null;
@@ -111,7 +105,6 @@ class ClaudeGitHubHooks {
 
       // Simple conflict detection based on swarm count
       if (Object.keys(status.swarmStatus).length > 1) {
-        console.log('⚠️ Multiple swarms detected, checking for conflicts...');
 
         // More sophisticated conflict detection could be added here
         // For now, just warn about multiple active swarms

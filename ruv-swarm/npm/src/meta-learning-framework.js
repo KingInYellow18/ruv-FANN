@@ -195,7 +195,6 @@ class MetaLearningFramework {
     // Adapt configuration based on strategy
     const adaptedConfig = await this.applyMetaLearningStrategy(config, strategy, learningPatterns);
 
-    console.log(`Applied meta-learning strategy '${strategy.name}' for agent ${agentId}`);
 
     return adaptedConfig;
   }
@@ -722,7 +721,6 @@ class MetaLearningFramework {
       earlyStoppingPatience: this.optimizeEarlyStopping(patterns),
     };
 
-    console.log(`Optimized training parameters for agent ${agentId} based on meta-learning`);
 
     return optimizedOptions;
   }
@@ -1205,7 +1203,6 @@ class MetaLearningFramework {
    * @param {Object} targetData - Target domain data
    */
   async applyDomainAdaptation(agentId, strategy, sourceData, targetData) {
-    console.log(`Applying domain adaptation strategy '${strategy}' for agent ${agentId}`);
 
     // Simulate domain adaptation (in practice, would involve actual training)
     const adaptationResult = {

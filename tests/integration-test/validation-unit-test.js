@@ -10,7 +10,6 @@ const path = require('path');
 
 // Test validation functions directly
 function testValidationFunctions() {
-    console.log('🧪 Testing Validation Functions (Unit Tests)\n');
 
     // Define validation constants (copied from the CLI)
     const VALID_TOPOLOGIES = ['mesh', 'hierarchical', 'ring', 'star'];
@@ -227,7 +226,6 @@ function testValidationFunctions() {
     let failed = 0;
 
     for (const test of tests) {
-        console.log(`\n🔍 Testing: ${test.name}`);
         
         try {
             const result = test.func();
@@ -237,7 +235,6 @@ function testValidationFunctions() {
                 failed++;
             } else {
                 if (result === test.expectedResult) {
-                    console.log(`   ✅ PASS - Got expected result: ${result}`);
                     passed++;
                 } else {
                     console.log(`   ❌ FAIL - Expected "${test.expectedResult}", got "${result}"`);
@@ -260,13 +257,10 @@ function testValidationFunctions() {
         }
     }
 
-    console.log(`\n📊 Test Results:`);
-    console.log(`   ✅ Passed: ${passed}`);
     console.log(`   ❌ Failed: ${failed}`);
     console.log(`   📈 Success Rate: ${((passed / (passed + failed)) * 100).toFixed(1)}%`);
 
     if (failed === 0) {
-        console.log('\n🎉 All validation unit tests passed! Input validation logic is working correctly.');
         process.exit(0);
     } else {
         console.log('\n⚠️  Some validation unit tests failed. Please check the implementation.');

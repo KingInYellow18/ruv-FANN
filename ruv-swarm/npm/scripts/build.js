@@ -12,7 +12,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 async function build() {
-  console.log('Building ruv-swarm WASM module...\n');
 
   const npmDir = path.join(__dirname, '..');
   const crateDir = path.join(npmDir, '..', 'crates', 'ruv-swarm-wasm');
@@ -43,14 +42,12 @@ async function build() {
     await fs.mkdir(wasmSIMDDir, { recursive: true });
 
     // Build standard WASM module
-    console.log('Building standard WASM module...');
     execSync(
       `wasm-pack build --target web --out-dir ${wasmDir} --no-typescript`,
       { cwd: crateDir, stdio: 'inherit' }
     );
 
     // Build SIMD-optimized module
-    console.log('\nBuilding SIMD-optimized WASM module...');
     execSync(
       `RUSTFLAGS="-C target-feature=+simd128" wasm-pack build --target web --out-dir ${wasmSIMDDir} --no-typescript`,
       { cwd: crateDir, stdio: 'inherit' }
@@ -64,31 +61,24 @@ async function build() {
     // Optimize WASM modules with wasm-opt if available
     try {
       execSync('wasm-opt --version', { stdio: 'ignore' });
-      console.log('\nOptimizing WASM modules with wasm-opt...');
       
       const wasmFiles = await fs.readdir(wasmDir);
       for (const file of wasmFiles) {
         if (file.endsWith('.wasm')) {
           const filePath = path.join(wasmDir, file);
-          console.log(`  Optimizing ${file}...`);
           execSync(`wasm-opt -Oz ${filePath} -o ${filePath}`, { stdio: 'inherit' });
         }
       }
     } catch (error) {
-      console.log('\nNote: wasm-opt not found. Skipping optimization step.');
-      console.log('Install it from: https://github.com/WebAssembly/binaryen');
     }
 
     // Generate combined TypeScript definitions
-    console.log('\nGenerating TypeScript definitions...');
     const dtsContent = await generateTypeScriptDefinitions();
     await fs.writeFile(path.join(npmDir, 'src', 'wasm-types.d.ts'), dtsContent);
 
     // Clean up temporary SIMD directory
     await fs.rm(wasmSIMDDir, { recursive: true, force: true });
 
-    console.log('\nBuild completed successfully!');
-    console.log(`WASM modules are in: ${wasmDir}`);
 
   } catch (error) {
     console.error('\nBuild failed:', error.message);

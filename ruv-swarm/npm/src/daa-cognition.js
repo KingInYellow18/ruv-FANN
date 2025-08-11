@@ -956,7 +956,6 @@ export class DAACognition {
       agent1.peerConnections.add(agentId2);
       agent2.peerConnections.add(agentId1);
 
-      console.log(`Connected DAA agents ${agentId1} and ${agentId2}`);
     }
   }
 
@@ -972,6 +971,5 @@ export class DAACognition {
       }
     }
 
-    console.log(`Created mesh network with ${agentIds.length} agents`);
   }
 }

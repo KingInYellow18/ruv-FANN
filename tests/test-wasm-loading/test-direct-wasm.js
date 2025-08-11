@@ -4,15 +4,12 @@ const wasmPath = '/home/codespace/nvm/current/lib/node_modules/ruv-swarm/wasm/ru
 
 async function testDirectWasmLoading() {
   try {
-    console.log('Testing direct WASM loading...\n');
     
     // Check if file exists
     await fs.access(wasmPath);
-    console.log('✅ WASM file exists:', wasmPath);
     
     // Read the file
     const wasmBuffer = await fs.readFile(wasmPath);
-    console.log(`✅ WASM file read successfully, size: ${wasmBuffer.length} bytes`);
     
     // Try to instantiate
     const imports = {
@@ -30,10 +27,7 @@ async function testDirectWasmLoading() {
       },
     };
     
-    console.log('\nInstantiating WASM module...');
     const { instance, module } = await WebAssembly.instantiate(wasmBuffer, imports);
-    console.log('✅ WASM module instantiated successfully!');
-    console.log('   Exports:', Object.keys(instance.exports));
     
   } catch (error) {
     console.error('❌ Error:', error.message);

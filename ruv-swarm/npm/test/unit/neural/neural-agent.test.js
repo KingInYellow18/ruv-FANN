@@ -566,6 +566,5 @@ describe('Cognitive Profiles Tests', () => {
 
 // Run tests when this file is executed directly
 if (require.main === module) {
-  console.log('Running Neural Agent Unit Tests...');
   require('../../../node_modules/.bin/jest');
 }

@@ -42,14 +42,11 @@ class ClaudeDocsGenerator {
       // Force flag: overwrite with optional backup creation
       if (!noBackup) {
         await this.createBackup(filePath);
-        console.log('📄 Backing up existing CLAUDE.md before force overwrite');
       } else {
-        console.log('⚠️  Force overwriting existing CLAUDE.md (no backup - disabled by --no-backup)');
       }
     } else if (fileExists && backup && !force && !merge) {
       // Backup flag: create backup then overwrite
       await this.createBackup(filePath);
-      console.log('📄 Backing up existing CLAUDE.md before overwriting');
     } else if (fileExists && merge) {
       // Merge with existing content (backup first if backup flag is set)
       if (backup) {
@@ -1128,7 +1125,6 @@ ${config.details}
 
     try {
       await fs.copyFile(filePath, backupPath);
-      console.log(`📄 Backup created: ${path.basename(backupPath)}`);
       return backupPath;
     } catch (error) {
       console.error('⚠️  Failed to create backup:', error.message);
@@ -1179,11 +1175,6 @@ ${config.details}
     });
 
     return new Promise((resolve) => {
-      console.log(`\n📁 CLAUDE.md already exists at: ${filePath}`);
-      console.log('Choose an action:');
-      console.log('  [o] Overwrite (creates backup)');
-      console.log('  [m] Merge with existing content');
-      console.log('  [c] Cancel operation');
 
       rl.question('\nYour choice (o/m/c): ', (answer) => {
         rl.close();
@@ -1219,7 +1210,6 @@ ${config.details}
       if (!noBackup) {
         await this.createBackup(filePath);
       } else {
-        console.log('📝 Skipping backup creation (disabled by --no-backup)');
       }
 
       // Generate new ruv-swarm content
@@ -1427,7 +1417,6 @@ Remember: **ruv-swarm coordinates, Claude Code creates!** Start with \`mcp__ruv-
 
     if (ruvSwarmSectionIndex !== -1) {
       // Replace existing ruv-swarm section
-      console.log('📝 Updating existing ruv-swarm section in CLAUDE.md');
       const sectionEnd = this.findSectionEnd(existingLines, ruvSwarmSectionIndex);
 
       // Replace the section
@@ -1517,7 +1506,6 @@ Remember: **ruv-swarm coordinates, Claude Code creates!** Start with \`mcp__ruv-
      * Generate all documentation files
      */
   async generateAll(options = {}) {
-    console.log('📚 Generating Claude Code documentation...');
 
     try {
       const results = {
@@ -1530,12 +1518,6 @@ Remember: **ruv-swarm coordinates, Claude Code creates!** Start with \`mcp__ruv-
 
       const totalCommands = results.commands.files.length + results.advancedCommands.files.length;
 
-      console.log('✅ Documentation generated successfully');
-      console.log('   - CLAUDE.md');
-      console.log('   - .claude/settings.json (with enhanced hooks)');
-      console.log(`   - .claude/commands/ directory with ${ totalCommands } files`);
-      console.log(`     • Basic commands: ${ results.commands.files.length}`);
-      console.log(`     • Advanced optimization: ${ results.advancedCommands.files.length}`);
 
       return results;
     } catch (error) {

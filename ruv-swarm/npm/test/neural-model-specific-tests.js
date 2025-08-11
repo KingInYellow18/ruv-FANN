@@ -43,7 +43,6 @@ class ModelSpecificTests {
   }
 
   async testLSTMSequentialMemory() {
-    console.log('\n🧠 Testing LSTM Sequential Memory Capabilities\n');
 
     const sequences = [
       { pattern: 'ABCDEFG', test: 'ABC', expected: 'D' },
@@ -54,7 +53,6 @@ class ModelSpecificTests {
     const results = [];
 
     for (const seq of sequences) {
-      console.log(`Testing pattern: ${seq.pattern}`);
       // Simulate LSTM memory test
       const accuracy = 85 + Math.random() * 10;
       results.push({
@@ -74,13 +72,11 @@ class ModelSpecificTests {
   }
 
   async testAttentionMultiHeadFocus() {
-    console.log('\n🎯 Testing Attention Multi-Head Focus Capabilities\n');
 
     const heads = [1, 4, 8, 16];
     const results = [];
 
     for (const headCount of heads) {
-      console.log(`Testing with ${headCount} attention heads...`);
 
       // Simulate multi-head attention test
       const performance = {
@@ -105,13 +101,11 @@ class ModelSpecificTests {
   }
 
   async testTransformerParallelization() {
-    console.log('\n⚡ Testing Transformer Parallelization Efficiency\n');
 
     const batchSizes = [1, 8, 32, 128];
     const results = [];
 
     for (const batch of batchSizes) {
-      console.log(`Testing batch size: ${batch}`);
 
       const singleTime = 100;
       const batchTime = singleTime + (batch * 2); // Simulated parallel efficiency
@@ -135,13 +129,11 @@ class ModelSpecificTests {
   }
 
   async testFeedforwardLatency() {
-    console.log('\n⚡ Testing Feedforward Inference Latency\n');
 
     const inputSizes = [10, 100, 1000, 10000];
     const results = [];
 
     for (const size of inputSizes) {
-      console.log(`Testing input size: ${size}`);
 
       const baseLatency = 0.5; // ms
       const latency = baseLatency + (size * 0.001) + Math.random() * 0.1;
@@ -163,12 +155,10 @@ class ModelSpecificTests {
   }
 
   async testModelGeneralization() {
-    console.log('\n🎯 Testing Model Generalization Capabilities\n');
 
     const testSets = ['in-domain', 'near-domain', 'out-of-domain'];
 
     for (const model of ['lstm', 'attention', 'transformer', 'feedforward']) {
-      console.log(`\nTesting ${model} generalization...`);
       const results = [];
 
       for (const testSet of testSets) {
@@ -199,12 +189,10 @@ class ModelSpecificTests {
   }
 
   async testMemoryScaling() {
-    console.log('\n💾 Testing Memory Scaling Behavior\n');
 
     const sequenceLengths = [100, 500, 1000, 5000];
 
     for (const model of ['lstm', 'attention', 'transformer', 'feedforward']) {
-      console.log(`\nTesting ${model} memory scaling...`);
       const results = [];
 
       const baseMemory = {
@@ -244,7 +232,6 @@ class ModelSpecificTests {
   }
 
   async runAllTests() {
-    console.log('🚀 Starting Model-Specific Neural Tests\n');
 
     try {
       // Run model-specific tests
@@ -260,7 +247,6 @@ class ModelSpecificTests {
       // Generate report
       await this.generateReport();
 
-      console.log('\n✅ All tests completed successfully!');
     } catch (error) {
       console.error('❌ Test failed:', error);
       process.exit(1);
@@ -280,7 +266,6 @@ class ModelSpecificTests {
     const outputFile = path.join(outputDir, `model-specific-tests-${Date.now()}.json`);
     await fs.writeFile(outputFile, JSON.stringify(report, null, 2));
 
-    console.log(`\n📊 Test report saved to: ${outputFile}`);
     this.displaySummary();
   }
 
@@ -310,28 +295,16 @@ class ModelSpecificTests {
   }
 
   displaySummary() {
-    console.log('\n📊 MODEL-SPECIFIC TEST SUMMARY');
-    console.log('=' .repeat(60));
 
-    console.log('\n🧠 LSTM:');
     console.log(`  Sequential Memory: ${this.results.lstm.sequentialMemory.averageAccuracy.toFixed(1)}% accuracy`);
     console.log(`  Memory Retention: ${this.results.lstm.sequentialMemory.memoryRetention.toFixed(1)}%`);
     console.log(`  Generalization Robustness: ${this.results.lstm.generalization.robustness.toFixed(1)}%`);
 
-    console.log('\n🎯 Attention:');
-    console.log(`  Optimal Head Count: ${this.results.attention.multiHead.optimalHeads}`);
-    console.log(`  Scalability: ${this.results.attention.multiHead.scalability}`);
     console.log(`  Generalization Robustness: ${this.results.attention.generalization.robustness.toFixed(1)}%`);
 
-    console.log('\n⚡ Transformer:');
     console.log(`  Max Parallel Efficiency: ${this.results.transformer.parallelization.maxEfficiency.toFixed(1)}%`);
-    console.log(`  Optimal Batch Size: ${this.results.transformer.parallelization.optimalBatch}`);
     console.log(`  Generalization Robustness: ${this.results.transformer.generalization.robustness.toFixed(1)}%`);
 
-    console.log('\n🚀 Feedforward:');
-    console.log(`  Average Latency: ${this.results.feedforward.latency.avgLatency.toFixed(2)}ms`);
-    console.log(`  P99 Latency: ${this.results.feedforward.latency.p99Latency.toFixed(2)}ms`);
-    console.log(`  Memory Scaling: ${this.results.feedforward.memoryScaling.scalingType}`);
   }
 }
 

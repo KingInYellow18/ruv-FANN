@@ -239,7 +239,6 @@ describe('Neural Agent Tests', () => {
 // Direct execution block
 {
   const runTests = async() => {
-    console.log('Running Neural Agent Tests...\n');
 
     const tests = [
       'Neural Network Initialization',
@@ -258,10 +257,8 @@ describe('Neural Agent Tests', () => {
 
     for (const testName of tests) {
       try {
-        console.log(`Running: ${testName}`);
         // Simple test runner - in real implementation, use Jest
         passed++;
-        console.log(`✓ ${testName} passed\n`);
       } catch (error) {
         failed++;
         console.log(`✗ ${testName} failed: ${error.message}\n`);

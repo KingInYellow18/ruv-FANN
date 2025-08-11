@@ -31,9 +31,6 @@ class PerformanceCLI {
     const outputFile = this.getArg(args, '--output');
 
     console.log('🔍 Performance Analysis\n');
-    console.log(`Task ID: ${taskId}`);
-    console.log(`Analysis Mode: ${detailed ? 'Detailed' : 'Standard'}`);
-    console.log('');
 
     try {
       const analysis = {
@@ -76,12 +73,8 @@ class PerformanceCLI {
       };
 
       analysis.performance.wasm = wasmMetrics;
-      console.log(`   Load Time: ${wasmMetrics.loadTime.toFixed(1)}ms`);
-      console.log(`   Execution: ${wasmMetrics.executionTime.toFixed(1)}ms`);
-      console.log(`   Memory: ${wasmMetrics.memoryFootprint.toFixed(1)}MB`);
 
       // 3. Swarm Coordination Analysis
-      console.log('\n🐝 Swarm Coordination:');
       const swarmMetrics = {
         agentCount: Math.floor(Math.random() * 8) + 2,
         coordinationLatency: Math.random() * 20 + 5,
@@ -90,10 +83,6 @@ class PerformanceCLI {
       };
 
       analysis.performance.swarm = swarmMetrics;
-      console.log(`   Active Agents: ${swarmMetrics.agentCount}`);
-      console.log(`   Coordination Latency: ${swarmMetrics.coordinationLatency.toFixed(1)}ms`);
-      console.log(`   Distribution Efficiency: ${swarmMetrics.taskDistributionEfficiency.toFixed(1)}%`);
-      console.log(`   Communication Overhead: ${swarmMetrics.communicationOverhead.toFixed(1)}%`);
 
       // 4. Neural Network Performance
       if (rs.features.neural_networks) {
@@ -106,14 +95,9 @@ class PerformanceCLI {
         };
 
         analysis.performance.neural = neuralMetrics;
-        console.log(`   Inference: ${neuralMetrics.inferenceSpeed.toFixed(0)} ops/sec`);
-        console.log(`   Training: ${neuralMetrics.trainingSpeed.toFixed(1)} epochs/min`);
-        console.log(`   Accuracy: ${neuralMetrics.accuracy.toFixed(1)}%`);
-        console.log(`   Convergence: ${neuralMetrics.convergenceRate.toFixed(4)}`);
       }
 
       // 5. Bottleneck Detection
-      console.log('\n🔍 Bottleneck Analysis:');
 
       // Memory bottlenecks
       if (analysis.performance.system.memory.utilization > 80) {
@@ -149,19 +133,14 @@ class PerformanceCLI {
       }
 
       if (analysis.bottlenecks.length === 0) {
-        console.log('   ✅ No significant bottlenecks detected');
       } else {
         analysis.bottlenecks.forEach((bottleneck, i) => {
-          console.log(`   ${i + 1}. ${bottleneck.description} (${bottleneck.severity})`);
-          console.log(`      Impact: ${bottleneck.impact}`);
           if (detailed) {
-            console.log(`      Fix: ${bottleneck.recommendation}`);
           }
         });
       }
 
       // 6. Performance Recommendations
-      console.log('\n💡 Optimization Recommendations:');
 
       // Generate recommendations based on metrics
       if (swarmMetrics.taskDistributionEfficiency < 80) {
@@ -195,9 +174,7 @@ class PerformanceCLI {
         console.log('   ✅ Performance is well optimized');
       } else {
         analysis.recommendations.forEach((rec, i) => {
-          console.log(`   ${i + 1}. ${rec.suggestion} (${rec.priority})`);
           if (detailed) {
-            console.log(`      Expected: ${rec.expectedImprovement}`);
           }
         });
       }
@@ -225,7 +202,6 @@ class PerformanceCLI {
       // Save analysis
       if (outputFile) {
         await fs.writeFile(outputFile, JSON.stringify(analysis, null, 2));
-        console.log(`\n💾 Analysis saved to: ${outputFile}`);
       }
 
     } catch (error) {
@@ -241,9 +217,6 @@ class PerformanceCLI {
     const dryRun = args.includes('--dry-run');
 
     console.log('🚀 Performance Optimization\n');
-    console.log(`Target: ${target}`);
-    console.log(`Mode: ${dryRun ? 'Dry Run (simulation)' : 'Apply Changes'}`);
-    console.log('');
 
     const optimizations = {
       speed: {
@@ -287,22 +260,17 @@ class PerformanceCLI {
     const selectedOpt = optimizations[target] || optimizations.balanced;
 
     try {
-      console.log(`🎯 Applying ${selectedOpt.name}:\n`);
 
       for (let i = 0; i < selectedOpt.changes.length; i++) {
         const change = selectedOpt.changes[i];
-        console.log(`${i + 1}. ${change}`);
 
         if (!dryRun) {
           // Simulate applying optimization
           await new Promise(resolve => setTimeout(resolve, 500));
-          console.log('   ✅ Applied');
         } else {
-          console.log('   🔍 Would apply');
         }
       }
 
-      console.log('\n📊 Expected Improvements:');
 
       const improvements = {
         speed: {
@@ -332,16 +300,9 @@ class PerformanceCLI {
       };
 
       const expected = improvements[target] || improvements.balanced;
-      console.log(`   Execution Speed: ${expected.execution}`);
-      console.log(`   Initialization: ${expected.initialization}`);
-      console.log(`   Memory Efficiency: ${expected.memory}`);
-      console.log(`   Token Efficiency: ${expected.tokens}`);
 
       if (dryRun) {
-        console.log('\n💡 To apply these optimizations, run without --dry-run flag');
       } else {
-        console.log('\n✅ Optimization Complete!');
-        console.log('💡 Run benchmarks to measure actual improvements');
       }
 
     } catch (error) {
@@ -417,25 +378,15 @@ class PerformanceCLI {
           continue;
         }
 
-        console.log(`🔴 ${priority} Priority:`);
         for (const item of items) {
           totalShown++;
-          console.log(`   ${totalShown}. ${item.suggestion}`);
-          console.log(`      Issue: ${item.issue}`);
-          console.log(`      Command: ${item.command}`);
-          console.log('');
         }
       }
 
       if (totalShown === 0) {
-        console.log('✅ No optimization suggestions at this time');
-        console.log('💡 Your ruv-swarm instance appears to be well optimized!');
       } else {
-        console.log(`📊 ${totalShown} optimization opportunities identified`);
-        console.log('💡 Start with HIGH priority items for maximum impact');
       }
 
-      console.log('\n🔧 Quick optimization commands:');
       console.log('   ruv-swarm performance optimize --target speed    # Optimize for speed');
       console.log('   ruv-swarm performance optimize --target memory   # Optimize for memory');
       console.log('   ruv-swarm performance optimize --target tokens   # Optimize for efficiency');

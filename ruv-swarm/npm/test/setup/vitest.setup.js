@@ -167,7 +167,3 @@ globalThis.testEnv = {
   platform: process.platform,
   arch: process.arch,
 };
-
-console.log('Vitest setup completed successfully');
-console.log('Test environment:', globalThis.testEnv);
-console.log('WebAssembly support:', typeof globalThis.WebAssembly !== 'undefined');
